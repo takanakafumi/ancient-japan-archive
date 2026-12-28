@@ -214,7 +214,11 @@ if (fs.existsSync(distDir)) {
 
     const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
     const mainHtml = mainMatch ? mainMatch[1] : html;
-    const textLen = stripHtmlToText(mainHtml).replace(/\s/g, '').length;
+    const mainText = stripHtmlToText(mainHtml);
+    const textLen = mainText.replace(/\s/g, '').length;
+    if (/\*\*/.test(mainText)) {
+      errors.push(`dist${urlPath}: 未解釈の '**' マークダウン強調記号がHTML本文に残っています`);
+    }
 
     const imgMatches = [...mainHtml.matchAll(/<img\b[^>]*>/gi)];
     const imgCount = imgMatches.length;
