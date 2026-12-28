@@ -1,0 +1,136 @@
+---
+title: 肥前国・佐嘉郡 読む用（三層試作）
+description: 『肥前国風土記』佐嘉郡の全条（巨楠「栄国」・佐嘉川「賢女」・石神「世田姫」）を対象に、原文層・現代語訳層（読む用）・小説層（創作）を重ねた読み比べ入口です。
+type: index
+layer: reading
+county: saga
+sidebar:
+  label: 佐嘉郡 読む用（試作）
+  order: 1
+---
+
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<span class="archive-badge">試作第2郡：三層構成・佐嘉郡</span>
+
+『肥前国風土記』の佐嘉郡（さかのこおり／現・佐賀県佐賀市周辺）を素材に、<strong>「原文層」「現代語訳層（読む用）」「小説層（創作）」</strong>を重ねて読み比べられる第2郡目の展開ページです。既存のアーカイブ記事（[佐嘉郡の地名起源——大楠と賢女の伝承](/ancient-japan-archive/fudoki/hizen/saga-camphor-and-name/)・[世田姫と佐嘉川の石神](/ancient-japan-archive/fudoki/hizen/seta-hime-and-stone-god/)）は現行の要約方針のまま維持しています。
+
+## 三つの層の読み分け
+
+<div class="reading-compare-grid">
+  <div class="archive-card">
+    <div class="archive-card__head">
+      <h3 class="archive-card__title">1. 原文層・資料</h3>
+      <span class="archive-badge">正本</span>
+    </div>
+    <p class="archive-card__desc">確認できた漢文本文と出典情報。既存アーカイブ記事2編は現行の「独自要約」方針のまま管理し、現代語訳層の各ページ末にも原文対照を添えます。</p>
+  </div>
+  <div class="archive-card">
+    <div class="archive-card__head">
+      <h3 class="archive-card__title">2. 現代語訳層（読む用）</h3>
+      <span class="archive-badge archive-badge--published">2ページ公開</span>
+    </div>
+    <p class="archive-card__desc">原文に忠実な独自の現代語訳。セリフは意味が通る現代の言葉に直し、初出の読み仮名・象徴による人物解説・現代の土地（地図）・構造図を付けます。<strong>人物の顔・装束は断定描写しません。</strong></p>
+  </div>
+  <div class="archive-card">
+    <div class="archive-card__head">
+      <h3 class="archive-card__title">3. 小説層（創作）</h3>
+      <span class="archive-badge archive-badge--fiction">創作1編</span>
+    </div>
+    <p class="archive-card__desc">話として立つ「賢女（土蜘蛛二女と土の人形・馬形）」を選び、情景・心理・会話の間を補った短編です。創作であることを明示し、<strong>人物イメージの挿絵はこの層にだけ</strong>置きます。</p>
+  </div>
+</div>
+
+## 佐嘉郡 全条の一覧・読み比べ
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">条・まとまり</th>
+        <th scope="col">現代語訳層（読む用）</th>
+        <th scope="col">小説層（創作）</th>
+        <th scope="col">構造図の型</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">巨楠「栄国」と佐嘉川の「賢女」</th>
+        <td><a href="/ancient-japan-archive/reading/hizen/saga/camphor-and-kenjo/">読む（忠実訳＋原文対照）</a></td>
+        <td><a href="/ancient-japan-archive/fiction/hizen/saga/kenjo-clay-offering/">『賢女——下田の土と馬形』</a></td>
+        <td>人物関係図</td>
+      </tr>
+      <tr>
+        <th scope="row">世田姫と佐嘉川の石神（海神・小魚）</th>
+        <td><a href="/ancient-japan-archive/reading/hizen/saga/seta-hime/">読む（忠実訳＋原文対照）</a></td>
+        <td>—（短い禁忌伝承のため未作成）</td>
+        <td>時代の層図</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 佐嘉郡の空間構成（広域地図）
+
+古代の佐嘉郡は、現在の佐賀市を中心に、北の山々から有明海へ注ぐ川（現在の嘉瀬川流域に比定されることが多い）を抱える郡です。本文に登場する「蒲川山（杵島郡）」「草横山（養父郡）」は正確な山名が確定しておらず、広域の参考範囲で示しています。
+
+<OsmLocationMap
+  id="map-saga-overview"
+  title="肥前国・佐嘉郡と周辺二郡の広域参考図"
+  caption="嘉瀬川流域（佐賀市大和町川上・嘉瀬町周辺）と、巨楠の影が届くと語られる東西の郡域（杵島郡・養父郡）を現代地図に重ねた参考図です。"
+  center={[33.27, 130.30]}
+  zoom={10}
+  places={[
+    {
+      name: '佐嘉川（嘉瀬川・中下流）',
+      modern: '佐賀県佐賀市嘉瀬町付近',
+      lat: 33.2102,
+      lng: 130.2477,
+      radiusMeters: 3000,
+      certainty: '有力説',
+      note: '北の山から南の海（有明海）へ流れる佐嘉川は、現在の嘉瀬川（川上川）流域との関連が広く議論される。',
+    },
+    {
+      name: '川上・世田姫の伝承関連域',
+      modern: '佐賀県佐賀市大和町川上（與止日女神社周辺）',
+      lat: 33.3263,
+      lng: 130.2683,
+      radiusMeters: 2000,
+      certainty: '候補',
+      note: '後世の社伝で世田姫と結び付けて語られる與止日女神社周辺の参考範囲。8世紀当時の祭祀位置を確定するものではない。',
+    },
+    {
+      name: '蒲川山（杵島郡方面）',
+      modern: '佐賀県杵島郡白石町周辺（広域参考）',
+      lat: 33.181,
+      lng: 130.1435,
+      radiusMeters: 5500,
+      certainty: '不明',
+      note: '朝日の影が覆ったとされる山。正確な山名比定は未確定のため、杵島郡域の西側参考範囲を示す。',
+    },
+    {
+      name: '草横山（養父郡方面）',
+      modern: '佐賀県三養基郡みやき町〜鳥栖市方面（広域参考）',
+      lat: 33.3247,
+      lng: 130.4544,
+      radiusMeters: 6000,
+      certainty: '不明',
+      note: '夕日の影が覆ったとされる山。正確な山名比定は未確定のため、養父郡域の東側参考範囲を示す。',
+    },
+  ]}
+/>
+
+## 郡の構成と三つの伝承（土地の階層図）
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『肥前国風土記』佐嘉郡の構成（本文冒頭の規模：郷6・里19・駅1・寺1）"
+  caption="ひとつの郡に「巨楠による郡名由来」「川上の荒神と賢女による別説」「石神・世田姫の禁忌」の3つの核が収められています。"
+  nodes={[
+    { id: 'hizen', label: '肥前国（ひぜんのくに）', sub: '11郡・70郷・187里・駅18・烽20', tone: 'primary' },
+    { id: 'saga', label: '佐嘉郡（さかのこおり）', sub: '郷6・里19・駅1・寺1（佐嘉川＝現・嘉瀬川流域か）', tone: 'primary' },
+    { id: 'camphor', label: '巨楠「栄国」／佐嘉川「賢女」（二説並記）', sub: '日本武尊の巡幸譚と、大荒田・土蜘蛛二女の鎮祭譚', tone: 'secondary' },
+    { id: 'setahime', label: '川上の石神「世田姫」', sub: '海神（鰐魚）と小魚の遡上・捕食を戒める禁忌', tone: 'accent' },
+  ]}
+/>
