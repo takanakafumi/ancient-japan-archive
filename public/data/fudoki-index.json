@@ -4,12 +4,12 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 67,
+    "articleCount": 68,
     "fudokiReadingCount": 36,
     "kojikiCount": 1,
     "nihonShokiCount": 2,
     "readingCount": 39,
-    "fictionCount": 13,
+    "fictionCount": 14,
     "themeAndSourceCount": 15,
     "placeCount": 123,
     "sourceCount": 17,
@@ -354,6 +354,48 @@
         "kojiki/chuai-01-jingu",
         "nihon-shoki/chuai-01-kyushu",
         "nihon-shoki/jingu-01-expedition"
+      ]
+    },
+    {
+      "slug": "fiction/crossover/kumawani-water-gate",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/fiction/crossover/kumawani-water-gate/",
+      "title": "潮の引いた入江で——熊鰐クロスオーバー（小説層・創作）",
+      "description": "『筑前国風土記』逸文（塢舸水門）・『日本書紀』仲哀8年正月条・『古事記』仲哀天皇段を横断する短編小説（創作）。大船が入る岡水門と小船用の岫門（洞海湾）の干満を背景に、魚沼・鳥池の逸話と土地の地形の記憶を描きます。",
+      "type": "fiction",
+      "layer": "fiction",
+      "region": "cross-regional",
+      "county": null,
+      "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
+      "tags": [
+        "クロスオーバー",
+        "小説層",
+        "創作",
+        "熊鰐",
+        "岡県主",
+        "塢舸水門",
+        "洞海",
+        "大倉主",
+        "菟夫羅媛",
+        "仲哀天皇",
+        "筑前国",
+        "古事記",
+        "日本書紀"
+      ],
+      "sources": [
+        "chikuzen-fudoki-fragments",
+        "nihon-shoki",
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": [
+        "reading/chikuzen/oka-omiwa-munakata-others",
+        "nihon-shoki/chuai-01-kyushu",
+        "kojiki/chuai-01-jingu"
       ]
     },
     {
