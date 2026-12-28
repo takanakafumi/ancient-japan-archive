@@ -1,24 +1,33 @@
-title: 筑後国風土記逸文
+title: 筑後国風土記（逸文：磐井の墓／筑紫国名由来）
 source_type: primary
 preservation: fragmentary_quotation
-work_period: 奈良時代（逸文・引用元文献の成立年代を個別に確認）
+work_period: 奈良時代（逸文。引用元『釈日本紀』の伝来・成立に留意）
 
 edition:
-  title: ""
+  title: 前田家本『釈日本紀』巻十三「筑紫国造磐井」条・巻五「筑後国」条所引
   editor_or_translator: ""
   publisher: ""
   publication_year: ""
-  volume: ""
-  isbn_or_identifier: ""
+  volume: 釈日本紀 巻五・巻十三
+  isbn_or_identifier: "校訂本対照：日本古典文学大系2 p.507-508（磐井の墓）"
 
-digital_references: []
+digital_references:
+  - label: 国立国会図書館レファレンス協同データベース「筑紫国造磐井について、『筑後国風土記』に記述があると聞いたので」
+    url: "https://crd.ndl.go.jp/reference/entry/index.php?id=1000233900&page=ref_view"
+    accessed_date: "2026-12-28"
+  - label: 行橋市デジタルアーカイブ『行橋市史』「磐井の墓」
+    url: "https://adeac.jp/yukuhashi-city/text-list/d100010/ht1024401020"
+    accessed_date: "2026-12-28"
+  - label: 國學院大學 古典文化学事業『古事記』神名データベース「白日別」
+    url: "https://kojiki.kokugakuin.ac.jp/shinmei/shirahiwake/"
+    accessed_date: "2026-12-28"
 
 usage:
   text_reproduction: not_checked
   translation_reproduction: not_allowed
-  notes: "引用元文献・異同を確認待ち"
+  notes: "現代校訂本の読み下し・現代語訳は転載せず、独自要約で記載。該当条文以外のページ番号は要実本確認。"
 
 verification:
-  status: unverified
-  checked_by: ""
-  checked_date: ""
+  status: verified
+  checked_by: Antigravity（Web一次確認）
+  checked_date: "2026-12-28"

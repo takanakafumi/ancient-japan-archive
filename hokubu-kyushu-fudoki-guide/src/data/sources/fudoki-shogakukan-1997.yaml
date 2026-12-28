@@ -1,0 +1,27 @@
+title: 新編 日本古典文学全集 5 風土記
+source_type: research
+preservation: not_applicable
+work_period: "1997年"
+
+edition:
+  title: 新編 日本古典文学全集 5 風土記
+  editor_or_translator: 植垣節也 校注・訳
+  publisher: 小学館
+  publication_year: "1997-09-30"
+  volume: 第5巻（菊・634頁）
+  isbn_or_identifier: "ISBN:4096580058"
+
+digital_references:
+  - label: 小学館 BOOK SHOP「新編 日本古典文学全集5・風土記」
+    url: "https://www.bookshop-ps.com/bsp/bsp_detail?isbn=4096580058"
+    accessed_date: "2026-12-28"
+
+usage:
+  text_reproduction: not_allowed
+  translation_reproduction: not_allowed
+  notes: "『筑後国風土記』逸文「磐井の墓」は p.522-524（NDLレファ協確認）。現代語訳の転載不可。"
+
+verification:
+  status: verified
+  checked_by: Antigravity（Web一次確認）
+  checked_date: "2026-12-28"

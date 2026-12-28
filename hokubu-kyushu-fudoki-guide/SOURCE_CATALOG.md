@@ -147,19 +147,28 @@ AI は書誌情報を推測で補完してはならない。確認できてい�
 - 画像・地図・図版は個別に利用条件を確認する。
 - 権利状態が不明なものは公開コンテンツへ掲載しない。
 
-## 9. 初期台帳の記入状態
+## 9. 台帳の登録状況（MVP 1.0 実査済み）
 
-MVP 開始時点では、次のような「調査対象」として `src/data/sources/` に登録する。書誌情報の実査が終わるまでは `verification.status: unverified` のままとする。採用版や引用元文献が確定した段階で、必要に応じて版・文献単位のIDへ分割する。
+正本データは `src/data/sources/*.yaml` とし、Web 公開ページ `/sources/` で自動表示する。Web 上で一次確認できた書誌・引用元・公的資料のみ `verification.status: verified` とし、市販校訂本の個別ページ番号など実本確認が必要な項目は推測せず空欄または「要実本確認」と明示している。
 
-| ID案 | 資料名 | `source_type` | `preservation` | 状態 |
+| ID | 資料名 | `source_type` | `preservation` | 状態 |
 | --- | --- | --- | --- | --- |
-| `hizen-fudoki` | 肥前国風土記 | `primary` | `surviving_text` | 書誌・底本確認待ち |
-| `bungo-fudoki` | 豊後国風土記 | `primary` | `surviving_text` | 書誌・底本確認待ち |
-| `chikuzen-fudoki-fragments` | 筑前国風土記逸文 | `primary` | `fragmentary_quotation` | 引用元調査待ち |
-| `chikugo-fudoki-fragments` | 筑後国風土記逸文 | `primary` | `fragmentary_quotation` | 引用元調査待ち |
-| `buzen-fudoki-fragments` | 豊前国風土記逸文 | `primary` | `fragmentary_quotation` | 引用元調査待ち |
-| `kojiki` | 古事記 | `primary` | `not_applicable` | 採用版確認待ち |
-| `nihon-shoki` | 日本書紀 | `primary` | `not_applicable` | 採用版確認待ち |
+| `hizen-fudoki` | 肥前国風土記（寛政12年・荒木田久老校刊本） | `primary` | `surviving_text` | `verified`（国書DB・DOI確認済） |
+| `hizen-fudoki-saga-museum` | 佐賀県立博物館「国宝『肥前国風土記』」解説 | `official` | `not_applicable` | `verified` |
+| `bungo-fudoki` | 豊後国風土記 | `primary` | `surviving_text` | `unverified`（Phase 2 調査待ち） |
+| `chikuzen-fudoki-fragments` | 筑前国風土記逸文 | `primary` | `fragmentary_quotation` | `unverified`（Phase 2 調査待ち） |
+| `chikugo-fudoki-fragments` | 筑後国風土記（逸文：磐井の墓／筑紫国名由来） | `primary` | `fragmentary_quotation` | `verified`（引用元『釈日本紀』確認済） |
+| `chikugo-ndl-crd-iwai` | NDL レファ協「福郷-056」 | `official` | `not_applicable` | `verified`（校訂本ページ確認済） |
+| `chikugo-yukuhashi-iwai` | 行橋市デジタルアーカイブ『行橋市史』「磐井の墓」 | `official` | `not_applicable` | `verified` |
+| `chikugo-yame-iwatoyama` | 八女市公式「岩戸山古墳と筑紫君磐井」等 | `official` | `not_applicable` | `verified` |
+| `chikugo-bunka-yame-kofun` | 文化庁 国指定文化財等DB「八女古墳群」「石人等」 | `official` | `not_applicable` | `verified` |
+| `buzen-fudoki-fragments` | 豊前国風土記（逸文：田河郡鹿春郷条） | `primary` | `fragmentary_quotation` | `verified`（引用元『御託宣集』確認済） |
+| `buzen-yukuhashi-kawara` | 行橋市デジタルアーカイブ『行橋市史』「秦氏と鉱産－銅生産」 | `official` | `not_applicable` | `verified` |
+| `buzen-kawara-town` | 福岡県香春町公式「香春町の紹介」 | `official` | `not_applicable` | `verified` |
+| `fudoki-iwanami-1958` | 秋本吉郎校注『風土記』（日本古典文学大系2） | `research` | `not_applicable` | `verified`（ISBN・刊行情報確認済） |
+| `fudoki-shogakukan-1997` | 植垣節也校注・訳『風土記』（新編日本古典文学全集5） | `research` | `not_applicable` | `verified`（ISBN・刊行情報確認済） |
+| `kojiki` | 古事記（國學院大學 神名データベース参照） | `primary` | `not_applicable` | `verified`（紙本ページ要確認） |
+| `nihon-shoki` | 日本書紀 | `primary` | `not_applicable` | `unverified`（採用版確認待ち） |
 
 ## 10. 運用上の禁止事項
 
