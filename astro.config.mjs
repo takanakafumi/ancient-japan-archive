@@ -82,6 +82,7 @@ export default defineConfig({
             { label: 'クロスオーバー小説 案内', slug: 'fiction/crossover' },
             { label: '1. 魚は約束を覚えている（神功皇后）', slug: 'fiction/crossover/jingu-fish-remembers' },
             { label: '2. 書き換えられた名乗り（五十跡手）', slug: 'fiction/crossover/itote-two-speeches' },
+            { label: '3. 潮の引いた入江で（熊鰐）', slug: 'fiction/crossover/kumawani-water-gate' },
           ],
         },
         {
