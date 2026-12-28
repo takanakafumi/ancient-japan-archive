@@ -1,0 +1,24 @@
+---
+interface Props {
+  kind?: '一書' | '一云' | '一本云' | '別本云' | '旧本云' | '或本云';
+  label: string;
+  location?: string;
+  note?: string;
+}
+
+const { kind = '一云', label, location, note } = Astro.props;
+---
+
+<aside class="kiki-variant not-content" role="note" aria-label={`異伝・${kind}：${label}`}>
+  <div class="kiki-variant__head">
+    <span class="kiki-variant__badge">異伝・{kind}</span>
+    <strong class="kiki-variant__title">{label}</strong>
+    {location && <span class="kiki-variant__loc">{location}</span>}
+  </div>
+  <div class="kiki-variant__body">
+    <slot />
+  </div>
+  <p class="kiki-variant__note">
+    ※この枠の内容は『日本書紀』の本文ではなく、分註・異伝（{kind}）として採録された別伝承です。{note ? ` ${note}` : ''}
+  </p>
+</aside>

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { hasRegion } from '../utils/archive';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -46,7 +47,12 @@ const regions = [
 ] as const;
 
 const rows = regions.map((r) => {
-  const regionDocs = publishedDocs.filter((e) => e.data.region === r.key);
+  const regionDocs = publishedDocs.filter(
+    (e) =>
+      hasRegion(e.data.region, r.key) &&
+      e.data.type !== 'kojiki' &&
+      e.data.type !== 'nihon-shoki'
+  );
   const summary = regionDocs.filter(
     (e) => e.data.type !== undefined && SUMMARY_TYPES.has(e.data.type)
   ).length;
@@ -70,22 +76,35 @@ const rows = regions.map((r) => {
 
 const crossSummary = publishedDocs.filter(
   (e) =>
-    e.data.region === 'cross-regional' &&
+    hasRegion(e.data.region, 'cross-regional') &&
     e.data.type !== undefined &&
     SUMMARY_TYPES.has(e.data.type)
 ).length;
 const crossReading = publishedDocs.filter(
-  (e) => e.data.region === 'cross-regional' && e.data.type === 'reading'
+  (e) => hasRegion(e.data.region, 'cross-regional') && e.data.type === 'reading'
 ).length;
 const crossFiction = publishedDocs.filter(
-  (e) => e.data.region === 'cross-regional' && e.data.type === 'fiction'
+  (e) => hasRegion(e.data.region, 'cross-regional') && e.data.type === 'fiction'
 ).length;
 const crossTotal = crossSummary + crossReading + crossFiction;
+
+const kojikiCount = publishedDocs.filter((e) => e.data.type === 'kojiki').length;
+const kojikiVerified = allSources.filter(
+  (s) => s.id === 'kojiki' && s.data.verification.status === 'verified'
+).length;
+const kojikiTotalSources = allSources.filter((s) => s.id === 'kojiki').length;
+
+const nihonShokiCount = publishedDocs.filter((e) => e.data.type === 'nihon-shoki').length;
+const nihonShokiVerified = allSources.filter(
+  (s) => s.id === 'nihon-shoki' && s.data.verification.status === 'verified'
+).length;
+const nihonShokiTotalSources = allSources.filter((s) => s.id === 'nihon-shoki').length;
 
 const totalSummary = publishedDocs.filter(
   (e) => e.data.type !== undefined && SUMMARY_TYPES.has(e.data.type)
 ).length;
-const totalReading = publishedDocs.filter((e) => e.data.type === 'reading').length;
+const fudokiReading = publishedDocs.filter((e) => e.data.type === 'reading').length;
+const totalReading = fudokiReading + kojikiCount + nihonShokiCount;
 const totalFiction = publishedDocs.filter((e) => e.data.type === 'fiction').length;
 const totalAll = totalSummary + totalReading + totalFiction;
 const totalVerifiedSources = allSources.filter(
@@ -97,7 +116,7 @@ const totalVerifiedSources = allSources.filter(
   <table class="archive-status-table">
     <thead>
       <tr>
-        <th scope="col">国名・区分（残存状況）</th>
+        <th scope="col">書物・国名・区分（性格）</th>
         <th scope="col">原文層・テーマ解説</th>
         <th scope="col">現代語訳層（読む用）</th>
         <th scope="col">小説層（創作）</th>
@@ -176,10 +195,68 @@ const totalVerifiedSources = allSources.filter(
           <td>複数史料横断</td>
         </tr>
       )}
+      <tr>
+        <th scope="row">
+          <a href={`${base}/kojiki/`}>『古事記』（九州関係）</a>
+          <span class="archive-status-sub">（並立基盤・段単位）</span>
+        </th>
+        <td>
+          <span class="archive-badge archive-badge--pending">0件</span>
+        </td>
+        <td>
+          {kojikiCount > 0 ? (
+            <a
+              class="archive-badge archive-badge--kiki"
+              href={`${base}/kojiki/`}
+              style="text-decoration:none;"
+            >
+              {kojikiCount}件 →
+            </a>
+          ) : (
+            <span class="archive-badge archive-badge--pending">0件</span>
+          )}
+        </td>
+        <td>
+          <span class="archive-badge archive-badge--pending">0件</span>
+        </td>
+        <td><strong>{kojikiCount}件</strong></td>
+        <td>
+          {kojikiVerified} / {kojikiTotalSources}件
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <a href={`${base}/nihon-shoki/`}>『日本書紀』（九州関係）</a>
+          <span class="archive-status-sub">（並立基盤・異伝分離）</span>
+        </th>
+        <td>
+          <span class="archive-badge archive-badge--pending">0件</span>
+        </td>
+        <td>
+          {nihonShokiCount > 0 ? (
+            <a
+              class="archive-badge archive-badge--kiki"
+              href={`${base}/nihon-shoki/`}
+              style="text-decoration:none;"
+            >
+              {nihonShokiCount}件 →
+            </a>
+          ) : (
+            <span class="archive-badge archive-badge--pending">0件</span>
+          )}
+        </td>
+        <td>
+          <span class="archive-badge archive-badge--pending">0件</span>
+        </td>
+        <td><strong>{nihonShokiCount}件</strong></td>
+        <td>
+          {nihonShokiVerified} / {nihonShokiTotalSources}件
+        </td>
+      </tr>
     </tbody>
     <tfoot>
       <tr>
-        <th scope="row">合計（五か国・横断テーマ・関連資料）</th>
+        <th scope="row">総合計（風土記・古事記・日本書紀・小説層）</th>
         <td><strong>{totalSummary}件</strong></td>
         <td>
           <strong>
@@ -199,3 +276,7 @@ const totalVerifiedSources = allSources.filter(
     </tfoot>
   </table>
 </div>
+<p class="archive-status-breakdown">
+  <strong>書物別内訳：</strong>
+  風土記（原文層・テーマ解説 {totalSummary}件／現代語訳 {fudokiReading}件）・古事記 {kojikiCount}件・日本書紀 {nihonShokiCount}件・小説層 {totalFiction}件
+</p>

@@ -1143,6 +1143,118 @@ a.layer-tab:focus-visible {
   min-height: 2.15rem;
 }
 
+/* 記紀（古事記・日本書紀）用スタイル */
+.archive-badge--kiki {
+  background: var(--archive-ai-bg);
+  border-color: var(--archive-ai-border);
+  color: var(--archive-ai-fg);
+}
+
+.archive-status-breakdown {
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--sl-color-gray-1);
+}
+
+.archive-article-footer:empty {
+  display: none;
+}
+
+.three-books-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.three-books-grid .archive-badge {
+  white-space: normal;
+}
+
+.kiki-meta-card {
+  margin-block: 1rem 1.35rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--archive-border);
+  border-radius: 0.5rem;
+  background: var(--archive-surface);
+  font-size: 0.9rem;
+}
+
+.kiki-meta-card dl {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 10rem) 1fr;
+  gap: 0.4rem 0.9rem;
+  margin: 0;
+}
+
+.kiki-meta-card dt {
+  font-weight: 700;
+  color: var(--sl-color-gray-1);
+}
+
+.kiki-meta-card dd {
+  margin: 0;
+  color: var(--sl-color-white);
+}
+
+.kiki-variant {
+  margin-block: 1.15rem;
+  padding: 0.95rem 1.15rem;
+  border: 1px dashed var(--archive-warn-fg);
+  border-inline-start: 4px solid var(--archive-warn-fg);
+  border-radius: 0.45rem;
+  background: var(--archive-surface-muted);
+}
+
+.kiki-variant__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.kiki-variant__badge {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.4;
+  background: var(--archive-warn-bg);
+  color: var(--archive-warn-fg);
+  border: 1px solid var(--archive-warn-fg);
+}
+
+.kiki-variant__title {
+  color: var(--sl-color-white);
+  font-size: 0.95rem;
+}
+
+.kiki-variant__loc {
+  font-size: 0.8rem;
+  color: var(--sl-color-gray-2);
+}
+
+.kiki-variant__body {
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: var(--sl-color-gray-1);
+}
+
+.kiki-variant__body p:first-child {
+  margin-top: 0;
+}
+
+.kiki-variant__body p:last-child {
+  margin-bottom: 0;
+}
+
+.kiki-variant__note {
+  margin: 0.65rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--archive-border-muted);
+  font-size: 0.8rem;
+  color: var(--sl-color-gray-2);
+}
+
 @media (max-width: 520px) {
   .osm-map {
     height: 290px;
@@ -1153,5 +1265,12 @@ a.layer-tab:focus-visible {
   }
   .reading-audio__rate {
     margin-inline-start: 0;
+  }
+  .kiki-meta-card dl {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .kiki-meta-card dd {
+    margin-bottom: 0.45rem;
   }
 }

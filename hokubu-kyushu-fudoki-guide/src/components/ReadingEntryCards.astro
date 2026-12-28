@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { hasRegion } from '../utils/archive';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const allDocs = await getCollection('docs');
@@ -35,10 +36,10 @@ const regionDefs = [
 
 const regionCards = regionDefs.map((def) => {
   const readingCount = publishedDocs.filter(
-    (e) => e.data.type === 'reading' && e.data.region === def.key
+    (e) => e.data.type === 'reading' && hasRegion(e.data.region, def.key)
   ).length;
   const fictionCount = publishedDocs.filter(
-    (e) => e.data.type === 'fiction' && e.data.region === def.key
+    (e) => e.data.type === 'fiction' && hasRegion(e.data.region, def.key)
   ).length;
   const hasHub = publishedDocs.some((e) => e.id === `reading/${def.key}`);
   return {

@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const SUMMARY_TYPES = new Set([
+  'fudoki',
+  'historical',
+  'worship',
+  'geography',
+  'site',
+  'essay',
+]);
+
+const allDocs = await getCollection('docs');
+const publishedDocs = allDocs.filter((e) => e.data.draft !== true);
+
+const fudokiSummary = publishedDocs.filter(
+  (e) => e.data.type !== undefined && SUMMARY_TYPES.has(e.data.type)
+).length;
+const fudokiReading = publishedDocs.filter((e) => e.data.type === 'reading').length;
+const fudokiFiction = publishedDocs.filter((e) => e.data.type === 'fiction').length;
+const kojikiCount = publishedDocs.filter((e) => e.data.type === 'kojiki').length;
+const nihonShokiCount = publishedDocs.filter((e) => e.data.type === 'nihon-shoki').length;
+
+const fudokiTotal = fudokiSummary + fudokiReading + fudokiFiction;
+const books = [
+  {
+    title: '『風土記』（北部九州五か国）',
+    href: `${base}/reading/`,
+    badge: `公開 ${fudokiTotal}件`,
+    badgeClass: 'archive-badge--published',
+    meta: `8世紀初頭成立・地域の視点（原文/テーマ ${fudokiSummary}・現代語訳 ${fudokiReading}・小説 ${fudokiFiction}）`,
+    desc: '筑前・筑後・豊前・豊後・肥前の土地に根ざした伝承を、原文層・現代語訳層・小説層の三層構成で公開しています。',
+  },
+  {
+    title: '『古事記』（九州関係）',
+    href: `${base}/kojiki/`,
+    badge: kojikiCount > 0 ? `公開 ${kojikiCount}件（試作）` : '準備中',
+    badgeClass: kojikiCount > 0 ? 'archive-badge--kiki' : 'archive-badge--pending',
+    meta: '和銅5年（712年）成立・朝廷視点の物語・段単位',
+    desc: '『日本書紀』と並立する独立した基盤層として整理します。仲哀天皇・神功皇后段（試作）から順次収録予定です。',
+  },
+  {
+    title: '『日本書紀』（九州関係）',
+    href: `${base}/nihon-shoki/`,
+    badge: nihonShokiCount > 0 ? `公開 ${nihonShokiCount}件（試作）` : '準備中',
+    badgeClass: nihonShokiCount > 0 ? 'archive-badge--kiki' : 'archive-badge--pending',
+    meta: '養老4年（720年）成立・朝廷視点の編年体正史・異伝分離',
+    desc: '本文と分註・異伝（「一書」「一云」等）を明確に分離し、紀年と推定年代を区別して収録します。',
+  },
+];
+---
+
+<div class="archive-grid three-books-grid">
+  {books.map((book) => (
+    <a class="archive-card" href={book.href}>
+      <div class="archive-card__head">
+        <p class="archive-card__title">{book.title}</p>
+        <span class:list={['archive-badge', book.badgeClass]}>{book.badge}</span>
+      </div>
+      <p class="archive-card__meta">{book.meta}</p>
+      <p class="archive-card__desc">{book.desc}</p>
+    </a>
+  ))}
+</div>
+<p class="archive-card__meta" style="margin-top:0.5rem;">
+  ※『風土記』『古事記』『日本書紀』は成立事情・視点が異なります。記述が異なる場合も、いずれか一方を「正しい話」とせず3書を並列に保持します。
+</p>

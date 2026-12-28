@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 import { z } from 'astro/zod';
+import { REGION_CODES } from './utils/archive';
 
 const articleTypes = [
   'fudoki',
@@ -13,7 +14,11 @@ const articleTypes = [
   'essay',
   'reading',
   'fiction',
+  'kojiki',
+  'nihon-shoki',
 ] as const;
+
+const regionEnum = z.enum(REGION_CODES);
 
 const projectFields = z.object({
   type: z.enum([...articleTypes, 'guide', 'index']).optional(),
@@ -22,16 +27,11 @@ const projectFields = z.object({
   source_ref: z.string().optional(),
   reading_ref: z.string().optional(),
   fiction_ref: z.string().optional(),
-  region: z
-    .enum([
-      'chikuzen',
-      'chikugo',
-      'buzen',
-      'bungo',
-      'hizen',
-      'cross-regional',
-    ])
-    .optional(),
+  source_refs: z.array(z.string()).optional(),
+  locator: z.string().optional(),
+  variants: z.array(z.string()).optional(),
+  edition_pages: z.string().optional(),
+  region: z.union([regionEnum, z.array(regionEnum)]).optional(),
   source_status: z
     .enum([
       'surviving_text',
@@ -58,11 +58,14 @@ const docs = defineCollection({
         data.type !== 'index';
 
       if (isArticle) {
-        if (!data.region) {
+        const hasValidRegion = Array.isArray(data.region)
+          ? data.region.length > 0
+          : Boolean(data.region);
+        if (!hasValidRegion) {
           ctx.addIssue({
             code: 'custom',
             path: ['region'],
-            message: '記事ページでは region が必須です',
+            message: '記事ページでは region が必須です（配列の場合は1件以上）',
           });
         }
         if (!data.source_status) {
@@ -74,12 +77,40 @@ const docs = defineCollection({
         }
       }
 
-      if (data.type === 'fiction' && !data.reading_ref) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['reading_ref'],
-          message: '小説層（type: fiction）では素材の条への reading_ref が必須です',
-        });
+      if (data.type === 'kojiki' || data.type === 'nihon-shoki') {
+        if (!data.locator || !data.locator.trim()) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['locator'],
+            message: '記紀記事（kojiki / nihon-shoki）では巻・段・年月条の所在（locator）が必須です',
+          });
+        }
+        if (data.variants === undefined) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['variants'],
+            message: '記紀記事（kojiki / nihon-shoki）では異伝一覧（variants、該当なしは []）が必須です',
+          });
+        }
+        if (data.edition_pages === undefined) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['edition_pages'],
+            message: '記紀記事（kojiki / nihon-shoki）では edition_pages キー（未確認時は ""）が必須です',
+          });
+        }
+      }
+
+      if (data.type === 'fiction') {
+        const hasReadingRef = Boolean(data.reading_ref);
+        const hasSourceRefs = Boolean(data.source_refs && data.source_refs.length > 0);
+        if (!hasReadingRef && !hasSourceRefs) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['reading_ref'],
+            message: '小説層（type: fiction）では reading_ref または source_refs（1件以上）が必須です',
+          });
+        }
       }
     }),
 });

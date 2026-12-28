@@ -1,14 +1,17 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "archiveTitle": "北部九州 古代風土記案内",
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 62,
-    "readingCount": 36,
+    "articleCount": 65,
+    "fudokiReadingCount": 36,
+    "kojikiCount": 1,
+    "nihonShokiCount": 2,
+    "readingCount": 39,
     "fictionCount": 11,
     "themeAndSourceCount": 15,
-    "placeCount": 99,
+    "placeCount": 123,
     "sourceCount": 16,
     "verifiedSourceCount": 16
   },
@@ -23,6 +26,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "横断考察",
         "記紀対照",
@@ -46,7 +52,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "essays/ko-vs-otsu-kyushu-fudoki",
@@ -58,6 +65,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "横断考察",
         "九州風土記",
@@ -76,7 +86,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "essays/motifs-in-northern-kyushu-fudoki",
@@ -88,6 +99,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "横断考察",
         "白鳥",
@@ -107,7 +121,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/bungo/hayami/kubimine-deer-vow",
@@ -119,6 +134,9 @@
       "region": "bungo",
       "county": "hayami",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -132,7 +150,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": "reading/bungo/hayami/kubimine-and-tano",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/bungo/hayami/tano-white-bird-ricecake",
@@ -144,6 +163,9 @@
       "region": "bungo",
       "county": "hayami",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -156,7 +178,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": "reading/bungo/hayami/kubimine-and-tano",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/buzen/tagawa/kawara-shinra-god",
@@ -168,6 +191,9 @@
       "region": "buzen",
       "county": "tagawa",
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -183,7 +209,8 @@
       ],
       "source_ref": "fudoki/buzen/kawara-go-and-mountain",
       "reading_ref": "reading/buzen/kawara-and-kagamiyama",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/chikugo/kamitsuyame/iwai-stone-court",
@@ -195,6 +222,9 @@
       "region": "chikugo",
       "county": "kamitsuyame",
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -209,7 +239,8 @@
       ],
       "source_ref": "fudoki/chikugo/iwai-no-haka",
       "reading_ref": "reading/chikugo/iwai-no-haka",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/chikuzen/ito/itote-five-hundred-sakaki",
@@ -221,6 +252,9 @@
       "region": "chikuzen",
       "county": "ito",
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -235,7 +269,8 @@
       ],
       "source_ref": "fudoki/chikuzen",
       "reading_ref": "reading/chikuzen/ito-itote-and-stones",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/hizen/kanzaki/kotoki-camphor-harp",
@@ -247,6 +282,9 @@
       "region": "hizen",
       "county": "kanzaki",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -259,7 +297,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": "reading/hizen/kanzaki/kotoki-and-miyako",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/hizen/kii/himekoso-banner-and-loom",
@@ -271,6 +310,9 @@
       "region": "hizen",
       "county": "kii",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -284,7 +326,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": "reading/hizen/kii/himekoso",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/hizen/matsura/chika-abalone-gift",
@@ -296,6 +339,9 @@
       "region": "hizen",
       "county": "matsura",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -309,7 +355,8 @@
       ],
       "source_ref": "fudoki/hizen/matsura-tamashima-and-hirefuri",
       "reading_ref": "reading/hizen/matsura/chika-shima",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/hizen/matsura/otohihimeko-hirefuri",
@@ -321,6 +368,9 @@
       "region": "hizen",
       "county": "matsura",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -333,7 +383,8 @@
       ],
       "source_ref": "fudoki/hizen/matsura-tamashima-and-hirefuri",
       "reading_ref": "reading/hizen/matsura/kagami-watari-hirefuri",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/hizen/saga/kenjo-clay-offering",
@@ -345,6 +396,9 @@
       "region": "hizen",
       "county": "saga",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -359,7 +413,8 @@
       ],
       "source_ref": "fudoki/hizen/saga-camphor-and-name",
       "reading_ref": "reading/hizen/saga/camphor-and-kenjo",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fiction/hizen/sonogi/sonogi-three-jewels",
@@ -371,6 +426,9 @@
       "region": "hizen",
       "county": "sonogi",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "小説層",
         "創作",
@@ -385,7 +443,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": "reading/hizen/sonogi/sonogi-jewels",
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fudoki/buzen/kawara-go-and-mountain",
@@ -397,6 +456,9 @@
       "region": "buzen",
       "county": null,
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "豊前国風土記",
         "逸文",
@@ -415,7 +477,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fudoki/chikugo/chikugo-name-origin",
@@ -427,6 +490,9 @@
       "region": "chikugo",
       "county": null,
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "筑後国風土記",
         "逸文",
@@ -444,7 +510,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fudoki/chikugo/iwai-no-haka",
@@ -456,6 +523,9 @@
       "region": "chikugo",
       "county": null,
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "筑後国風土記",
         "逸文",
@@ -476,7 +546,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fudoki/hizen/matsura-tamashima-and-hirefuri",
@@ -488,6 +559,9 @@
       "region": "hizen",
       "county": null,
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "松浦郡",
         "玉島小河",
@@ -504,7 +578,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fudoki/hizen/saga-camphor-and-name",
@@ -516,6 +591,9 @@
       "region": "hizen",
       "county": null,
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "佐嘉郡",
         "肥前国風土記",
@@ -532,7 +610,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "fudoki/hizen/seta-hime-and-stone-god",
@@ -544,6 +623,9 @@
       "region": "hizen",
       "county": null,
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "世田姫",
         "石神",
@@ -559,7 +641,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "geography/ancient-roads-and-sea-lanes",
@@ -571,6 +654,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "地理・地名・交通",
         "駅路",
@@ -591,7 +677,131 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "kojiki/chuai-01-jingu",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/",
+      "title": "中巻・仲哀天皇段（神託・新羅渡海・鎮懐石・宇美・玉嶋里）",
+      "description": "『古事記』中巻・仲哀天皇段の全文（系譜・筑紫訶志比宮の帰神と崩御・国の大祓・新羅渡海・鎮懐石と宇美出産・末羅県玉嶋里・忍熊王の反乱・気比大神・酒楽の歌）を、現代語訳・象徴人物解説・関係図・経路図・地図・原文対照で収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "中巻・仲哀天皇段（系譜・筑紫訶志比宮の神託と崩御・国の大祓・新羅渡海・鎮懐石と宇美出産・筑紫末羅県玉嶋里・香坂王と忍熊王の反乱・気比大神・酒楽の歌）",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "中巻",
+        "仲哀天皇",
+        "息長帯比売命",
+        "神功皇后",
+        "建内宿禰",
+        "訶志比宮",
+        "宇美",
+        "伊斗村",
+        "玉嶋里",
+        "鎮懐石",
+        "試作"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/chuai-01-kyushu",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/",
+      "title": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "description": "『日本書紀』巻第八・仲哀天皇8年春正月壬午条〜9年是年条（岡県主熊鰐・洞海・伊覩県主五十迹手・橿日宮・神託・崩御・無火殯斂）を収録。熊襲親征・賊矢崩御を伝える分註「一云」を別枠で分離表示します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第八・仲哀天皇8年春正月壬午条・己亥条、8年秋9月己卯条、9年春2月丁未条（および分註「一云」）・甲子条・是年条",
+      "variants": [
+        "一云（仲哀9年2月丁未条分註：天皇が自ら熊襲を討ち賊の矢に当たって崩御したとする異伝）"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第八",
+        "仲哀天皇",
+        "熊鰐",
+        "岡県主",
+        "洞海",
+        "五十迹手",
+        "伊覩県主",
+        "橿日宮",
+        "一云",
+        "試作"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/jingu-01-expedition",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/",
+      "title": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "description": "『日本書紀』巻第九・神功皇后摂政前紀のうち仲哀9年2月〜12月辛亥条（小山田邑斎宮・羽白熊鷲・田油津媛・玉嶋里・裂田溝・鎮懐石・新羅征討・宇瀰出産）と穴門山田邑の荒魂奉斎条を収録。長大な異伝「一云」2件を独立枠で分離表示します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第九・神功皇后摂政前紀（系譜・仲哀9年2月〜12月辛亥条、末尾異伝「一云」2件、および穴門山田邑の荒魂奉斎条）",
+      "variants": [
+        "一云（摂政前紀・仲哀9年末：沙麼県主祖内避高国避高松屋種への神託・住吉三神名と向匱男聞襲大歴五御魂速狹騰尊の顕現・新羅王宇流助富利智干の降服説）",
+        "一云（摂政前紀・仲哀9年末：新羅王捕獲斬殺・新羅宰殺害と王妻処罰の再征討説）"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第九",
+        "神功皇后",
+        "摂政前紀",
+        "羽白熊鷲",
+        "田油津媛",
+        "玉嶋里",
+        "裂田溝",
+        "大三輪社",
+        "鎮懐石",
+        "宇瀰",
+        "一云",
+        "試作"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "people/character-and-organization-map",
@@ -603,6 +813,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "人物・氏族",
         "人物関係図",
@@ -627,7 +840,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "people/female-chiefs-and-priestesses",
@@ -639,6 +853,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "人物・氏族",
         "女酋",
@@ -659,7 +876,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "people/tsuchigumo-and-local-powers",
@@ -671,6 +889,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "人物・氏族",
         "土蜘蛛",
@@ -690,7 +911,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/ama",
@@ -702,6 +924,9 @@
       "region": "bungo",
       "county": "ama",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "海部郡",
@@ -719,7 +944,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/hayami/hayatsuhime-and-hotsprings",
@@ -731,6 +957,9 @@
       "region": "bungo",
       "county": "hayami",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "速見郡",
@@ -752,7 +981,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/hayami/kubimine-and-tano",
@@ -764,6 +994,9 @@
       "region": "bungo",
       "county": "hayami",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "速見郡",
@@ -780,7 +1013,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": "fiction/bungo/hayami/tano-white-bird-ricecake"
+      "fiction_ref": "fiction/bungo/hayami/tano-white-bird-ricecake",
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/hita",
@@ -792,6 +1026,9 @@
       "region": "bungo",
       "county": "hita",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "日田郡",
@@ -810,7 +1047,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/kunisaki",
@@ -822,6 +1060,9 @@
       "region": "bungo",
       "county": "kunisaki",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "国埼郡",
@@ -838,7 +1079,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/kusu",
@@ -850,6 +1092,9 @@
       "region": "bungo",
       "county": "kusu",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "球珠郡",
@@ -863,7 +1108,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/naori",
@@ -875,6 +1121,9 @@
       "region": "bungo",
       "county": "naori",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "直入郡",
@@ -894,7 +1143,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/oita",
@@ -906,6 +1156,9 @@
       "region": "bungo",
       "county": "oita",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "大分郡",
@@ -922,7 +1175,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/ono",
@@ -934,6 +1188,9 @@
       "region": "bungo",
       "county": "ono",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "大野郡",
@@ -950,7 +1207,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/bungo/sokki",
@@ -962,6 +1220,9 @@
       "region": "bungo",
       "county": "sokki",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "豊後国",
@@ -978,7 +1239,8 @@
       ],
       "source_ref": "fudoki/bungo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/buzen/kawara-and-kagamiyama",
@@ -990,6 +1252,9 @@
       "region": "buzen",
       "county": "tagawa",
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "逸文",
@@ -1013,7 +1278,8 @@
       ],
       "source_ref": "fudoki/buzen/kawara-go-and-mountain",
       "reading_ref": null,
-      "fiction_ref": "fiction/buzen/tagawa/kawara-shinra-god"
+      "fiction_ref": "fiction/buzen/tagawa/kawara-shinra-god",
+      "source_refs": []
     },
     {
       "slug": "reading/chikugo/chikushi-name-origin",
@@ -1025,6 +1291,9 @@
       "region": "chikugo",
       "county": null,
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "逸文",
@@ -1041,7 +1310,8 @@
       ],
       "source_ref": "fudoki/chikugo/chikugo-name-origin",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/chikugo/ikuha-mike-haraka",
@@ -1053,6 +1323,9 @@
       "region": "chikugo",
       "county": null,
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "逸文",
@@ -1072,7 +1345,8 @@
       ],
       "source_ref": "fudoki/chikugo",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/chikugo/iwai-no-haka",
@@ -1084,6 +1358,9 @@
       "region": "chikugo",
       "county": "kamitsuyame",
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "逸文",
@@ -1106,7 +1383,8 @@
       ],
       "source_ref": "fudoki/chikugo/iwai-no-haka",
       "reading_ref": null,
-      "fiction_ref": "fiction/chikugo/kamitsuyame/iwai-stone-court"
+      "fiction_ref": "fiction/chikugo/kamitsuyame/iwai-stone-court",
+      "source_refs": []
     },
     {
       "slug": "reading/chikuzen/ito-itote-and-stones",
@@ -1118,6 +1396,9 @@
       "region": "chikuzen",
       "county": "ito",
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "逸文",
@@ -1138,7 +1419,8 @@
       ],
       "source_ref": "fudoki/chikuzen",
       "reading_ref": null,
-      "fiction_ref": "fiction/chikuzen/ito/itote-five-hundred-sakaki"
+      "fiction_ref": "fiction/chikuzen/ito/itote-five-hundred-sakaki",
+      "source_refs": []
     },
     {
       "slug": "reading/chikuzen/kasuya-shika-kashii-umi",
@@ -1150,6 +1432,9 @@
       "region": "chikuzen",
       "county": "kasuya",
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "逸文",
@@ -1171,7 +1456,8 @@
       ],
       "source_ref": "fudoki/chikuzen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/chikuzen/oka-omiwa-munakata-others",
@@ -1183,6 +1469,9 @@
       "region": "chikuzen",
       "county": "oka",
       "source_status": "fragmentary_quotation",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "逸文",
@@ -1205,7 +1494,8 @@
       ],
       "source_ref": "fudoki/chikuzen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/fujitsu",
@@ -1217,6 +1507,9 @@
       "region": "hizen",
       "county": "fujitsu",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "藤津郡",
@@ -1235,7 +1528,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/kanzaki/kotoki-and-miyako",
@@ -1247,6 +1541,9 @@
       "region": "hizen",
       "county": "kanzaki",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "神埼郡",
@@ -1263,7 +1560,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": "fiction/hizen/kanzaki/kotoki-camphor-harp"
+      "fiction_ref": "fiction/hizen/kanzaki/kotoki-camphor-harp",
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/kanzaki/mine-funaho-kamada",
@@ -1275,6 +1573,9 @@
       "region": "hizen",
       "county": "kanzaki",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "神埼郡",
@@ -1292,7 +1593,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/kii/himekoso",
@@ -1304,6 +1606,9 @@
       "region": "hizen",
       "county": "kii",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "基肆郡",
@@ -1321,7 +1626,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": "fiction/hizen/kii/himekoso-banner-and-loom"
+      "fiction_ref": "fiction/hizen/kii/himekoso-banner-and-loom",
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/kii/kii-yama-and-sakadono",
@@ -1333,6 +1639,9 @@
       "region": "hizen",
       "county": "kii",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "基肆郡",
@@ -1350,7 +1659,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/kishima",
@@ -1362,6 +1672,9 @@
       "region": "hizen",
       "county": "kishima",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "杵島郡",
@@ -1379,7 +1692,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/matsura/chika-shima",
@@ -1391,6 +1705,9 @@
       "region": "hizen",
       "county": "matsura",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "松浦郡",
@@ -1410,7 +1727,8 @@
       ],
       "source_ref": "fudoki/hizen/matsura-tamashima-and-hirefuri",
       "reading_ref": null,
-      "fiction_ref": "fiction/hizen/matsura/chika-abalone-gift"
+      "fiction_ref": "fiction/hizen/matsura/chika-abalone-gift",
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/matsura/kagami-watari-hirefuri",
@@ -1422,6 +1740,9 @@
       "region": "hizen",
       "county": "matsura",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "松浦郡",
@@ -1438,7 +1759,8 @@
       ],
       "source_ref": "fudoki/hizen/matsura-tamashima-and-hirefuri",
       "reading_ref": null,
-      "fiction_ref": "fiction/hizen/matsura/otohihimeko-hirefuri"
+      "fiction_ref": "fiction/hizen/matsura/otohihimeko-hirefuri",
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/matsura/kashu-stations-oya",
@@ -1450,6 +1772,9 @@
       "region": "hizen",
       "county": "matsura",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "松浦郡",
@@ -1468,7 +1793,8 @@
       ],
       "source_ref": "fudoki/hizen/matsura-tamashima-and-hirefuri",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/matsura/tamashima-ogawa",
@@ -1480,6 +1806,9 @@
       "region": "hizen",
       "county": "matsura",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "松浦郡",
@@ -1495,7 +1824,8 @@
       ],
       "source_ref": "fudoki/hizen/matsura-tamashima-and-hirefuri",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/mine",
@@ -1507,6 +1837,9 @@
       "region": "hizen",
       "county": "mine",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "三根郡",
@@ -1524,7 +1857,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/ogi",
@@ -1536,6 +1870,9 @@
       "region": "hizen",
       "county": "ogi",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "小城郡",
@@ -1551,7 +1888,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/saga/camphor-and-kenjo",
@@ -1563,6 +1901,9 @@
       "region": "hizen",
       "county": "saga",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "佐嘉郡",
@@ -1582,7 +1923,8 @@
       ],
       "source_ref": "fudoki/hizen/saga-camphor-and-name",
       "reading_ref": null,
-      "fiction_ref": "fiction/hizen/saga/kenjo-clay-offering"
+      "fiction_ref": "fiction/hizen/saga/kenjo-clay-offering",
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/saga/seta-hime",
@@ -1594,6 +1936,9 @@
       "region": "hizen",
       "county": "saga",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "佐嘉郡",
@@ -1610,7 +1955,8 @@
       ],
       "source_ref": "fudoki/hizen/seta-hime-and-stone-god",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/sokki",
@@ -1622,6 +1968,9 @@
       "region": "hizen",
       "county": "sokki",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "肥前国",
@@ -1639,7 +1988,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/sonogi/sonogi-jewels",
@@ -1651,6 +2001,9 @@
       "region": "hizen",
       "county": "sonogi",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "彼杵郡",
@@ -1669,7 +2022,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": "fiction/hizen/sonogi/sonogi-three-jewels"
+      "fiction_ref": "fiction/hizen/sonogi/sonogi-three-jewels",
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/sonogi/ukiana-suka-hayakito",
@@ -1681,6 +2035,9 @@
       "region": "hizen",
       "county": "sonogi",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "彼杵郡",
@@ -1698,7 +2055,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/takaku",
@@ -1710,6 +2068,9 @@
       "region": "hizen",
       "county": "takaku",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "高来郡",
@@ -1727,7 +2088,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "reading/hizen/yabu",
@@ -1739,6 +2101,9 @@
       "region": "hizen",
       "county": "yabu",
       "source_status": "surviving_text",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "読む用",
         "養父郡",
@@ -1756,7 +2121,8 @@
       ],
       "source_ref": "fudoki/hizen",
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "sites/kofun-and-sacred-sites-map",
@@ -1768,6 +2134,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "古墳・遺跡・神社",
         "岩戸山古墳",
@@ -1791,7 +2160,8 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     },
     {
       "slug": "worship/aragami-and-pacification",
@@ -1803,6 +2173,9 @@
       "region": "cross-regional",
       "county": null,
       "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
       "tags": [
         "神と祭祀",
         "荒ぶる神",
@@ -1823,10 +2196,457 @@
       ],
       "source_ref": null,
       "reading_ref": null,
-      "fiction_ref": null
+      "fiction_ref": null,
+      "source_refs": []
     }
   ],
   "places": [
+    {
+      "name": "穴門之豊浦宮",
+      "modern": "山口県下関市長府（忌宮神社周辺）",
+      "lat": 33.999,
+      "lng": 130.9876,
+      "radiusMeters": 2500,
+      "certainty": "有力説",
+      "note": "『日本書紀』にも見える仲哀天皇の行宮伝承地。後世の神社伝承と古代の宮都位置そのものは区別する。",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/chuai-01-jingu",
+      "articleTitle": "中巻・仲哀天皇段（神託・新羅渡海・鎮懐石・宇美・玉嶋里）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/"
+    },
+    {
+      "name": "筑紫訶志比宮",
+      "modern": "福岡県福岡市東区香椎（香椎宮周辺）",
+      "lat": 33.6497,
+      "lng": 130.4526,
+      "radiusMeters": 2000,
+      "certainty": "確定",
+      "note": "筑前国風土記逸文の「哿襲宮」、『日本書紀』の「橿日宮」に相当。",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/chuai-01-jingu",
+      "articleTitle": "中巻・仲哀天皇段（神託・新羅渡海・鎮懐石・宇美・玉嶋里）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/"
+    },
+    {
+      "name": "宇美（御子生地）",
+      "modern": "福岡県糟屋郡宇美町（宇美八幡宮周辺）",
+      "lat": 33.5675,
+      "lng": 130.5111,
+      "radiusMeters": 2000,
+      "certainty": "有力説",
+      "note": "『筑前国風土記』逸文（乙類）の「芋湄野（うみの）」・甲類の「瀰夫能泉」と対応。",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/chuai-01-jingu",
+      "articleTitle": "中巻・仲哀天皇段（神託・新羅渡海・鎮懐石・宇美・玉嶋里）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/"
+    },
+    {
+      "name": "伊斗村（鎮懐石の所在）",
+      "modern": "福岡県糸島市前原〜二丈深江周辺",
+      "lat": 33.5099,
+      "lng": 130.1344,
+      "radiusMeters": 3500,
+      "certainty": "有力説",
+      "note": "『古事記』は御裳に巻いた石の所在を「伊斗村」と記す（『筑前国風土記』逸文の児饗野・子饗原に対応）。",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/chuai-01-jingu",
+      "articleTitle": "中巻・仲哀天皇段（神託・新羅渡海・鎮懐石・宇美・玉嶋里）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/"
+    },
+    {
+      "name": "末羅県玉嶋里・小河",
+      "modern": "佐賀県唐津市浜玉町（玉島川流域）",
+      "lat": 33.4415,
+      "lng": 130.0636,
+      "radiusMeters": 1800,
+      "certainty": "有力説",
+      "note": "『肥前国風土記』松浦郡の玉島小河と共通するが、『古事記』は「希見（めづらし）」による松浦地名説話を載せない。",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/chuai-01-jingu",
+      "articleTitle": "中巻・仲哀天皇段（神託・新羅渡海・鎮懐石・宇美・玉嶋里）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/"
+    },
+    {
+      "name": "周芳沙麼之浦",
+      "modern": "山口県防府市三田尻周辺",
+      "lat": 34.0455,
+      "lng": 131.5789,
+      "radiusMeters": 4500,
+      "certainty": "有力説",
+      "note": "熊鰐が筑紫から東へ出て天皇の船団を迎えた地。佐波川河口・周防灘沿岸。",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/chuai-01-kyushu",
+      "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "穴門豊浦宮",
+      "modern": "山口県下関市長府（忌宮神社周辺）",
+      "lat": 33.999,
+      "lng": 130.9876,
+      "radiusMeters": 2500,
+      "certainty": "有力説",
+      "note": "仲哀天皇の行宮および崩御後の無火殯斂の地。",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/chuai-01-kyushu",
+      "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "穴門引嶋",
+      "modern": "山口県下関市彦島",
+      "lat": 33.9328,
+      "lng": 130.9309,
+      "radiusMeters": 2500,
+      "certainty": "確定",
+      "note": "伊覩県主の祖・五十迹手が玉・鏡・剣を掛けた賢木を捧げて参迎した関門海峡西口の島。",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/chuai-01-kyushu",
+      "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "山鹿岬",
+      "modern": "福岡県遠賀郡芦屋町山鹿（夏井ヶ浜周辺）",
+      "lat": 33.9177,
+      "lng": 130.6694,
+      "radiusMeters": 2000,
+      "certainty": "有力説",
+      "note": "熊鰐が先導して廻り込んだ岬。岡浦（遠賀川河口）の入口に当たる。",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/chuai-01-kyushu",
+      "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "岡浦・岡津",
+      "modern": "福岡県遠賀郡芦屋町（遠賀川河口周辺）",
+      "lat": 33.8939,
+      "lng": 130.6639,
+      "radiusMeters": 3000,
+      "certainty": "確定",
+      "note": "『筑前国風土記』逸文の「塢舸水門」に相当。大倉主・菟夫羅媛の二神が鎮座。",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/chuai-01-kyushu",
+      "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "洞海（くきのうみ）",
+      "modern": "福岡県北九州市若松区・戸畑区（洞海湾周辺）",
+      "lat": 33.8881,
+      "lng": 130.7889,
+      "radiusMeters": 3500,
+      "certainty": "確定",
+      "note": "皇后の船が入った内海。古代には江川水系で遠賀川河口側と結ばれていたとされる。",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/chuai-01-kyushu",
+      "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "儺県橿日宮",
+      "modern": "福岡県福岡市東区香椎（香椎宮周辺）",
+      "lat": 33.6497,
+      "lng": 130.4526,
+      "radiusMeters": 2000,
+      "certainty": "確定",
+      "note": "神託と仲哀天皇崩御の舞台。『古事記』の訶志比宮、『筑前国風土記』逸文の哿襲宮に相当。",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/chuai-01-kyushu",
+      "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "伊覩県（伊蘇国）",
+      "modern": "福岡県糸島市周辺",
+      "lat": 33.5099,
+      "lng": 130.1344,
+      "radiusMeters": 4500,
+      "certainty": "確定",
+      "note": "五十迹手の本拠地。『筑前国風土記』逸文では「怡土郡」と表記。",
+      "region": [
+        "chikuzen",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/chuai-01-kyushu",
+      "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "橿日宮・橿日浦",
+      "modern": "福岡県福岡市東区香椎（香椎宮周辺）",
+      "lat": 33.6497,
+      "lng": 130.4526,
+      "radiusMeters": 2000,
+      "certainty": "確定",
+      "note": "解髪・洗髪や出征評議の拠点。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "小山田邑（斎宮）",
+      "modern": "福岡県糟屋郡久山町山田周辺（古賀市小山田説もあり）",
+      "lat": 33.6601,
+      "lng": 130.5043,
+      "radiusMeters": 3500,
+      "certainty": "候補",
+      "note": "久山町山田の斎宮・審神者神社伝承地や古賀市小山田などが候補地とされる。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "松峡宮・御笠",
+      "modern": "福岡県筑紫野市御笠周辺",
+      "lat": 33.5122,
+      "lng": 130.5556,
+      "radiusMeters": 3500,
+      "certainty": "候補",
+      "note": "突風で御笠が落ちた伝承地。筑前国御笠郡の地名由来譚と結びつく。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "層増岐野・安（やす）",
+      "modern": "福岡県朝倉市〜朝倉郡筑前町周辺",
+      "lat": 33.4234,
+      "lng": 130.6656,
+      "radiusMeters": 5000,
+      "certainty": "有力説",
+      "note": "羽白熊鷲を討ち「心則安」と述べたことから旧・夜須郡の地名に結びつく。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "大三輪社",
+      "modern": "福岡県朝倉郡筑前町弥永（大己貴神社）",
+      "lat": 33.4436,
+      "lng": 130.5953,
+      "radiusMeters": 2500,
+      "certainty": "有力説",
+      "note": "『筑前国風土記』逸文にも見える大三輪社（大神神社）創建伝承地。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "山門県（やまとのあがた）",
+      "modern": "福岡県みやま市瀬高町周辺",
+      "lat": 33.1531,
+      "lng": 130.4734,
+      "radiusMeters": 4500,
+      "certainty": "有力説",
+      "note": "土蜘蛛・田油津媛と兄・夏羽の拠点として記される筑後南部の地域。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "火前国松浦県玉嶋里",
+      "modern": "佐賀県唐津市浜玉町（玉島川流域）",
+      "lat": 33.4415,
+      "lng": 130.0636,
+      "radiusMeters": 1800,
+      "certainty": "有力説",
+      "note": "『肥前国風土記』松浦郡の玉島小河と共通。「希見（めづらし）」地名由来譚を載せる。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "裂田溝（さくたのうなで）",
+      "modern": "福岡県那珂川市安徳〜山田周辺",
+      "lat": 33.4957,
+      "lng": 130.4344,
+      "radiusMeters": 2000,
+      "certainty": "有力説",
+      "note": "那珂川（儺河）から引水した古代用水路の伝承地。現在も同名水路が残る。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "伊都県道辺（鎮懐石）",
+      "modern": "福岡県糸島市前原〜二丈深江周辺",
+      "lat": 33.5099,
+      "lng": 130.1344,
+      "radiusMeters": 3500,
+      "certainty": "有力説",
+      "note": "『筑前国風土記』逸文の児饗野・子饗原、『古事記』の伊斗村に対応。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "和珥津（わにのつ）",
+      "modern": "長崎県対馬市上対馬町鰐浦〜豊周辺",
+      "lat": 34.6985,
+      "lng": 129.4618,
+      "radiusMeters": 3500,
+      "certainty": "有力説",
+      "note": "朝鮮半島へ向かう出航津として記される対馬北端の港湾比定地。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "宇瀰（うみ）",
+      "modern": "福岡県糟屋郡宇美町（宇美八幡宮周辺）",
+      "lat": 33.5675,
+      "lng": 130.5111,
+      "radiusMeters": 2000,
+      "certainty": "有力説",
+      "note": "誉田天皇（応神天皇）降誕の地。『古事記』の宇美、筑前逸文の芋湄野に対応。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-01-expedition",
+      "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
     {
       "name": "丹生郷・佐尉郷（方面）",
       "modern": "大分県大分市東部（丹生・坂ノ市・小佐井周辺）",
