@@ -76,6 +76,12 @@ const resolvedSources = uniqueIds.map((id) => ({
             {isVerified && editionText && (
               <p class="archive-article-meta__detail">{editionText}</p>
             )}
+            {isVerified && data.collation_editions.length > 0 && (
+              <p class="archive-article-meta__detail">
+                照合用校訂本（転載不可）：
+                {data.collation_editions.map((ce) => ce.title).join('／')}
+              </p>
+            )}
             {isVerified && data.digital_references.length > 0 && (
               <p class="archive-article-meta__detail">
                 デジタル参照：

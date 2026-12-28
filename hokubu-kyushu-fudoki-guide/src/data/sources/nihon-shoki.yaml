@@ -1,33 +1,66 @@
-title: 日本書紀（全30巻・日本古典文学大系／新編日本古典文学全集）
+title: 日本書紀（パブリックドメイン底本：経済雑誌社『国史大系』第1巻・寛文9年刊本）
 source_type: primary
 preservation: not_applicable
 work_period: 奈良時代（養老4年・720年成立）
 
 edition:
-  title: 日本古典文学大系67・68『日本書紀』上・下（併照：新編日本古典文学全集2〜4『日本書紀』）
-  editor_or_translator: 坂本太郎・家永三郎・井上光貞・大野晋 校注（小学館版：小島憲之・直木孝次郎・西宮一民・蔵中進・毛利正守 校注・訳）
-  publisher: 岩波書店（併照：小学館）
-  publication_year: "1965–1967（小学館版：1994–1998）"
-  volume: 上・下 全2巻（小学館版 全3巻）
-  isbn_or_identifier: "CiNii NCID BN10491888（小学館版）"
+  title: 国史大系 第1巻「日本書紀」（全30巻）
+  editor_or_translator: 経済雑誌社 編（田口卯吉 編・黒板勝美 校訂）
+  publisher: 経済雑誌社
+  publication_year: "1897–1901（明治30–34年刊行叢書・第1巻は明治30年＝1897年刊）"
+  volume: 第1巻（全30巻収録）
+  isbn_or_identifier: "info:ndljp/pid/991091（近世刊本参照：寛文9年・1669年刊15冊 国書DB DOI:10.20730/100231049 / 100306018）"
+
+collation_editions:
+  - title: 日本古典文学大系 第2期 67・68 日本書紀 上・下
+    editor_or_translator: 坂本太郎・家永三郎・井上光貞・大野晋 校注
+    publisher: 岩波書店
+    publication_year: "1965-07-05（下）／1967-03-31（上）"
+    volume: 全2巻（上：A5・654頁／下：A5・630頁）
+    isbn_or_identifier: "ISBN:9784000600675（上）／ISBN:9784000600682（下）"
+    url: "https://www.iwanami.co.jp/book/b260613.html"
+    notes: "照合・異同確認専用（校注・訓読の転載不可。下巻書誌：https://www.iwanami.co.jp/book/b260614.html。個別ページ番号は実本確認後に記事フロントマターへ記入）"
+  - title: 新編 日本古典文学全集 2〜4 日本書紀 ①〜③
+    editor_or_translator: 小島憲之・直木孝次郎・西宮一民・蔵中進・毛利正守 校注・訳
+    publisher: 小学館
+    publication_year: "1994-03-25（①）／1996-09-20（②）／1998-05-28（③）"
+    volume: 全3巻（①586頁・②642頁・③648頁、底本：寛文9年版本）
+    isbn_or_identifier: "ISBN:4096580023（①）／4096580031（②）／409658004X（③）／CiNii NCID:BN10491888"
+    url: "https://www.shogakukan.co.jp/books/09658002"
+    notes: "照合・異同確認専用（校訂本文・訓読・現代語訳の転載不可。② https://www.shogakukan.co.jp/books/09658003、③ https://www.shogakukan.co.jp/books/09658004。個別ページ番号は実本確認後に記事フロントマターへ記入）"
 
 digital_references:
-  - label: 国文学研究資料館 国書データベース『日本書紀』（書誌ID 100231049）
+  - label: 国立国会図書館デジタルコレクション『国史大系 第1巻 日本書紀』（info:ndljp/pid/991091・PD）
+    url: "https://dl.ndl.go.jp/pid/991091"
+    accessed_date: "2026-12-28"
+  - label: 日本語版 Wikisource「日本書紀 (国史大系)」（経済雑誌社『国史大系』第1巻・PD書誌確認）
+    url: "https://ja.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80_(%E5%9B%BD%E5%8F%B2%E5%A4%A7%E7%B3%BB)"
+    accessed_date: "2026-12-28"
+  - label: 国文学研究資料館 国書データベース『日本書紀』（寛文9年・1669年刊15冊、京都女子大学蔵・書誌ID 100231049）
     url: "https://kokusho.nijl.ac.jp/biblio/100231049/30"
     accessed_date: "2026-12-28"
-  - label: 岩波書店 日本古典文学大系 第2期（『日本書紀』上・下 坂本太郎ほか校注）
-    url: "https://www.iwanami.co.jp/search/s8090.html"
+  - label: 国文学研究資料館 国書データベース『日本書紀』（寛文9年・1669年刊15冊、茨城大学蔵・書誌ID 100306018）
+    url: "https://kokusho.nijl.ac.jp/biblio/100306018"
     accessed_date: "2026-12-28"
-  - label: CiNii 図書『日本書紀』（新編日本古典文学全集 2〜4、小島憲之ほか校注・訳）
+  - label: 維基文庫（Wikisource・不変換原文 /wiki/ 版）「日本書紀」（全30巻・作業用PD電子テキスト・要原本照合）
+    url: "https://zh.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80"
+    accessed_date: "2026-12-28"
+  - label: 岩波書店公式「日本古典文学大系 第2期 67 日本書紀 上」（照合用書誌確認）
+    url: "https://www.iwanami.co.jp/book/b260613.html"
+    accessed_date: "2026-12-28"
+  - label: 岩波書店公式「日本古典文学大系 第2期 68 日本書紀 下」（照合用書誌確認）
+    url: "https://www.iwanami.co.jp/book/b260614.html"
+    accessed_date: "2026-12-28"
+  - label: CiNii 図書『日本書紀』（新編日本古典文学全集 2〜4・照合用書誌確認）
     url: "https://ci.nii.ac.jp/ncid/BN10491888"
     accessed_date: "2026-12-28"
 
 usage:
-  text_reproduction: not_allowed
+  text_reproduction: allowed
   translation_reproduction: not_allowed
-  notes: "奈良時代の原本は現存せず、古写本（田中本・岩崎本・熱田本・北野本・兼右本等）に基づく校訂本を参照。本アーカイブでは風土記記事との対照（景行紀・仲哀紀・神功紀・継体紀・宣化紀等）に際し独自要約で参照し、校訂本の長文転載は行わない。個別ページ番号は要実本確認。"
+  notes: "原文はパブリックドメイン資料（経済雑誌社版『国史大系』第1巻〔1897、校訂者・黒板勝美1946年没〕および寛文9年〔1669〕刊本）から起こす。維基文庫の不変換原文（/wiki/）を電子テキスト参照に用いる場合は、自動字形変換URL（/zh-hant/ 等での「云→雲」誤変換）を使用せず、翻刻誤植（「不兔」→「不免」等）や分註・異伝（一書・一云等）表記を必ず国史大系・寛文9年刊本と照合確認する。国書データベース所蔵館撮影画像の二次利用条件に配慮し、影印画像は転載せず字形・分註参照にとどめる。現代校訂本（岩波古典大系・小学館新編全集）は異同・一書/一云区分・訓読の照合のみに用い、校訂本文・訓読・現代語訳は転載しない。現代語訳は独自作成。"
 
 verification:
   status: verified
-  checked_by: Antigravity（国書データベース・岩波書店・CiNii書誌一次確認）
+  checked_by: Antigravity（NDL・Wikisource・国書DB・岩波書店・小学館・CiNii一次確認）
   checked_date: "2026-12-28"

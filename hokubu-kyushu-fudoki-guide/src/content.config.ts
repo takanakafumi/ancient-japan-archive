@@ -101,6 +101,20 @@ const sources = defineCollection({
       volume: z.string().default(''),
       isbn_or_identifier: z.string().default(''),
     }),
+    collation_editions: z
+      .array(
+        z.object({
+          title: z.string(),
+          editor_or_translator: z.string().default(''),
+          publisher: z.string().default(''),
+          publication_year: z.string().default(''),
+          volume: z.string().default(''),
+          isbn_or_identifier: z.string().default(''),
+          url: z.url().optional(),
+          notes: z.string().default(''),
+        })
+      )
+      .default([]),
     digital_references: z
       .array(
         z.object({

@@ -1,27 +1,71 @@
-title: 古事記（國學院大學 古典文化学事業『古事記』神名データベース）
+title: 古事記（パブリックドメイン底本：経済雑誌社『国史大系』第7巻・近世刊本）
 source_type: primary
 preservation: not_applicable
-work_period: 奈良時代
+work_period: 奈良時代（和銅5年・712年成立）
 
 edition:
-  title: 國學院大學「古典文化学」事業 神名データベース（底本：新編日本古典文学全集『古事記』）
-  editor_or_translator: 國學院大學
-  publisher: 國學院大學
-  publication_year: "2017"
-  volume: ""
-  isbn_or_identifier: ""
+  title: 国史大系 第7巻「古事記」（『訂正古訓古事記』序・上巻・中巻・下巻・跋収録）
+  editor_or_translator: 経済雑誌社 編（田口卯吉 編・黒板勝美 校訂）／原訓：本居宣長 訓・長瀬真幸 校
+  publisher: 経済雑誌社
+  publication_year: "1897–1901（明治30–34年刊行叢書・NDL次世代DL書誌年1901）"
+  volume: 第7巻（古事記・先代旧事本紀・神道五部書・釈日本紀合収）
+  isbn_or_identifier: "info:ndljp/pid/991097（近世刊本影印：国書DB DOI:10.20730/200001762 / 10.20730/100309037）"
+
+collation_editions:
+  - title: 新編 日本古典文学全集 1 古事記
+    editor_or_translator: 山口佳紀・神野志隆光 校注・訳
+    publisher: 小学館
+    publication_year: "1997-05-22（NDL登録1997.6）"
+    volume: 第1巻（菊・466頁）
+    isbn_or_identifier: "ISBN:4096580015 / NDL書誌ID:000002607052"
+    url: "https://www.shogakukan.co.jp/books/09658001"
+    notes: "照合・異同確認専用（校訂本文・訓読・現代語訳の転載不可。個別ページ番号は実本確認後に記事フロントマターへ記入）"
+  - title: 日本古典文学大系 第1期 1 古事記祝詞
+    editor_or_translator: 倉野憲司・武田祐吉 校注
+    publisher: 岩波書店
+    publication_year: "1958-06-05"
+    volume: 第1巻（A5・464頁）
+    isbn_or_identifier: "ISBN:9784000600019"
+    url: "https://www.iwanami.co.jp/book/b260595.html"
+    notes: "照合・異同確認専用（校注・訓読の転載不可。個別ページ番号は実本確認後に記事フロントマターへ記入）"
+  - title: 國學院大學「古典文化学」事業『古事記』神名データベース
+    editor_or_translator: 國學院大學
+    publisher: 國學院大學
+    publication_year: "2017"
+    volume: ""
+    isbn_or_identifier: ""
+    url: "https://kojiki.kokugakuin.ac.jp/shinmei/shirahiwake/"
+    notes: "神名・風土記逸文との学術言及照合専用。底本に現代校訂本『新編日本古典文学全集』を用いるため原文転載不可。"
 
 digital_references:
-  - label: 國學院大學 神名データベース「白日別」
-    url: "https://kojiki.kokugakuin.ac.jp/shinmei/shirahiwake/"
+  - label: 国立国会図書館 次世代デジタルライブラリー『国史大系 第7巻』（古事記上・中・下巻収録・PD）
+    url: "https://lab.ndl.go.jp/dl/book/991097"
+    accessed_date: "2026-12-28"
+  - label: 国立国会図書館デジタルコレクション『国史大系 第7巻』（info:ndljp/pid/991097・PD）
+    url: "https://dl.ndl.go.jp/pid/991097"
+    accessed_date: "2026-12-28"
+  - label: 国文学研究資料館 国書データベース『古事記』（外題：延佳神主校正『鼇頭古事記』3冊完備・自由利活用可）
+    url: "https://kokusho.nijl.ac.jp/biblio/200001762/1"
+    accessed_date: "2026-12-28"
+  - label: 国文学研究資料館 国書データベース『訂正古訓古事記』（享和3年・1803年刊、名古屋大学蔵・中下巻2冊・自由利活用可）
+    url: "https://kokusho.nijl.ac.jp/biblio/100309037"
+    accessed_date: "2026-12-28"
+  - label: 維基文庫（Wikisource・不変換原文 /wiki/ 版）「古事記」（作業用PD電子テキスト・要原本照合）
+    url: "https://zh.wikisource.org/wiki/%E5%8F%A4%E4%BA%8B%E8%A8%98"
+    accessed_date: "2026-12-28"
+  - label: 日本語版 Wikisource「古事記 (国史大系)」（PD書誌確認・info:ndljp/pid/991097）
+    url: "https://ja.wikisource.org/wiki/%E5%8F%A4%E4%BA%8B%E8%A8%98_(%E5%9B%BD%E5%8F%B2%E5%A4%A7%E7%B3%BB)"
+    accessed_date: "2026-12-28"
+  - label: 国立国会図書館サーチ『新編日本古典文学全集 1 古事記』（照合用書誌確認）
+    url: "https://ndlsearch.ndl.go.jp/books/R100000002-I000002607052"
     accessed_date: "2026-12-28"
 
 usage:
-  text_reproduction: not_allowed
+  text_reproduction: allowed
   translation_reproduction: not_allowed
-  notes: "筑紫島・白日別および『釈日本紀』所引『筑後国風土記』逸文への学術言及を確認。紙媒体の採用校訂本ページ番号は要実本確認。"
+  notes: "原文はパブリックドメイン資料（経済雑誌社版『国史大系』第7巻〔1897–1901、校訂者・黒板勝美1946年没〕および国書データベース公開の近世刊本『鼇頭古事記』『訂正古訓古事記』〔画像利用条件：制限なく自由に利活用可〕）から起こす。維基文庫の不変換原文（/wiki/）を電子テキスト参照に用いる場合は、自動字形変換URL（/zh-hant/ 等での「云→雲」誤変換）を使用せず、必ず国史大系および近世刊本画像と照合して誤植・異体字を確認する。現代校訂本（小学館新編全集・岩波古典大系）および國學院大學神名DBは異同・訓読・神名の照合のみに用い、校訂本文・訓読・現代語訳は転載しない。現代語訳は独自作成。"
 
 verification:
   status: verified
-  checked_by: Antigravity（Web一次確認）
+  checked_by: Antigravity（NDL次世代DL・国書DB・Wikisource・小学館・岩波書店・NDLサーチ一次確認）
   checked_date: "2026-12-28"
