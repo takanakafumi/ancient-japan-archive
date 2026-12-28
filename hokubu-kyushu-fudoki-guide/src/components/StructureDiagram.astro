@@ -149,13 +149,28 @@ const layout = (() => {
       tierBuckets.get(t)!.push(n);
     });
     const sortedTierKeys = Array.from(tierBuckets.keys()).sort((a, b) => a - b);
+    const tierIndexById = new Map<string, number>();
+    sortedTierKeys.forEach((k, ti) => {
+      tierBuckets.get(k)!.forEach((n) => tierIndexById.set(n.id, ti));
+    });
+    const hasSkipTier = edges.some((e) => {
+      const t1 = tierIndexById.get(e.from);
+      const t2 = tierIndexById.get(e.to);
+      return t1 !== undefined && t2 !== undefined && Math.abs(t1 - t2) > 1;
+    });
+    const hasSameRowEdge = edges.some((e) => {
+      const t1 = tierIndexById.get(e.from);
+      const t2 = tierIndexById.get(e.to);
+      return t1 !== undefined && t2 !== undefined && t1 === t2;
+    });
+
     const maxCols = Math.max(1, ...sortedTierKeys.map((k) => tierBuckets.get(k)!.length));
-    const boxW = maxCols >= 4 ? 188 : 218;
-    const colGap = maxCols >= 4 ? 38 : 64;
-    const tierGapY = 92;
-    const extraSideMargin = 34; // room for curved skip-tier edges
+    const boxW = maxCols >= 4 ? 190 : 216;
+    const colGap = maxCols >= 4 ? 56 : hasSameRowEdge ? 116 : 82;
+    const tierGapY = 98;
+    const extraSideMargin = hasSkipTier ? 128 : 28;
     const innerRowW = maxCols * boxW + (maxCols - 1) * colGap;
-    const width = Math.max(760, (padX + extraSideMargin) * 2 + innerRowW);
+    const width = Math.max(hasSkipTier ? 960 : 780, (padX + extraSideMargin) * 2 + innerRowW);
 
     const positioned: PositionedNode[] = [];
     let cursorY = padY;
@@ -406,6 +421,13 @@ function computeGraphEdges(): ComputedEdge[] {
     return node.x + node.w / 2 - span / 2 + (pos / (list.length - 1)) * span;
   };
 
+  const minNodeX = Math.min(...layout.positioned.map((n) => n.x));
+  const maxNodeX = Math.max(...layout.positioned.map((n) => n.x + n.w));
+  const leftGutterBase = Math.max(46, minNodeX / 2);
+  const rightGutterBase = Math.min(layout.width - 46, maxNodeX + (layout.width - maxNodeX) / 2);
+  let leftSkipCount = 0;
+  let rightSkipCount = 0;
+
   edges.forEach((e, idx) => {
     const from = nodeMap.get(e.from);
     const to = nodeMap.get(e.to);
@@ -416,6 +438,7 @@ function computeGraphEdges(): ComputedEdge[] {
     const hasReverse = edges.some((o, j) => j !== idx && o.from === e.to && o.to === e.from);
     const isReverseSecond =
       hasReverse && edges.findIndex((o) => o.from === e.to && o.to === e.from) < idx;
+    const pillW = e.label ? Math.max(54, measureUnits(e.label) * 10.8 + 14) : 0;
 
     if (r1 === r2) {
       // Same row horizontal connection
@@ -425,9 +448,10 @@ function computeGraphEdges(): ComputedEdge[] {
       const ex = dir > 0 ? to.x - 4 : to.x + to.w + 4;
       const ey = to.y + to.h / 2 + (hasReverse ? (isReverseSecond ? 10 : -10) : 0);
       const colSpan = Math.abs((to.colIndex ?? 0) - (from.colIndex ?? 0));
+      const gapW = Math.abs(ex - sx);
+
       if (colSpan > 1) {
-        // Arc gracefully over intermediate node in same row
-        const bendY = Math.min(from.y, to.y) - 34;
+        const bendY = Math.min(from.y, to.y) - 38;
         const cx = (sx + ex) / 2;
         results.push({
           edge: e,
@@ -435,9 +459,20 @@ function computeGraphEdges(): ComputedEdge[] {
           lx: cx,
           ly: bendY + 8,
         });
+      } else if (pillW > gapW - 10) {
+        // Label wider than horizontal gap: lift pill cleanly into the empty corridor above/below the row
+        const mx = (sx + ex) / 2;
+        const liftAbove = r1 > 0;
+        const ly = liftAbove ? Math.min(from.y, to.y) - 18 : Math.max(from.y + from.h, to.y + to.h) + 18;
+        results.push({
+          edge: e,
+          d: `M ${sx} ${sy} L ${ex} ${ey}`,
+          lx: mx,
+          ly,
+        });
       } else {
         const mx = (sx + ex) / 2;
-        const my = (sy + ey) / 2 + (hasReverse ? (isReverseSecond ? 14 : -14) : -12);
+        const my = (sy + ey) / 2 + (hasReverse ? (isReverseSecond ? 14 : -14) : -13);
         results.push({
           edge: e,
           d: `M ${sx} ${sy} L ${ex} ${ey}`,
@@ -456,30 +491,46 @@ function computeGraphEdges(): ComputedEdge[] {
     const ey = down ? to.y - 4 : to.y + to.h + 4;
 
     if (tierDiff > 1 && effectiveKind === 'org') {
-      // Skip-tier edge: route smoothly along the nearer outer side margin so it never cuts across middle tier cards
-      const avgX = (sx + ex) / 2;
-      const goLeft = avgX < layout.width / 2;
-      const sideX = goLeft ? 20 : layout.width - 20;
-      const startSideX = goLeft ? from.x - 3 : from.x + from.w + 3;
-      const startSideY = from.y + from.h / 2;
-      const endSideX = goLeft ? to.x - 4 : to.x + to.w + 4;
-      const endSideY = to.y + to.h / 2;
-      const midY = (startSideY + endSideY) / 2;
+      // Skip-tier edge: route via dedicated outer side gutter using cubic Bezier in horizontal corridors
+      const toCenter = to.x + to.w / 2;
+      const fromCenter = from.x + from.w / 2;
+      const goLeft =
+        Math.abs(toCenter - layout.width / 2) > 12
+          ? toCenter < layout.width / 2
+          : fromCenter < layout.width / 2;
+      const laneIdx = goLeft ? leftSkipCount++ : rightSkipCount++;
+      const gutterX = goLeft
+        ? Math.max(24, leftGutterBase - laneIdx * 16)
+        : Math.min(layout.width - 24, rightGutterBase + laneIdx * 16);
+
+      const startX = goLeft ? from.x + 26 : from.x + from.w - 26;
+      const startY = down ? from.y + from.h + 3 : from.y - 3;
+      const endX = goLeft ? to.x + 26 : to.x + to.w - 26;
+      const endY = down ? to.y - 4 : to.y + to.h + 4;
+      const c1y = down ? startY + 34 : startY - 34;
+      const c2y = down ? endY - 34 : endY + 34;
+      const midY = (startY + endY) / 2 + (laneIdx % 2 === 1 ? 26 : 0);
+
+      // Keep label safely inside the outer gutter and away from middle-tier boxes
+      const halfPill = pillW / 2;
+      const safeLabelX = goLeft
+        ? Math.min(minNodeX - halfPill - 10, Math.max(halfPill + 6, gutterX))
+        : Math.max(maxNodeX + halfPill + 10, Math.min(layout.width - halfPill - 6, gutterX));
+
       results.push({
         edge: e,
-        d: `M ${startSideX} ${startSideY} Q ${sideX} ${midY} ${endSideX} ${endSideY}`,
-        lx: goLeft ? Math.min(startSideX, endSideX) - 10 : Math.max(startSideX, endSideX) + 10,
+        d: `M ${startX} ${startY} C ${gutterX} ${c1y}, ${gutterX} ${c2y}, ${endX} ${endY}`,
+        lx: safeLabelX,
         ly: midY,
       });
       return;
     }
 
-    // Adjacent tier edge: gentle S-curve / straight with clean midpoint pill
+    // Adjacent tier edge: gentle quadratic curve with midpoint pill in the open tier corridor
     const midY = (sy + ey) / 2;
     const curveShift = hasReverse ? (isReverseSecond ? 18 : -18) : 0;
     const cx = (sx + ex) / 2 + curveShift;
     const cy = midY;
-    // Quadratic bezier midpoint at t=0.5: 0.25*P0 + 0.5*P1 + 0.25*P2
     const lx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
     const ly = 0.25 * sy + 0.5 * cy + 0.25 * ey;
     results.push({
@@ -490,14 +541,41 @@ function computeGraphEdges(): ComputedEdge[] {
     });
   });
 
-  // Gentle anti-overlap nudge for edge labels that end up close to each other
+  // Collision-avoidance pass: ensure no edge label pill overlaps any node box or other pill
+  const intersectsNode = (cx: number, cy: number, halfW: number) => {
+    const l1 = cx - halfW - 3;
+    const r1 = cx + halfW + 3;
+    const t1 = cy - 11;
+    const b1 = cy + 11;
+    return layout.positioned.some(
+      (n) => l1 < n.x + n.w + 3 && r1 > n.x - 3 && t1 < n.y + n.h + 3 && b1 > n.y - 3
+    );
+  };
+
   for (let i = 0; i < results.length; i++) {
+    const a = results[i];
+    if (!a.edge.label) continue;
+    const pwA = Math.max(54, measureUnits(a.edge.label) * 10.8 + 14);
+    const halfA = pwA / 2;
+
+    // 1. Resolve overlaps with earlier pills
     for (let j = 0; j < i; j++) {
-      const a = results[i];
       const b = results[j];
-      if (!a.edge.label || !b.edge.label) continue;
-      if (Math.abs(a.ly - b.ly) < 20 && Math.abs(a.lx - b.lx) < 110) {
-        a.ly += 21;
+      if (!b.edge.label) continue;
+      const pwB = Math.max(54, measureUnits(b.edge.label) * 10.8 + 14);
+      if (Math.abs(a.ly - b.ly) < 22 && Math.abs(a.lx - b.lx) < (pwA + pwB) / 2 + 8) {
+        a.ly += 23;
+      }
+    }
+
+    // 2. If still overlapping any node box, nudge cleanly vertically into the nearest clear corridor
+    if (intersectsNode(a.lx, a.ly, halfA)) {
+      const candidates = [-20, 20, -34, 34, -48, 48];
+      for (const dy of candidates) {
+        if (a.ly + dy > 14 && a.ly + dy < layout.height - 14 && !intersectsNode(a.lx, a.ly + dy, halfA)) {
+          a.ly += dy;
+          break;
+        }
       }
     }
   }
