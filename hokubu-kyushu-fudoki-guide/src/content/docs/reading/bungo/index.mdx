@@ -101,3 +101,29 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
     { id: 'bge', label: '沿岸・別府湾・半島（海部・大分・速見・国埼）', sub: '白水郎と海藻、碩田国、血の池・鉄輪・由布岳、田野の白鳥', tone: 'accent' },
   ]}
 />
+
+## 豊後国の登場人物・組織関係図
+
+<StructureDiagram
+  kind="org"
+  title="『豊後国風土記』主要な登場人物・氏族・勢力の関係図"
+  caption="景行天皇の巡幸を中心に、参迎する女酋・神、豊国直の祖・菟名手、山野に抗戦する土蜘蛛、および沿岸の白水郎の相関"
+  nodes={[
+    { id: 'bg-court', role: '王権', label: '景行天皇（纏向日代宮）', sub: '日田・球珠・直入・大野・大分・速見・国埼を巡幸', group: 'court', tier: 0 },
+    { id: 'bg-unate', role: '豊国直の祖', label: '菟名手（うなて）', sub: '白鳥が餅・芋草に化する瑞祥を奏上し「豊国」の由来となる', group: 'court', tier: 0 },
+    { id: 'bg-hayatsu', role: '速見の女酋', label: '速津媛（はやつひめ）', sub: '一処の長として参迎し、鼠磐窟の青・白や打猨らの動向を報告', group: 'local', tier: 1 },
+    { id: 'bg-hisatsu', role: '日田の女神', label: '久津媛（ひさつひめ）', sub: '人の姿に化して参迎し、日田の国の消息を弁じ申す', group: 'spirit', tier: 1 },
+    { id: 'bg-ama', role: '沿岸海民', label: '海部郡の白水郎（あま）', sub: '豊後水道沿岸で鮑・海藻などを採る海人集団', group: 'migrant', tier: 2 },
+    { id: 'bg-tsuchi', role: '抗戦土蜘蛛', label: '青・白（速見）／打猨・八田・國摩侶（直入）', sub: '鼠磐窟・禰疑野・海石榴市で抗戦し椿の椎・討伐を受ける', group: 'conflict', tier: 2 },
+    { id: 'bg-tano', role: '速見の在地', label: '田野の百姓・頸峰の田主と鹿', sub: '餅を射て荒廃する奢りの戒め／苗を守り誓う鹿の伝承', group: 'local', tier: 2 },
+  ]}
+  edges={[
+    { from: 'bg-court', to: 'bg-unate', label: '豊国治定の遣使' },
+    { from: 'bg-hayatsu', to: 'bg-court', label: '参迎・土蜘蛛の所在奏上' },
+    { from: 'bg-hisatsu', to: 'bg-court', label: '国の消息を奏上', style: 'dashed' },
+    { from: 'bg-court', to: 'bg-tsuchi', label: '蹶石の占い・海石榴の椎で討伐', style: 'conflict' },
+    { from: 'bg-hayatsu', to: 'bg-tsuchi', label: '鼠磐窟・直入の動向を監視', style: 'dashed' },
+    { from: 'bg-court', to: 'bg-ama', label: '沿岸巡幸・郡名由来' },
+    { from: 'bg-unate', to: 'bg-tano', label: '白鳥と餅の瑞祥↔奢りの対比', style: 'dashed' },
+  ]}
+/>

@@ -170,23 +170,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
-## 人物関係図
+## 人物・組織の関係図
 
 <StructureDiagram
-  kind="relations"
-  title="佐嘉川「賢女」伝承の登場人物と祭祀の流れ"
-  caption="「荒神の災い」に対し、大荒田が占い、土蜘蛛二女の祭祀知識によって和解（応和）へ至る構造です。"
+  kind="org"
+  title="佐嘉川「賢女」伝承の登場人物・組織と祭祀の関係図"
+  caption="県主の祖・大荒田と「土蜘蛛」二女（賢女）、下田村の土製品、佐嘉川上流の荒ぶる神の相関を示します。"
   nodes={[
-    { id: 'ooarata', label: '大荒田（県主祖）', sub: '占いで問い祭りを執行', tone: 'primary' },
-    { id: 'women', label: '大山田女・狭山田女', sub: '土蜘蛛・賢女と称される', tone: 'accent' },
-    { id: 'arami', label: '川上の荒神', sub: '往来の人を殺傷・後に応和', tone: 'muted' },
-    { id: 'clay', label: '下田村の土製品', sub: '大荒田が製作・人形と馬形', tone: 'secondary' },
+    { id: 'ooarata', role: '県主の祖', label: '大荒田（おおあらた）', sub: '佐嘉の有力首長。占いで対処を問い、人形・馬形を作り祀る', group: 'local', tier: 0 },
+    { id: 'women', role: '土蜘蛛・賢女', label: '大山田女・狭山田女', sub: '在地の儀礼知識を伝え「賢女」と称えられた二人の女', group: 'migrant', tier: 0 },
+    { id: 'clay', role: '祭祀具', label: '下田村の土製人形・馬形', sub: '大荒田が助言に従って製作し神前へ奉納', group: 'local', tier: 1 },
+    { id: 'arami', role: '境界の荒神', label: '佐嘉川上流の荒ぶる神', sub: '往来の人の半ばを殺していたが、祭祀により応和', group: 'spirit', tier: 1 },
   ]}
   edges={[
-    { from: 'ooarata', to: 'arami', label: '占いで対処を問う' },
-    { from: 'women', to: 'ooarata', label: '祭祀の方法を進言' },
-    { from: 'women', to: 'clay', label: '土で作るよう助言' },
-    { from: 'clay', to: 'arami', label: '祀り神が応和' },
+    { from: 'women', to: 'ooarata', label: '祭祀の方法を進言', style: 'dashed' },
+    { from: 'ooarata', to: 'clay', label: '下田村の土で製作' },
+    { from: 'ooarata', to: 'arami', label: '占いで神意を問う', style: 'dashed' },
+    { from: 'clay', to: 'arami', label: '奉納により神が和ぐ', style: 'dashed' },
   ]}
 />
 

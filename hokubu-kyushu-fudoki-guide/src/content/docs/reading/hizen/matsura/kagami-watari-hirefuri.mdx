@@ -146,25 +146,24 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
-## 人物関係図
+## 人物・組織の関係図
 
 <StructureDiagram
-  kind="relations"
-  title="鏡渡・褶振峯の登場人物と動き"
-  caption="前半の「別離と鏡・褶」と、後半の「異類婚姻譚と沼の消失」が2段階で重なる構造です。"
+  kind="org"
+  title="鏡渡・褶振峯（大伴狭手彦・弟日姫子・日下部君・蛇神）の関係図"
+  caption="宣化朝の対外派遣を背景に、中央将軍・松浦の在地豪族（日下部君の祖）・山頂沼の蛇神が交錯する構図です。"
   nodes={[
-    { id: 'court', label: '武少広国押楯天皇', sub: '宣化朝（任那・百済派遣）', tone: 'secondary' },
-    { id: 'satehiko', label: '大伴狭手彦連', sub: '鏡を贈り船出する', tone: 'primary' },
-    { id: 'otohi', label: '弟日姫子', sub: '篠原村・日下部君の祖', tone: 'accent' },
-    { id: 'snake', label: '蛇体の存在', sub: '狭手彦に似た姿で通う', tone: 'muted' },
-    { id: 'kin', label: '従女・親族', sub: '知らせを受け峯に墓を造る', tone: 'secondary' },
+    { id: 'court', role: '王権（宣化朝）', label: '武少広国押楯天皇（宣化）', sub: '任那救援・百済支援のため将軍を派遣', group: 'court', tier: 0 },
+    { id: 'satehiko', role: '中央軍事氏族', label: '大伴狭手彦連', sub: '篠原村で求婚・鏡を贈ったのち渡海', group: 'court', tier: 0 },
+    { id: 'otohi', role: '松浦の在地女性', label: '弟日姫子（おとひひめこ）', sub: '篠原村・日下部君の祖。褶振峯で領巾を振る', group: 'local', tier: 1 },
+    { id: 'kin', role: '在地親族集団', label: '従女・親族（日下部君一族）', sub: '異変の急報を受け、沼底の遺骸を峯の南に葬る', group: 'local', tier: 1 },
+    { id: 'snake', role: '山沼の霊異', label: '褶振峯山頂沼の蛇神', sub: '狭手彦に似た姿で夜ごとに通い、麻糸の先に正体を現す', group: 'spirit', tier: 2 },
   ]}
   edges={[
-    { from: 'court', to: 'satehiko', label: '派遣を命じる' },
-    { from: 'satehiko', to: 'otohi', label: '求婚・鏡を贈る' },
-    { from: 'snake', to: 'otohi', label: '五日後に通う' },
-    { from: 'otohi', to: 'snake', label: '麻糸でたどる' },
-    { from: 'otohi', to: 'kin', label: '従女が急報' },
+    { from: 'court', to: 'satehiko', label: '任那・百済へ派遣' },
+    { from: 'satehiko', to: 'otohi', label: '求婚・鏡を贈る', style: 'dashed', bidirectional: true },
+    { from: 'otohi', to: 'kin', label: '従女が急報・峯南に葬送', style: 'dashed' },
+    { from: 'snake', to: 'otohi', label: '五日後に通う→麻糸で追跡', style: 'conflict', bidirectional: true },
   ]}
 />
 

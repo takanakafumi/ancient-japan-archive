@@ -179,6 +179,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+<StructureDiagram
+  kind="org"
+  title="直入郡をめぐる景行天皇・土蜘蛛三人・大野郡戦線の関係図"
+  caption="禰疑野の三人の土蜘蛛に対する蹶石野での誓約と、隣接する大野郡（海石榴市・血田）へ連動する討伐構図です。"
+  nodes={[
+    { id: 'nr-keiko', role: '王権', label: '景行天皇（宮処野行宮）', sub: '蹶石野で大石を蹴り上げ、討伐の成否を神に誓約', group: 'court', tier: 0 },
+    { id: 'nr-rebels', role: '禰疑野の土蜘蛛', label: '打猨・八田・國摩侶', sub: '直入郡禰疑野に拠り皇命に抗する三人の首長', group: 'conflict', tier: 1 },
+    { id: 'nr-ono', role: '連動戦線（大野郡）', label: '海石榴市・血田の激戦', sub: '海石榴（つばき）の椎を作り、土蜘蛛を討ち破った地', group: 'conflict', tier: 2 },
+    { id: 'nr-spirit', role: '土地の霊異', label: '球覃郷の蛇靇（みずち）・蹶石', sub: '泉に現れた蛇靇と、柏葉のように舞い上がった占いの巨石', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'nr-keiko', to: 'nr-rebels', label: '討伐を宣言・進軍', style: 'conflict' },
+    { from: 'nr-keiko', to: 'nr-spirit', label: '巨石を蹴り勝敗を誓約', style: 'dashed' },
+    { from: 'nr-rebels', to: 'nr-ono', label: '大野郡方面での決戦へ連動', style: 'conflict' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 蹶石野条の「長さ六尺・幅三尺・厚さ一尺五寸の石を蹴り上げる」伝承は、『日本書紀』景行天皇12年10月条の「柏峡大野の踏石」と寸法までほぼ一致しており、記紀と九州風土記が共通の原伝承（または相互参照）を持つ代表例として知られます。

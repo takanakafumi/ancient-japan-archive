@@ -117,3 +117,25 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
     { id: 'cg3', label: '朝廷記録所引の断片', sub: '腹赤魚（筑後・肥後二国より天平15年正月4日初供、『年中行事抄』所引『官曹事類』）', tone: 'accent' },
   ]}
 />
+
+## 筑後国の登場人物・組織関係図
+
+<StructureDiagram
+  kind="org"
+  title="『筑後国風土記』逸文 主要登場人物・氏族・組織の関係図"
+  caption="筑紫君一族（甕依姫・磐井）、継体朝の官軍、景行天皇の巡幸、国境の荒神、および朝廷への腹赤魚貢納の関係"
+  nodes={[
+    { id: 'cg-court', role: 'ヤマト王権', label: '継体朝の官軍／景行天皇・奈良朝廷', sub: '磐井討伐軍／生葉・三毛巡幸／天平15年腹赤魚貢納先', group: 'court', tier: 0 },
+    { id: 'cg-iwai', role: '筑紫の大豪族', label: '筑紫君磐井（上妻県）', sub: '生前に壮大な墓・衙頭（石人石馬）を造営。豊前上膳県へ敗走', group: 'conflict', tier: 1 },
+    { id: 'cg-mikayori', role: '筑紫君の祖・祝', label: '甕依姫（みかよりひめ）', sub: '筑前・筑後国境の祝に立てられ荒ぶる神を鎮める', group: 'local', tier: 1 },
+    { id: 'cg-tomb', role: '墓域・在地社会', label: '上妻県の墓域・衙頭（石人・解部・偸人）', sub: '政庁の裁きを模した石造物群。官軍により手や頭を破壊される', group: 'local', tier: 2 },
+    { id: 'cg-god', role: '国境の荒神', label: '筑前・筑後国境の荒ぶる神', sub: '峻岨な坂で往来の半ばを奪ったが甕依姫の祭祀で和ぐ', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'cg-court', to: 'cg-iwai', label: '武力衝突・敗走', style: 'conflict', bidirectional: true },
+    { from: 'cg-iwai', to: 'cg-tomb', label: '生前に造営・石造物配置' },
+    { from: 'cg-court', to: 'cg-tomb', label: '官軍が石人の手・石馬の頭を破壊', style: 'conflict' },
+    { from: 'cg-mikayori', to: 'cg-iwai', label: '同じ「筑紫君」の系譜', style: 'dashed', bidirectional: true },
+    { from: 'cg-mikayori', to: 'cg-god', label: '祝として祭祀・鎮祭', style: 'dashed' },
+  ]}
+/>

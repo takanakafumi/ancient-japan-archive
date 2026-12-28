@@ -1,0 +1,162 @@
+---
+title: 北部九州五か国 登場人物・氏族・組織の関係図
+description: 肥前・豊後・筑前・筑後・豊前の風土記に登場する王権・中央氏族・県主・女酋・祝・土蜘蛛・海人・渡来勢力の組織構造と人物相関を3つの関係図で一望する。
+draft: false
+type: historical
+region: cross-regional
+source_status: multiple_sources
+period:
+  - ancient
+tags:
+  - 人物・氏族
+  - 人物関係図
+  - 組織図
+  - 王権
+  - 県主
+  - 女酋
+  - 土蜘蛛
+  - 海人
+  - 渡来系
+sources:
+  - hizen-fudoki
+  - bungo-fudoki
+  - chikuzen-fudoki-fragments
+  - chikugo-fudoki-fragments
+  - buzen-fudoki-fragments
+  - nihon-shoki
+  - kojiki
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - people/female-chiefs-and-priestesses
+  - people/tsuchigumo-and-local-powers
+  - worship/aragami-and-pacification
+  - essays/kiki-fudoki-comparison
+  - reading
+sidebar:
+  order: 1
+---
+
+import StructureDiagram from '../../../components/StructureDiagram.astro';
+
+## 概要
+
+北部九州五か国の風土記には、巡幸・遠征を行う<strong>ヤマト王権と中央氏族</strong>、地域を治める<strong>君・県主・女酋・祝（はふり）</strong>、山野や離島の<strong>土蜘蛛・白水郎（海人）</strong>、さらには朝鮮半島と関わる<strong>渡来系集団や外来の神</strong>まで、多数の登場人物と組織が交錯します。本ページでは、五か国全体の組織構造図と、完本二国（肥前・豊後）・逸文三国（筑前・筑後・豊前）それぞれの人物・組織関係図を一覧し、誰がどの勢力に属し、どのような関係（帰順・奏上・派遣・祭祀・対立）にあったかを可視化します。
+
+:::note[図の読み方と史料上の注意]
+関係図は各風土記の<strong>【史料記述】</strong>に基づいて整理したものです。景行・仲哀・神功・継体などの時代層が異なる伝承を横断比較しているため、図中の接続は同一時点の同時存在ではなく、史料に描かれた役割・関係構造を示します。
+:::
+
+## 史料に書かれていること
+
+### 1. 北部九州五か国 全体の勢力・組織関係図
+
+<strong>【史料記述】</strong> 五か国の風土記を通覧すると、中央の王権・軍事氏族を上位に置きつつ、中間に地域首長（君・県主・女酋・祝）、その外縁・基盤に土蜘蛛・海人・渡来勢力および地域の神々が配される三層の組織構造が繰り返し現れます。
+
+<StructureDiagram
+  kind="org"
+  title="北部九州五か国 全体の組織・勢力構造図"
+  caption="風土記本文・逸文に登場する主要組織・勢力類型の接続関係（実線＝派遣・帰順・統率／破線＝祭祀・交流・系譜／赤線＝対立・討伐）"
+  nodes={[
+    { id: 'court', role: '王権', label: 'ヤマト王権（天皇・皇族）', sub: '景行天皇・日本武尊・仲哀天皇・神功皇后・継体天皇・来目皇子', group: 'court', tier: 0 },
+    { id: 'clans', role: '中央氏族・遣使', label: '中央軍事・外交氏族', sub: '大伴氏（狭手彦）・物部氏（麁鹿火）・阿曇連（百足）・健緒組', group: 'court', tier: 0 },
+    { id: 'kimi', role: '地域有力首長', label: '君・県主（豪族層）', sub: '筑紫君磐井・怡土県主五十跡手・佐嘉県主祖大荒田・肥君祖', group: 'local', tier: 1 },
+    { id: 'female', role: '在地女酋・祝', label: '女酋・祭祀者（女性首長）', sub: '速津媛・久津媛・速来津姫・甕依姫・大山田女／狭山田女', group: 'local', tier: 1 },
+    { id: 'tsuchigumo', role: '在地・抗戦勢力', label: '土蜘蛛（山野・堡の首長）', sub: '打猨・八田・國摩侶・青・白・浮穴沫媛（帰順例：大耳・垂耳）', group: 'conflict', tier: 2 },
+    { id: 'ama', role: '海域・渡来集団', label: '白水郎（海人）・渡来系', sub: '値嘉嶋／海部郡／志賀島の海人・三根郡忍海漢人・日桙苗裔', group: 'migrant', tier: 2 },
+    { id: 'gods', role: '神・霊異', label: '地域の神・荒ぶる神・渡来神', sub: '佐嘉川荒神・世田姫・姫社織女神・国境荒神・新羅国神（鹿春）', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'court', to: 'clans', label: '派遣・指揮' },
+    { from: 'court', to: 'kimi', label: '帰順・賜姓／反乱対峙', bidirectional: true },
+    { from: 'court', to: 'female', label: '参迎・土地事情の奏上' },
+    { from: 'clans', to: 'tsuchigumo', label: '討伐・鎮撫', style: 'conflict' },
+    { from: 'clans', to: 'ama', label: '海産物貢納・航路掌握' },
+    { from: 'female', to: 'tsuchigumo', label: '動向報告／儀礼知恵', style: 'dashed' },
+    { from: 'kimi', to: 'gods', label: '卜占・祝の擁立', style: 'dashed' },
+    { from: 'female', to: 'gods', label: '人形馬形・祭祀で和める', style: 'dashed' },
+    { from: 'ama', to: 'gods', label: '渡来神・海神信仰', style: 'dashed' },
+  ]}
+/>
+
+### 2. 肥前国・豊後国（完本二国）の登場人物・組織関係図
+
+<strong>【史料記述】</strong> 完本が現存する肥前・豊後では、景行天皇・日本武尊・大伴狭手彦らの巡幸・派遣を軸に、<strong>帰順して案内・貢納する側</strong>（速津媛・久津媛・速来津姫・大耳ら）と<strong>抗戦・討伐される側</strong>（打猨・八田・浮穴沫媛ら）、さらに<strong>荒ぶる神を鎮める在地ネットワーク</strong>（大荒田・大山田女／狭山田女・宗像の珂是古）が鮮明に対比されます。
+
+<StructureDiagram
+  kind="org"
+  title="肥前国・豊後国 主要登場人物・組織の相関図"
+  caption="完本二国の主要記事に登場する王権側・在地首長・祭祀者・土蜘蛛・神々の関係"
+  nodes={[
+    { id: 'keiko', role: '王権', label: '景行天皇・日本武尊・来目皇子', sub: '九州巡幸・命名・西征軍派遣の主体', group: 'court', tier: 0 },
+    { id: 'envoys', role: '遣使・将軍', label: '健緒組・阿曇連百足・大伴狭手彦', sub: '肥君の祖／値嘉嶋探索／任那・新羅派遣', group: 'court', tier: 0 },
+    { id: 'guides', role: '帰順・奏上', label: '速津媛・久津媛・速来津姫', sub: '豊後速見・日田・肥前彼杵の女酋（土地・敵情を奏上）', group: 'local', tier: 1 },
+    { id: 'mediators', role: '県主・祭祀者', label: '大荒田・大山田女／狭山田女・珂是古', sub: '佐嘉の県主祖と賢女／宗像郡から姫社を祀る者', group: 'local', tier: 1 },
+    { id: 'otohi', role: '松浦の在地', label: '弟日姫子（松浦郡篠原村）', sub: '大伴狭手彦と離別し褶振峯で領巾を振る', group: 'local', tier: 1 },
+    { id: 'rebels', role: '抗戦土蜘蛛', label: '打猨・八田・青・白・浮穴沫媛', sub: '直入・速見・彼杵・小城の堡・石窟に拠る勢力', group: 'conflict', tier: 2 },
+    { id: 'tribute', role: '海民・渡来工人', label: '大耳・垂耳（値嘉嶋）／忍海漢人（三根）', sub: '木の皮の鮑見本を献上／兵器製造のため定住', group: 'migrant', tier: 2 },
+    { id: 'hizenGods', role: '荒神・織女神', label: '佐嘉川荒神・姫社織女神・世田姫', sub: '往来を脅かす荒神と石神（祭祀で和ぐ）', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'keiko', to: 'envoys', label: '巡察・派遣を命じる' },
+    { from: 'guides', to: 'keiko', label: '参迎・土蜘蛛の動向奏上' },
+    { from: 'keiko', to: 'rebels', label: '柏峡・鼠磐窟で討伐', style: 'conflict' },
+    { from: 'envoys', to: 'tribute', label: '値嘉嶋探索・鮑貢納' },
+    { from: 'envoys', to: 'otohi', label: '狭手彦との婚姻・離別', style: 'dashed', bidirectional: true },
+    { from: 'guides', to: 'rebels', label: '青・白・打猨の所在を報告', style: 'dashed' },
+    { from: 'mediators', to: 'hizenGods', label: '土人形馬形・幡で鎮祭', style: 'dashed' },
+  ]}
+/>
+
+### 3. 筑前・筑後・豊前（逸文三国）の登場人物・組織関係図
+
+<strong>【史料記述】</strong> 逸文で伝わる筑前・筑後・豊前では、6世紀最大の地域衝突である<strong>筑紫君磐井と官軍の対峙</strong>、<strong>怡土県主の祖・五十跡手と仲哀・神功の外交的協調</strong>、<strong>筑紫君の祖・甕依姫による国境荒神の鎮祭</strong>、そして<strong>新羅国神の渡来と香春三岳の採銅</strong>という、北部九州中核部の政治・軍事・祭祀関係が浮かび上がります。
+
+<StructureDiagram
+  kind="org"
+  title="筑前・筑後・豊前（逸文三国）主要人物・組織の相関図"
+  caption="逸文三国に見える王権・地域首長・渡来神・境界祭祀の関係構造"
+  nodes={[
+    { id: 'chuai', role: '王権（仲哀・神功）', label: '仲哀天皇・神功皇后', sub: '筑紫来航・哿襲宮・鎮懐石・新羅遠征伝承', group: 'court', tier: 0 },
+    { id: 'kangun', role: '王権（継体朝官軍）', label: '継体天皇の官軍（物部氏ら）', sub: '磐井討伐軍。墓の石人・石馬を破壊したと記す', group: 'court', tier: 0 },
+    { id: 'itote', role: '怡土県主の祖', label: '五十跡手（いとて）', sub: '引嶋で榊に玉・鏡・剣を掛け出迎え。日桙の苗裔と名乗る', group: 'local', tier: 1 },
+    { id: 'mikayori', role: '筑紫君の祖・祝', label: '甕依姫（みかよりひめ）', sub: '筑前・筑後国境の祝に立てられ荒神を和める', group: 'local', tier: 1 },
+    { id: 'iwai', role: '筑紫の大豪族', label: '筑紫君磐井（上妻県）', sub: '生前に壮大な墓と衙頭（別区）を造営。豊前上膳県へ逃れ死去', group: 'conflict', tier: 1 },
+    { id: 'hiboko', role: '渡来系始祖・神', label: '高麗意呂山の日桙／新羅国神（鹿春）', sub: '五十跡手の始祖伝承／香春三岳へ渡来した神と銅資源', group: 'migrant', tier: 2 },
+    { id: 'borderGod', role: '国境・海上神', label: '筑紫国境の荒神／胸肩三女神', sub: '峠で往来を奪う荒神／宗像の海上神（身形の玉）', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'itote', to: 'chuai', label: '引嶋で出迎え・三種献上' },
+    { from: 'kangun', to: 'iwai', label: '武力衝突・敗走と石人破壊', style: 'conflict', bidirectional: true },
+    { from: 'hiboko', to: 'itote', label: '苗裔（子孫）の系譜伝承', style: 'dashed' },
+    { from: 'mikayori', to: 'borderGod', label: '祝として祭祀・鎮魂', style: 'dashed' },
+    { from: 'mikayori', to: 'iwai', label: '同じ「筑紫君」系の系譜', style: 'dashed', bidirectional: true },
+    { from: 'chuai', to: 'borderGod', label: '遠征時の祈願・鎮懐石', style: 'dashed' },
+    { from: 'chuai', to: 'hiboko', label: '鏡山・香春周辺の伝承接点', style: 'dashed' },
+  ]}
+/>
+
+### 4. 主要組織・勢力から該当記事へ辿る
+
+| 組織・勢力区分 | 代表的な登場人物・集団 | 関連する現代語訳・小説ページ |
+| --- | --- | --- |
+| ヤマト王権・中央氏族 | 景行天皇・日本武尊・仲哀天皇・神功皇后・大伴狭手彦・阿曇連百足・物部氏 | <a href="/ancient-japan-archive/reading/hizen/sokki/">肥前総記</a> ／ <a href="/ancient-japan-archive/reading/hizen/matsura/kagami-watari-hirefuri/">松浦・褶振峯</a> ／ <a href="/ancient-japan-archive/essays/kiki-fudoki-comparison/">記紀対照ガイド</a> |
+| 筑紫君・県主クラス | 筑紫君磐井・甕依姫・怡土県主五十跡手・佐嘉県主祖大荒田・肥君祖健緒組 | <a href="/ancient-japan-archive/reading/chikugo/iwai-no-haka/">筑後・磐井の墓</a> ／ <a href="/ancient-japan-archive/reading/chikuzen/ito-itote-and-stones/">筑前・怡土郡</a> ／ <a href="/ancient-japan-archive/reading/hizen/saga/camphor-and-kenjo/">肥前・佐嘉郡</a> |
+| 在地の女酋・祭祀者 | 速津媛・久津媛・速来津姫・大山田女／狭山田女・宗像の珂是古 | <a href="/ancient-japan-archive/reading/bungo/hayami/hayatsuhime-and-hotsprings/">豊後・速見郡</a> ／ <a href="/ancient-japan-archive/reading/bungo/hita/">豊後・日田郡</a> ／ <a href="/ancient-japan-archive/reading/hizen/kii/himekoso/">肥前・姫社郷</a> |
+| 土蜘蛛・海人・渡来勢力 | 打猨・八田・青・白・大耳・垂耳・白水郎・忍海漢人・新羅国神 | <a href="/ancient-japan-archive/reading/bungo/naori/">豊後・直入郡</a> ／ <a href="/ancient-japan-archive/reading/hizen/matsura/chika-shima/">肥前・値嘉嶋</a> ／ <a href="/ancient-japan-archive/reading/buzen/kawara-and-kagamiyama/">豊前・鹿春郷</a> |
+
+## 出典・残存状況
+
+- <strong>一次史料（本文現存）</strong>：『肥前国風土記』『豊後国風土記』。
+- <strong>一次史料（逸文・関連正史）</strong>：『筑前国風土記』『筑後国風土記』『豊前国風土記』各逸文、および対照史料としての『古事記』『日本書紀』。
+- <strong>参照校訂本</strong>：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。
+
+## 現在の土地との関係
+
+<strong>【研究知見】</strong> 古代北部九州の政治秩序は、単一の豪族が全域を統治していたのではなく、玄界灘沿岸の怡土・奴・宗像、筑紫平野の筑紫君・佐嘉、肥前西海の海人勢力、豊前・豊後の宇佐・豊国勢力といった複数の地域ブロックが、それぞれヤマト王権や朝鮮半島諸国と重層的に結びついていたと考えられています。風土記に現れる「君・県主・女酋・土蜘蛛・白水郎・漢部」という多彩な肩書は、8世紀初頭の律令国家から見たその重層性の記憶を反映しています。
+
+## 独自考察・未解決の問題
+
+:::caution[独自考察・未確定]
+本ページの相関図では、同じ「筑紫君」の系譜に連なる<strong>甕依姫</strong>（国境の荒神を鎮めて地域の往来を守った祝）と<strong>筑紫君磐井</strong>（6世紀に官軍と対峙した大豪族）を並べて示しましたが、両者が歴史上の系譜で何代離れていたのか、あるいは磐井の乱後の筑紫君氏の再編が風土記逸文の語りにどう影響したのかは確定していません。また「土蜘蛛」と「県主・女酋」の境界が、実態の集団差なのか王権への帰順態度の差による呼称の使い分けなのかも、継続して検証すべき課題です。
+:::

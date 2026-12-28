@@ -99,3 +99,23 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
     { id: 'bz3', label: '存疑・古風土記外（明確に分離）', sub: '「広幡八幡大神」（或書曰・風土記の明記なく古風土記文体でないため除外扱い）', tone: 'accent' },
   ]}
 />
+
+## 豊前国の登場人物・組織関係図
+
+<StructureDiagram
+  kind="org"
+  title="『豊前国風土記』逸文 登場人物・渡来神・在地勢力の関係図"
+  caption="田河郡鹿春郷の新羅国神・採銅勢力、鏡山の気長足姫尊（神功皇后）、および中世宇佐八幡縁起への引用経路"
+  nodes={[
+    { id: 'bz-queen', role: '王権（伝承層）', label: '気長足姫尊（神功皇后）', sub: '田河郡鏡山で天神地祇を祀り、御鏡が石に化したと伝える', group: 'court', tier: 0 },
+    { id: 'bz-god', role: '渡来神', label: '新羅国の神（鹿春神）', sub: '新羅から自ら渡来して清らかな河原に住み着いた神', group: 'migrant', tier: 1 },
+    { id: 'bz-local', role: '在地・資源社会', label: '田河郡鹿春郷の民・採銅基盤', sub: '香春三岳の銅・黄楊・龍骨と清流の恩恵を受ける地域社会', group: 'local', tier: 1 },
+    { id: 'bz-usa', role: '中世の引用主体', label: '宇佐八幡宮縁起・歌学注釈', sub: '『御託宣集』『万葉集註釈』が豊前風土記逸文を引用・保存', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'bz-queen', to: 'bz-local', label: '鏡山での祭祀・地名由来', style: 'dashed' },
+    { from: 'bz-god', to: 'bz-local', label: '渡来定住・三峰の銅と守護', style: 'dashed', bidirectional: true },
+    { from: 'bz-god', to: 'bz-usa', label: '中世宇佐信仰の文脈で引用', style: 'dashed' },
+    { from: 'bz-local', to: 'bz-usa', label: '第二峯／第三峯の異同を伝存', style: 'dashed' },
+  ]}
+/>

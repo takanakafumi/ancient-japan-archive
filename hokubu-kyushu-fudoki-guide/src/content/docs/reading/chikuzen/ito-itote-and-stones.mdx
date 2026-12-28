@@ -187,6 +187,23 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
   ]}
 />
 
+<StructureDiagram
+  kind="org"
+  title="怡土郡（五十跡手・日桙系譜・仲哀天皇・神功皇后）の関係図"
+  caption="関門海峡の引嶋における五十跡手の出迎えと渡来系出自（日桙苗裔）、および深江の鎮懐石・在地伝承（建部牛麻呂）の連関です。"
+  nodes={[
+    { id: 'it-court', role: '王権（仲哀・神功）', label: '足仲彦天皇（仲哀）・神功皇后', sub: '球磨・噌唹討伐と新羅渡海のため筑紫へ来航', group: 'court', tier: 0 },
+    { id: 'it-itote', role: '怡土県主の祖', label: '五十跡手（いとて）', sub: '引嶋で榊に八尺瓊・白銅鏡・十握剣を掛け参迎。「恪勤国」と称賛', group: 'local', tier: 1 },
+    { id: 'it-hiboko', role: '渡来系始祖', label: '高麗国意呂山の日桙', sub: '五十跡手が自ら名乗った天降りの始祖（記紀の天之日矛伝承と響き合う）', group: 'migrant', tier: 2 },
+    { id: 'it-local', role: '深江の在地伝承', label: '鎮懐石（二白石）と那珂郡の口伝', sub: '深江の民間安産信仰、および山上憶良へ伝えた建部牛麻呂の口伝', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'it-itote', to: 'it-court', label: '引嶋で三種宝物を献上' },
+    { from: 'it-hiboko', to: 'it-itote', label: '苗裔（子孫）を名乗る', style: 'dashed' },
+    { from: 'it-court', to: 'it-local', label: '二白石を腰に挿み安産祈願', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 五十跡手が名乗った「高麗国意呂山（こまのくにのおろやま）より天降った日桙」は、『古事記』『日本書紀』で「新羅王子・天之日矛（あめのひぼこ）」とされる伝承と響き合います。なお「高麗国」は朝鮮半島の広称または新羅との混同、「意呂山」は慶尚南道・蔚山（ウルサン）付近に比定する説などが古くから議論されています。

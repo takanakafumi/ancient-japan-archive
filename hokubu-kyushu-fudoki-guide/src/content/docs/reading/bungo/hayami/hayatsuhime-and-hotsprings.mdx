@@ -198,6 +198,25 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+<StructureDiagram
+  kind="org"
+  title="速見郡・速津媛の奏上と豊後山岳土蜘蛛の関係図"
+  caption="女酋・速津媛が景行天皇へ、速見郡内の鼠磐窟（青・白）と隣接する直入郡（打猨・八田・國摩侶）の勢力配置を報告した構図です。"
+  nodes={[
+    { id: 'hy-keiko', role: '王権', label: '景行天皇', sub: '速津媛の参迎を受け「速津媛国（速見郡）」と命名し討伐へ動く', group: 'court', tier: 0 },
+    { id: 'hy-hime', role: '一処の長（女酋）', label: '速津媛（はやつひめ）', sub: '速見の在地首長として参迎し、5人の土蜘蛛の名と拠点を奏上', group: 'local', tier: 1 },
+    { id: 'hy-aoshira', role: '速見の土蜘蛛', label: '青・白（鼠磐窟）', sub: '速見郡内の山中・鼠磐窟に拠る二人', group: 'conflict', tier: 2 },
+    { id: 'hy-naori', role: '直入の土蜘蛛', label: '打猨・八田・國摩侶（禰疑野）', sub: '強暴で皇命に従わず、後に直入・大野方面で討伐対象となる三人', group: 'conflict', tier: 2 },
+  ]}
+  edges={[
+    { from: 'hy-hime', to: 'hy-keiko', label: '参迎・敵情を奏上' },
+    { from: 'hy-keiko', to: 'hy-aoshira', label: '鼠磐窟へ討伐軍を向ける', style: 'conflict' },
+    { from: 'hy-keiko', to: 'hy-naori', label: '直入・大野方面で討伐', style: 'conflict' },
+    { from: 'hy-hime', to: 'hy-aoshira', label: '所在・動向を把握', style: 'dashed' },
+    { from: 'hy-hime', to: 'hy-naori', label: '隣郡勢力の強暴さを警告', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 現存『豊後国風土記』（九州甲類）の「柚富峰の石室」は簡潔な散文ですが、『塵袋』所引の「自然之冰室」（九州乙類）は「玉塼」「銀柱」「衢樽」「龍宮凌室」など漢詩文的な修辞が際立っています。この文体差は、九州風土記に二系統（甲類・乙類）が存在した根拠の一つとされます。
