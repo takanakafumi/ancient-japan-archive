@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  sources?: Array<string | { id: string }>;
+}
+
+const { sources = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const ids = sources
+  .map((item) => (typeof item === 'string' ? item : item?.id))
+  .filter((id): id is string => Boolean(id));
+
+const uniqueIds = [...new Set(ids)];
+const allSources = uniqueIds.length > 0 ? await getCollection('sources') : [];
+const sourceMap = new Map(allSources.map((entry) => [entry.id, entry]));
+
+const sourceTypeLabels: Record<string, string> = {
+  primary: '一次史料',
+  later_record: '後世史料',
+  research: '研究書・論文',
+  official: '公的資料',
+};
+
+const resolvedSources = uniqueIds.map((id) => ({
+  id,
+  entry: sourceMap.get(id),
+}));
+---
+
+{resolvedSources.length > 0 && (
+  <section class="archive-article-meta" aria-labelledby="article-sources-heading">
+    <h2 id="article-sources-heading" class="archive-article-meta__heading">
+      出典台帳の参照情報
+    </h2>
+    <ul class="archive-article-meta__list">
+      {resolvedSources.map(({ id, entry }) => {
+        if (!entry) {
+          return (
+            <li class="archive-article-meta__item">
+              <span>未登録の出典ID：<code>{id}</code></span>
+            </li>
+          );
+        }
+        const { data } = entry;
+        const isVerified = data.verification.status === 'verified';
+        const editionText = [
+          data.edition.title,
+          data.edition.editor_or_translator,
+          data.edition.publisher,
+          data.edition.publication_year,
+          data.edition.volume,
+        ]
+          .filter(Boolean)
+          .join('／');
+
+        return (
+          <li class="archive-article-meta__item">
+            <div class="archive-article-meta__row">
+              <a class="archive-article-meta__link" href={`${base}/sources/#${id}`}>
+                {data.title}
+              </a>
+              <span class="archive-badge">
+                {sourceTypeLabels[data.source_type] ?? data.source_type}
+              </span>
+              <span
+                class:list={[
+                  'archive-badge',
+                  isVerified ? 'archive-badge--published' : 'archive-badge--unverified',
+                ]}
+              >
+                {isVerified ? '書誌確認済' : '書誌未確認'}
+              </span>
+            </div>
+            {isVerified && editionText && (
+              <p class="archive-article-meta__detail">{editionText}</p>
+            )}
+            {isVerified && data.digital_references.length > 0 && (
+              <p class="archive-article-meta__detail">
+                デジタル参照：
+                {data.digital_references.map((ref, idx) => (
+                  <>
+                    {idx > 0 && '、'}
+                    <a href={ref.url} target="_blank" rel="noopener noreferrer">
+                      {ref.label}
+                    </a>
+                  </>
+                ))}
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}

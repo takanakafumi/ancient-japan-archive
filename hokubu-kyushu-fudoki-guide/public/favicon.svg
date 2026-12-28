@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="北部九州 古代風土記案内">
+  <style>
+    .bg { fill: #224b73; }
+    .scroll { fill: #f4f0e8; }
+    .ink { fill: #1c1b18; }
+    .accent { fill: #6c96c2; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #17273b; }
+      .scroll { fill: #e6e3dc; }
+      .ink { fill: #24221f; }
+      .accent { fill: #6c96c2; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <rect class="scroll" x="15" y="13" width="34" height="38" rx="3" />
+  <path class="accent" d="M15 13h34v6H15z" />
+  <path class="ink" d="M22 26h20v2.5H22zm0 7h16v2.5H22zm0 7h12v2.5H22z" />
+  <path class="accent" d="M40 43.5l4-5 4 5z" />
+</svg>

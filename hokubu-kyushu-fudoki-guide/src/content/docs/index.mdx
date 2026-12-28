@@ -16,37 +16,20 @@ hero:
       variant: minimal
 ---
 
+import CategoryCards from '../../components/CategoryCards.astro';
+import ArchiveStatusSummary from '../../components/ArchiveStatusSummary.astro';
+
+## 現在の公開状況
+
+ビルド時点で公開されている記事数と確認済み出典数です。記事が0件のカテゴリは「準備中（記事0件）」と表示し、誤って空ページへ遷移しないようにしています。
+
+<ArchiveStatusSummary />
+
 ## 五か国から探す
 
 対象地域は筑前・筑後・豊前・豊後・肥前の五か国です。国によって風土記の残存状況が異なるため、現存本文と逸文を区別して扱います。
 
-<div class="archive-grid">
-  <a class="archive-card" href="./fudoki/hizen/">
-    <p class="archive-card__title">肥前国</p>
-    <p class="archive-card__meta">風土記本文が現存（省略・脱落・伝本差に留意）</p>
-    <p class="archive-card__desc">佐嘉郡・松浦地域など、現存本文の校訂・底本を確認のうえ収録します。</p>
-  </a>
-  <a class="archive-card" href="./fudoki/bungo/">
-    <p class="archive-card__title">豊後国</p>
-    <p class="archive-card__meta">風土記本文が現存（省略・脱落・伝本差に留意）</p>
-    <p class="archive-card__desc">現存本文の底本・校訂本を確認しながら順次整備します。</p>
-  </a>
-  <a class="archive-card" href="./fudoki/chikuzen/">
-    <p class="archive-card__title">筑前国</p>
-    <p class="archive-card__meta">完本なし・逸文が伝存</p>
-    <p class="archive-card__desc">他文献に引用された逸文の引用元・文脈を確認して収録します。</p>
-  </a>
-  <a class="archive-card" href="./fudoki/chikugo/">
-    <p class="archive-card__title">筑後国</p>
-    <p class="archive-card__meta">完本なし・逸文が伝存</p>
-    <p class="archive-card__desc">逸文の引用元文献・異同を確認し、記紀や考古知見と分けて整理します。</p>
-  </a>
-  <a class="archive-card" href="./fudoki/buzen/">
-    <p class="archive-card__title">豊前国</p>
-    <p class="archive-card__meta">完本なし・逸文が伝存</p>
-    <p class="archive-card__desc">逸文の所在・引用元・本文を確実に確認できたものから収録します。</p>
-  </a>
-</div>
+<CategoryCards mode="regions" />
 
 ## 史料の残存状況について
 
@@ -57,28 +40,7 @@ hero:
 
 ## テーマから探す
 
-<div class="archive-grid">
-  <a class="archive-card" href="./people/">
-    <p class="archive-card__title">人物・氏族</p>
-    <p class="archive-card__desc">古代の地域勢力・人物・氏族に関する記述と研究知見。</p>
-  </a>
-  <a class="archive-card" href="./worship/">
-    <p class="archive-card__title">神と祭祀</p>
-    <p class="archive-card__desc">史料に見える神名・祭祀と、後世の神社縁起との区別。</p>
-  </a>
-  <a class="archive-card" href="./geography/">
-    <p class="archive-card__title">地理・地名・交通</p>
-    <p class="archive-card__desc">地名起源伝承、河川・海上交通、所在地比定の確度。</p>
-  </a>
-  <a class="archive-card" href="./sites/">
-    <p class="archive-card__title">古墳・遺跡・神社</p>
-    <p class="archive-card__desc">発掘調査報告書や公的資料に基づく現地・遺跡の知見。</p>
-  </a>
-  <a class="archive-card" href="./essays/">
-    <p class="archive-card__title">横断考察</p>
-    <p class="archive-card__desc">複数地域・複数史料を比較する横断的な論考。</p>
-  </a>
-</div>
+<CategoryCards mode="themes" />
 
 ## はじめにお読みください
 

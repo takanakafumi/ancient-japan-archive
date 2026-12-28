@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const ARTICLE_TYPES = new Set([
+  'fudoki',
+  'historical',
+  'worship',
+  'geography',
+  'site',
+  'essay',
+]);
+
+const allDocs = await getCollection('docs');
+const allSources = await getCollection('sources');
+
+const articles = allDocs.filter(
+  (entry) => entry.data.type !== undefined && ARTICLE_TYPES.has(entry.data.type)
+);
+
+const regions = [
+  {
+    key: 'hizen',
+    label: '肥前国',
+    status: '本文現存（省略・脱落・伝本差に留意）',
+  },
+  {
+    key: 'bungo',
+    label: '豊後国',
+    status: '本文現存（省略・脱落・伝本差に留意）',
+  },
+  {
+    key: 'chikuzen',
+    label: '筑前国',
+    status: '完本なし・逸文が伝存',
+  },
+  {
+    key: 'chikugo',
+    label: '筑後国',
+    status: '完本なし・逸文が伝存',
+  },
+  {
+    key: 'buzen',
+    label: '豊前国',
+    status: '完本なし・逸文が伝存',
+  },
+] as const;
+
+const rows = regions.map((r) => {
+  const regionArticles = articles.filter((e) => e.data.region === r.key);
+  const published = regionArticles.filter((e) => e.data.draft !== true).length;
+  const draft = regionArticles.filter((e) => e.data.draft === true).length;
+  const verifiedSources = allSources.filter(
+    (s) =>
+      s.data.verification.status === 'verified' &&
+      s.id.includes(r.key)
+  ).length;
+  const totalRegionSources = allSources.filter((s) =>
+    s.id.includes(r.key)
+  ).length;
+  return {
+    ...r,
+    published,
+    draft,
+    verifiedSources,
+    totalRegionSources,
+  };
+});
+
+const totalPublished = articles.filter((e) => e.data.draft !== true).length;
+const totalDraft = articles.filter((e) => e.data.draft === true).length;
+const totalVerifiedSources = allSources.filter(
+  (s) => s.data.verification.status === 'verified'
+).length;
+---
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">国名</th>
+        <th scope="col">史料の残存状況</th>
+        <th scope="col">公開記事</th>
+        <th scope="col">執筆中（非公開）</th>
+        <th scope="col">確認済出典（国別登録）</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">
+            {row.published > 0 ? (
+              <a href={`${base}/fudoki/${row.key}/`}>{row.label}</a>
+            ) : (
+              row.label
+            )}
+          </th>
+          <td>{row.status}</td>
+          <td>
+            <span
+              class:list={[
+                'archive-badge',
+                row.published > 0 ? 'archive-badge--published' : 'archive-badge--pending',
+              ]}
+            >
+              {row.published}件
+            </span>
+          </td>
+          <td>{row.draft}件</td>
+          <td>
+            {row.verifiedSources} / {row.totalRegionSources}件
+          </td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">合計（関連資料含む）</th>
+        <td>五か国・比較史料・公的資料</td>
+        <td><strong>{totalPublished}件</strong></td>
+        <td>{totalDraft}件</td>
+        <td>
+          <strong>
+            <a href={`${base}/sources/`}>
+              {totalVerifiedSources} / {allSources.length}件
+            </a>
+          </strong>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

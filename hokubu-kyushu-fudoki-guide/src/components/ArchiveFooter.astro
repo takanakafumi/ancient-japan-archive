@@ -1,0 +1,19 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import ArticleSources from './ArticleSources.astro';
+import RelatedArticles from './RelatedArticles.astro';
+
+const entryData = Astro.locals.starlightRoute?.entry?.data;
+const sources = entryData?.sources ?? [];
+const related = entryData?.related ?? [];
+const hasMeta = sources.length > 0 || related.length > 0;
+---
+
+{hasMeta && (
+  <div class="archive-article-footer">
+    <ArticleSources sources={sources} />
+    <RelatedArticles related={related} />
+  </div>
+)}
+
+<DefaultFooter />

@@ -154,7 +154,7 @@ Starlight の Frontmatter `draft` を使用する。
 - `draft: true`：本番ビルドに含めない
 - `draft: false` または未指定：本番ビルド対象
 
-ただし、公開候補であることと、内容が承認済みであることは別である。GitHub の Pull Request レビューで人間が承認した後に `main` へマージする。
+公開前には Pull Request 上で `npm run verify`（型・Zod・必須見出し・`related`・未確認出典排除・読了性レポート）を通過させ、デプロイ後に公開 URL の実機表示確認を行う。出典・書誌情報の推測補完禁止は常に厳守する。
 
 初期版では独自 `status` フィールドを追加しない。承認状態を記事 Frontmatter と GitHub 運用の二重管理にしない。
 

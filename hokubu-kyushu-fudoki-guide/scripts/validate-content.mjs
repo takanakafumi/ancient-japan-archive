@@ -8,6 +8,7 @@ const projectRoot = path.resolve(__dirname, '..');
 const docsDir = path.join(projectRoot, 'src', 'content', 'docs');
 const sourcesDir = path.join(projectRoot, 'src', 'data', 'sources');
 const distDir = path.join(projectRoot, 'dist');
+const BASE_PATH = '/ancient-japan-archive';
 
 const ARTICLE_TYPES = new Set([
   'fudoki',
@@ -54,6 +55,74 @@ function docFileToSlug(filePath) {
   return withoutExt.replace(/\/index$/, '');
 }
 
+function decodeEntities(text) {
+  return text
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ');
+}
+
+function stripHtmlToText(html) {
+  return decodeEntities(
+    html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+  )
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function distHtmlToUrlPath(htmlFile) {
+  const rel = path.relative(distDir, htmlFile).replaceAll(path.sep, '/');
+  if (rel === 'index.html') return '/';
+  if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`;
+  return `/${rel}`;
+}
+
+function resolveLocalAsset(rawRef, pageUrlPath) {
+  if (!rawRef) return null;
+  if (
+    rawRef.startsWith('http://') ||
+    rawRef.startsWith('https://') ||
+    rawRef.startsWith('mailto:') ||
+    rawRef.startsWith('tel:') ||
+    rawRef.startsWith('data:') ||
+    rawRef.startsWith('#')
+  ) {
+    return null;
+  }
+  const clean = rawRef.split('#')[0].split('?')[0];
+  if (!clean) return null;
+
+  let relPath;
+  if (clean.startsWith(BASE_PATH + '/')) {
+    relPath = clean.slice(BASE_PATH.length);
+  } else if (clean === BASE_PATH) {
+    relPath = '/';
+  } else if (clean.startsWith('/')) {
+    // Missing base path!
+    return { missing: true, reason: `baseパス(${BASE_PATH})欠落: ${rawRef}`, target: clean };
+  } else {
+    relPath = path.posix.resolve(pageUrlPath, clean);
+  }
+
+  const fsBase = path.join(distDir, relPath.replace(/^\/+/, ''));
+  const candidates = relPath.endsWith('/')
+    ? [path.join(fsBase, 'index.html')]
+    : [fsBase, path.join(fsBase, 'index.html'), `${fsBase}.html`];
+
+  const exists = candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+  if (!exists) {
+    return { missing: true, reason: `リンク先/リソース不在: ${rawRef}`, target: relPath };
+  }
+  return { missing: false };
+}
+
 const errors = [];
 
 // 1. Load sources catalog
@@ -78,12 +147,11 @@ const publishedSlugs = new Set(
   docs.filter((d) => d.data.draft !== true).map((d) => d.slug)
 );
 
-// 3. Validate docs
+// 3. Validate source files & docs
 for (const doc of docs) {
   const isDraft = doc.data.draft === true;
   const isArticle = ARTICLE_TYPES.has(doc.data.type);
 
-  // Check referenced sources exist
   if (Array.isArray(doc.data.sources)) {
     for (const srcId of doc.data.sources) {
       if (!sourceMap.has(srcId)) {
@@ -99,7 +167,6 @@ for (const doc of docs) {
     }
   }
 
-  // Check related links exist (and are published for published docs)
   if (Array.isArray(doc.data.related)) {
     for (const relSlug of doc.data.related) {
       const normalized = String(relSlug).replace(/^\/+|\/+$/g, '');
@@ -111,9 +178,7 @@ for (const doc of docs) {
     }
   }
 
-  // Published article checks
   if (!isDraft && isArticle) {
-    // No duplicate H1 in body (Starlight renders frontmatter title as H1)
     if (/^# /m.test(doc.body)) {
       errors.push(`${doc.relPath}: 本文内に H1（# ）が含まれています（Frontmatter title と重複します）`);
     }
@@ -125,7 +190,6 @@ for (const doc of docs) {
     }
   }
 
-  // 4. Verify draft pages are excluded from production build output (dist/)
   if (isDraft && fs.existsSync(distDir)) {
     const htmlDir = path.join(distDir, doc.slug, 'index.html');
     const htmlFile = path.join(distDir, `${doc.slug}.html`);
@@ -133,6 +197,59 @@ for (const doc of docs) {
       errors.push(`${doc.relPath}: draft: true の記事が本番ビルド成果物 dist/ に出力されています`);
     }
   }
+}
+
+// 4. Generate published-page readability report & check internal links/images in dist/
+const reportRows = [];
+if (fs.existsSync(distDir)) {
+  const htmlFiles = walkFiles(distDir, ['.html'])
+    .filter((f) => path.basename(f) !== '404.html')
+    .sort();
+
+  for (const htmlFile of htmlFiles) {
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    const urlPath = distHtmlToUrlPath(htmlFile);
+    const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const title = titleMatch ? decodeEntities(titleMatch[1]).replace(/\s*\|\s*北部九州 古代風土記案内$/, '').trim() : '(no title)';
+
+    const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    const mainHtml = mainMatch ? mainMatch[1] : html;
+    const textLen = stripHtmlToText(mainHtml).replace(/\s/g, '').length;
+
+    const imgMatches = [...mainHtml.matchAll(/<img\b[^>]*>/gi)];
+    const imgCount = imgMatches.length;
+
+    // Check internal links & resources across full document
+    const brokenRefs = [];
+    for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/gi)) {
+      const check = resolveLocalAsset(m[1], urlPath);
+      if (check?.missing) {
+        brokenRefs.push(check.reason);
+      }
+    }
+    const uniqueBroken = [...new Set(brokenRefs)];
+    for (const b of uniqueBroken) {
+      errors.push(`dist${urlPath}: ${b}`);
+    }
+
+    reportRows.push({
+      url: `${BASE_PATH}${urlPath}`,
+      title,
+      chars: textLen,
+      images: imgCount,
+      linkStatus: uniqueBroken.length === 0 ? 'OK' : `NG(${uniqueBroken.length})`,
+    });
+  }
+}
+
+if (reportRows.length > 0) {
+  console.log('\n### 公開ページ読了性レポート（dist/）');
+  console.log('| URL | タイトル | 本文文字数 | 画像数 | リンク/画像検証 |');
+  console.log('| --- | --- | ---: | ---: | --- |');
+  for (const row of reportRows) {
+    console.log(`| \`${row.url}\` | ${row.title} | ${row.chars} | ${row.images} | ${row.linkStatus} |`);
+  }
+  console.log('');
 }
 
 if (errors.length > 0) {
@@ -145,7 +262,10 @@ if (errors.length > 0) {
 
 const draftCount = docs.filter((d) => d.data.draft === true).length;
 const publishedCount = docs.length - draftCount;
+const verifiedSourceCount = [...sourceMap.values()].filter(
+  (s) => s?.verification?.status === 'verified'
+).length;
 console.log(
-  `✅ コンテンツ検証OK: 公開ページ ${publishedCount} 件 / 下書き ${draftCount} 件 / 出典台帳 ${sourceMap.size} 件` +
-    (fs.existsSync(distDir) ? '（dist/ の draft 非出力も確認済み）' : '')
+  `✅ コンテンツ検証OK: 公開ページ ${publishedCount} 件 / 下書き ${draftCount} 件 / 出典台帳 ${sourceMap.size} 件（確認済 ${verifiedSourceCount} 件）` +
+    (fs.existsSync(distDir) ? '（dist/ の draft 非出力・全内部リンク・画像検証済み）' : '')
 );

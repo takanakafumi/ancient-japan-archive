@@ -21,9 +21,15 @@
   --sl-color-black: #171614;
 
   --archive-surface: #201e1b;
+  --archive-surface-muted: #1b1a18;
   --archive-border: #6c675d;
+  --archive-border-muted: #4b4740;
   --archive-badge-bg: #263342;
   --archive-badge-fg: #dbe8f7;
+  --archive-pub-bg: #1e3a2f;
+  --archive-pub-fg: #c9f0dd;
+  --archive-pending-bg: #2f2c27;
+  --archive-pending-fg: #d7d2c8;
   --archive-warn-bg: #3b2d18;
   --archive-warn-fg: #f7e3bd;
 }
@@ -44,9 +50,15 @@
   --sl-color-black: #faf8f4;
 
   --archive-surface: #f4f0e8;
+  --archive-surface-muted: #f2efe9;
   --archive-border: #767065;
+  --archive-border-muted: #aba497;
   --archive-badge-bg: #e3ecf6;
   --archive-badge-fg: #14324f;
+  --archive-pub-bg: #d9efe3;
+  --archive-pub-fg: #123c2a;
+  --archive-pending-bg: #e8e4dc;
+  --archive-pending-fg: #403d37;
   --archive-warn-bg: #f6ebd4;
   --archive-warn-fg: #4e3409;
 }
@@ -74,14 +86,26 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.65rem;
+  padding: 0.18rem 0.6rem;
   border-radius: 999px;
   border: 1px solid var(--archive-border);
   background: var(--archive-badge-bg);
   color: var(--archive-badge-fg);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.4;
+  white-space: nowrap;
+}
+
+.archive-badge--published {
+  background: var(--archive-pub-bg);
+  color: var(--archive-pub-fg);
+}
+
+.archive-badge--pending {
+  background: var(--archive-pending-bg);
+  color: var(--archive-pending-fg);
+  border-style: dashed;
 }
 
 .archive-badge--unverified {
@@ -92,7 +116,7 @@
 /* 地域・テーマ入口グリッド */
 .archive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
   margin-block: 1.25rem;
 }
@@ -109,11 +133,30 @@
   color: inherit;
 }
 
-.archive-card:hover,
-.archive-card:focus-visible {
+.archive-card--compact {
+  padding: 0.85rem 1rem;
+}
+
+a.archive-card:hover,
+a.archive-card:focus-visible {
   border-color: var(--sl-color-accent);
   outline: 2px solid var(--sl-color-accent);
   outline-offset: 2px;
+}
+
+.archive-card--empty {
+  background: var(--archive-surface-muted);
+  border-style: dashed;
+  border-color: var(--archive-border-muted);
+  cursor: default;
+}
+
+.archive-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.6rem;
 }
 
 .archive-card__title {
@@ -121,6 +164,10 @@
   font-weight: 700;
   color: var(--sl-color-white);
   margin: 0;
+}
+
+.archive-card--empty .archive-card__title {
+  color: var(--sl-color-gray-2);
 }
 
 .archive-card__meta {
@@ -133,6 +180,37 @@
   font-size: 0.92rem;
   color: var(--sl-color-gray-1);
   margin: 0;
+}
+
+.archive-card--empty .archive-card__desc {
+  color: var(--sl-color-gray-2);
+}
+
+/* 公開状況サマリー表 */
+.archive-table-wrap {
+  overflow-x: auto;
+  margin-block: 1rem 1.5rem;
+}
+
+.archive-status-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.archive-status-table th,
+.archive-status-table td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--archive-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.archive-status-table thead th,
+.archive-status-table tfoot th,
+.archive-status-table tfoot td {
+  background: var(--archive-surface);
+  font-weight: 700;
 }
 
 /* 出典台帳カード */
@@ -162,7 +240,7 @@
 .source-entry__dl {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.25rem 1rem;
+  gap: 0.3rem 1rem;
   margin: 0.5rem 0 0;
   font-size: 0.9rem;
 }
@@ -176,10 +254,83 @@
   margin: 0;
 }
 
+/* 記事末尾の出典・関連記事セクション */
+.archive-article-footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--archive-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.archive-article-meta__heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  color: var(--sl-color-white);
+}
+
+.archive-article-meta__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.archive-article-meta__list--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+}
+
+.archive-article-meta__item {
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface);
+}
+
+.archive-article-meta__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+}
+
+.archive-article-meta__link {
+  font-weight: 700;
+  color: var(--sl-color-accent-high);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.archive-article-meta__detail {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--sl-color-gray-1);
+}
+
+@media (max-width: 480px) {
+  .source-entry__dl {
+    grid-template-columns: 1fr;
+    gap: 0.15rem 0;
+  }
+
+  .source-entry__dl dd {
+    margin-bottom: 0.45rem;
+  }
+}
+
 @media (forced-colors: active) {
   .archive-card,
   .archive-badge,
-  .source-entry {
+  .source-entry,
+  .archive-article-meta__item,
+  .archive-status-table th,
+  .archive-status-table td {
     border: 1px solid CanvasText;
   }
 }

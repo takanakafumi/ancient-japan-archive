@@ -25,6 +25,9 @@ export default defineConfig({
         },
       ],
       customCss: ['./src/styles/custom.css'],
+      components: {
+        Footer: './src/components/ArchiveFooter.astro',
+      },
       sidebar: [
         {
           label: 'はじめに',

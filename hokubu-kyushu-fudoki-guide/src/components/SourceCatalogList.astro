@@ -93,11 +93,40 @@ const reproLabels: Record<string, string> = {
               )}
             </dd>
 
+            {isVerified && data.digital_references.length > 0 && (
+              <>
+                <dt>デジタル参照</dt>
+                <dd>
+                  {data.digital_references.map((ref, idx) => (
+                    <span>
+                      {idx > 0 && '／'}
+                      <a href={ref.url} target="_blank" rel="noopener noreferrer">
+                        {ref.label}
+                      </a>
+                      {ref.accessed_date && `（閲覧：${ref.accessed_date}）`}
+                    </span>
+                  ))}
+                </dd>
+              </>
+            )}
+
             <dt>権利・利用方針</dt>
             <dd>
               原文：{reproLabels[data.usage.text_reproduction]} ／ 現代語訳：
               {reproLabels[data.usage.translation_reproduction]}
+              {data.usage.notes && <span>（{data.usage.notes}）</span>}
             </dd>
+
+            {isVerified && (data.verification.checked_by || data.verification.checked_date) && (
+              <>
+                <dt>確認記録</dt>
+                <dd>
+                  {[data.verification.checked_by, data.verification.checked_date]
+                    .filter(Boolean)
+                    .join('／')}
+                </dd>
+              </>
+            )}
           </dl>
         </section>
       );
