@@ -129,6 +129,18 @@ export default defineConfig({
                 { label: '高来郡（全3条）', slug: 'reading/hizen/takaku' },
               ],
             },
+            {
+              label: '豊後国（本文現存）',
+              collapsed: true,
+              items: [
+                { label: '豊後国 読む用一覧', slug: 'reading/bungo' },
+                { label: '総記：豊国の由来', slug: 'reading/bungo/sokki' },
+                { label: '日田郡（全5条）', slug: 'reading/bungo/hita' },
+                { label: '球珠郡（全1条）', slug: 'reading/bungo/kusu' },
+                { label: '直入郡（全7項）', slug: 'reading/bungo/naori' },
+                { label: '大野郡（全3条）', slug: 'reading/bungo/ono' },
+              ],
+            },
           ],
         },
         {

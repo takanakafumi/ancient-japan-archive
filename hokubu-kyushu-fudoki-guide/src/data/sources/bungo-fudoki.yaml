@@ -1,24 +1,30 @@
 title: 豊後国風土記
 source_type: primary
 preservation: surviving_text
-work_period: 奈良時代
+work_period: 奈良時代（最古写本は鎌倉時代・永仁5年＝1297年奥書の冷泉家時雨亭文庫本）
 
 edition:
-  title: ""
-  editor_or_translator: ""
-  publisher: ""
-  publication_year: ""
-  volume: ""
-  isbn_or_identifier: ""
+  title: 冷泉家時雨亭文庫蔵『豊後国風土記』（永仁5年奥書本）／寛政12年（1800）荒木田久老校刊本
+  editor_or_translator: 荒木田久老 校（寛政12年刊本）
+  publisher: 公益財団法人冷泉家時雨亭文庫（古写本所蔵）／国文学研究資料館 国書データベース公開写本
+  publication_year: "1297（永仁5年写本奥書）／1800（寛政12年刊本）"
+  volume: 1帖（重要文化財）
+  isbn_or_identifier: "国書DB 書誌ID: 100260191 / DOI: 10.20730/100260191（安永7年写本・永仁5年奥書転写）"
 
-digital_references: []
+digital_references:
+  - label: 文化遺産オンライン「豊後国風土記」（冷泉家時雨亭文庫蔵・永仁5年奥書）
+    url: "https://online.bunka.go.jp/db/heritages/detail/158401"
+    accessed_date: "2026-12-28"
+  - label: 国文学研究資料館 国書データベース『風土記豊後国』（書誌ID 100260191）
+    url: "https://kokusho.nijl.ac.jp/biblio/100260191/"
+    accessed_date: "2026-12-28"
 
 usage:
   text_reproduction: not_checked
   translation_reproduction: not_allowed
-  notes: "書誌・底本確認待ち"
+  notes: "現代校訂本の読み下し・現代語訳は転載せず、確認可能な漢文原文を基準に独自訳を作成。伝本差・省略の可能性に留意。"
 
 verification:
-  status: unverified
-  checked_by: ""
-  checked_date: ""
+  status: verified
+  checked_by: Antigravity（文化遺産オンライン・国書DB一次確認）
+  checked_date: "2026-12-28"

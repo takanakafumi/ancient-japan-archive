@@ -1,0 +1,100 @@
+---
+title: 豊後国 読む用（総記・全8郡一覧）
+description: 『豊後国風土記』（本文現存）の総記と全8郡（日田・球珠・直入・大野・海部・大分・速見・国埼）の現代語訳層・小説層（創作）を郡単位で辿れる入口ページです。
+type: index
+layer: reading
+region: bungo
+sidebar:
+  label: 豊後国 読む用一覧
+  order: 0
+---
+
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<span class="archive-badge archive-badge--published">豊後国：本文現存・総記＋全8郡を順次展開</span>
+
+『豊後国風土記（ぶんごこくふどき）』は、冒頭の<strong>総記</strong>（白鳥が餅と数千株の芋草へ変わる「豊国」の由来）に続き、<strong>全8郡</strong>（日田・球珠・直入・大野・海部・大分・速見・国埼）を収める現存風土記です。天武朝の大地震による間欠泉（日田郡・五馬山）、別府・鉄輪の赤湯泉・玖倍理湯井、白鳥となって飛び去った餅の伝説（速見郡・田野）など、火山・温泉と豊かな自然観が際立っています。
+
+## 総記・全8郡の公開状況
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">区分・郡名</th>
+        <th scope="col">主な現在地（目安）</th>
+        <th scope="col">現代語訳層（読む用）</th>
+        <th scope="col">小説層（創作）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">総記（豊国の由来）</th>
+        <td>大分県（旧豊国は福岡県東部含む）</td>
+        <td><a href="/ancient-japan-archive/reading/bungo/sokki/">読む（白鳥と餅・豊国の由来）</a></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">日田郡（ひたのこおり）</th>
+        <td>大分県日田市周辺</td>
+        <td><a href="/ancient-japan-archive/reading/bungo/hita/">読む（全5条）</a></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">球珠郡（くすのこおり）</th>
+        <td>大分県玖珠町・九重町周辺</td>
+        <td><a href="/ancient-japan-archive/reading/bungo/kusu/">読む（全1条）</a></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">直入郡（なおりのこおり）</th>
+        <td>大分県竹田市・久住連山周辺</td>
+        <td><a href="/ancient-japan-archive/reading/bungo/naori/">読む（全6条）</a></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">大野郡（おおののこおり）</th>
+        <td>大分県豊後大野市周辺</td>
+        <td><a href="/ancient-japan-archive/reading/bungo/ono/">読む（全3条）</a></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">海部郡（あまのこおり）</th>
+        <td>大分県大分市東部・臼杵市・津久見市・佐伯市</td>
+        <td><span class="archive-badge archive-badge--pending">順次執筆中</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">大分郡（おおきたのこおり）</th>
+        <td>大分県大分市中心部・由布市東部</td>
+        <td><span class="archive-badge archive-badge--pending">順次執筆中</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">速見郡（はやみのこおり）</th>
+        <td>大分県別府市・由布市湯布院・日出町・杵築市</td>
+        <td><span class="archive-badge archive-badge--pending">順次執筆中</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">国埼郡（くにさきのこおり）</th>
+        <td>大分県国東半島（国東市・豊後高田市）</td>
+        <td><span class="archive-badge archive-badge--pending">順次執筆中</span></td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 豊後国の構成（土地の階層図）
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『豊後国風土記』全体の構成（総記＋8郡・40郷・110里・駅9・烽5・寺2）"
+  caption="西の内陸盆地・火山高原（日田〜大野）から、豊後水道の海部・国府の大分・別府湾の速見・国東半島の国埼へと配列されます。"
+  nodes={[
+    { id: 'bg', label: '豊後国 総記（白鳥と餅・豊国の分国）', sub: '8郡・40郷・110里・駅9・烽5・寺2（僧寺・尼寺）', tone: 'primary' },
+    { id: 'bgw', label: '西部内陸・火山帯（日田・球珠・直入・大野）', sub: '久津媛、天武朝大地震の慍湯、久住連山、椿の椎と血田', tone: 'secondary' },
+    { id: 'bge', label: '沿岸・別府湾・半島（海部・大分・速見・国埼）', sub: '白水郎と海藻、碩田国、血の池・鉄輪・由布岳、田野の白鳥', tone: 'accent' },
+  ]}
+/>

@@ -1,0 +1,169 @@
+---
+title: 豊後国 総記——白鳥と餅と「豊国」の由来
+description: 『豊後国風土記』冒頭の総記。豊国直の祖・菟名手が仲津郡中臣村で見た白鳥が餅へ、さらに数千株の芋草へ変じて「豊国」と名付けられた瑞祥伝承を現代語訳・地図・構造図・原文対照で収録します。
+draft: false
+type: reading
+layer: reading
+county: sokki
+region: bungo
+source_status: surviving_text
+source_ref: fudoki/bungo
+period:
+  - ancient
+tags:
+  - 読む用
+  - 豊後国
+  - 総記
+  - 豊国
+  - 菟名手
+  - 白鳥
+  - 餅
+sources:
+  - bungo-fudoki
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/bungo/hita
+  - reading/hizen/sokki
+sidebar:
+  label: 総記：豊国の由来
+  order: 1
+---
+
+import LayerSwitcher from '../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/bungo"
+  readingSlug="reading/bungo/sokki"
+  sourceLabel="豊後国 概要（原文層）"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<div class="reading-question">
+  <span class="reading-question__label">編集上の問い</span>
+  <p>『豊後国風土記』冒頭の「白鳥 → 餅 → 数千株の芋草（豊穣の瑞祥）」という物語は、のちに速見郡・田野条で語られる「奢って餅を的にしたため白鳥になって飛び去り、田が荒廃した」という悲劇と<strong>みごとな対（反転構造）</strong>をなしています。</p>
+</div>
+
+<ArchiveFigure
+  src="/images/buzen/kawara-mountains.webp"
+  alt="薄霧の山稜と清らかな川辺の風景"
+  caption="豊前・豊後に連なる山並みと里の風土をイメージした風景挿絵（豊前国の既存風景挿絵を共用。特定の場所・時代を復元したものではありません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p><strong>【豊後国の規模】</strong></p>
+  <p>豊後国（とよくにのみちのしりのくに）。郡（こおり）が8か所（郷40、里110）、駅（うまや）が9か所（いずれも小路）、烽（とぶひ）が5か所（いずれも下国）、寺が2か所（僧寺・尼寺）。</p>
+
+  <p><strong>【豊国の由来：白鳥・餅・芋草の瑞祥】</strong></p>
+  <p>豊後国は、もとは豊前国（とよくにのみちのくちのくに）と合わせて一つの国であった。</p>
+  <p>むかし、纏向日代宮（まきむくのひしろのみや）で天下を治めた大足彦天皇（おおたらしひこのすめらみこと／景行天皇）が、豊国直（とよくにのあたい）らの祖先である菟名手（うなで）に勅命を下して豊国を治めさせようと遣わされた。菟名手は豊前国の仲津郡（なかつぐん／なかのつのこおり）中臣村（なかとみのむら）へたどり着き、日が暮れたのでそこで仮に宿をとった。</p>
+  <p>翌日の明け方、突然、白い鳥が北の空から飛んで来て、この村に舞い降り集まった。菟名手はすぐ従者に命じてその鳥を見に行かせた。すると、鳥は餅（もち）に姿を変え、しばらくするうちに、さらに数千株もの芋草（いえついも／サトイモの類）へと変わり、花も葉もことごとく咲き栄えた。</p>
+  <p>菟名手はこれを見て不思議に思い、喜んで言った。</p>
+  <blockquote class="reading-song">
+    「姿を変えて生じたこの芋は、これまで見たこともない。これこそ、天皇の至高の徳の盛んな表れであり、天地のめでたいしるし（乾坤之瑞）に違いない」
+  </blockquote>
+  <p>やがて都へ上って朝廷に一部始終を奏上すると、天皇もたいそうお喜びになり、菟名手にこう仰せになった。</p>
+  <blockquote class="reading-song">
+    「天のめでたい宝（天之瑞物）であり、地の豊かな草（地之豊草）である。そなたが治める国は、『豊国（とよのくに）』と呼ぶのがよい」
+  </blockquote>
+  <p>重ねて「豊国直（とよくにのあたい）」の姓を授けられた。これにより「豊国」と呼ぶようになり、のちに二つの国に分けて豊後国と名付けた。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '菟名手（豊国直らの祖）',
+      reading: 'うなで',
+      symbol: 'bird',
+      symbolLabel: '明け方に飛来した白鳥と数千株の芋草',
+      category: '在地豪族の祖系',
+      note: '豊国を治める命を受けて下向した人物。肥前国総記の健緒組（火君の祖）と対をなす、国名由来と在地豪族の賜姓を語る始祖伝承。',
+    },
+    {
+      name: '大足彦天皇（景行天皇）',
+      reading: 'おおたらしひこのすめらみこと',
+      symbol: 'crown',
+      symbolLabel: '「天之瑞物、地之豊草」の勅命',
+      category: '記紀・伝承の人物',
+      note: '白鳥が餅・芋草へ変じた瑞祥を喜び、「豊国」の名と「豊国直」の姓を授けたと記される。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-bungo-sokki"
+  title="豊後国府（大分市）と総記の舞台（豊前国仲津郡方面）"
+  caption="分国後の豊後国中心部（大分市周辺）と、菟名手が白鳥の瑞祥を見たと記される旧豊前国仲津郡（福岡県行橋市・みやこ町方面）の位置関係を示します。"
+  center={[33.48, 131.30]}
+  zoom={9}
+  places={[
+    {
+      name: '豊後国府域（参考：分国後の中心）',
+      modern: '大分県大分市古国府周辺',
+      lat: 33.2381,
+      lng: 131.6125,
+      radiusMeters: 3500,
+      certainty: '有力説',
+      note: '律令期の豊後国府が置かれた大分川流域。8郡40郷を統括した。',
+    },
+    {
+      name: '豊前国仲津郡・中臣村（方面）',
+      modern: '福岡県行橋市〜京都郡みやこ町周辺（広域参考）',
+      lat: 33.72,
+      lng: 130.98,
+      radiusMeters: 6000,
+      certainty: '候補',
+      note: '古代仲津郡域は現在の行橋市南部〜みやこ町方面にあたる。中臣村の正確な地点には諸説ある。',
+    },
+  ]}
+/>
+
+## 対立と転換の図
+
+<StructureDiagram
+  kind="arc"
+  title="豊国瑞祥の変容（白鳥 → 餅 → 芋草 → 豊国）"
+  caption="天の鳥が食糧（餅・芋）へと姿を変えて豊穣をもたらす、総記の瑞祥構造を示します。"
+  nodes={[
+    { id: 'b1', label: '北から白鳥が飛来', sub: '仲津郡中臣村の明け方', tone: 'secondary' },
+    { id: 'b2', label: '白鳥が餅へ変化', sub: '従者が見ると餅になる', tone: 'primary' },
+    { id: 'b3', label: '数千株の芋草へ', sub: '花葉ことごとく栄える', tone: 'accent' },
+    { id: 'b4', label: '「豊国」と命名', sub: '豊国直の姓を賜る', tone: 'primary' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 『肥前国風土記』総記が「旧・肥後国（熊本県側）」を舞台に火国の由来を語るのと同様に、『豊後国風土記』総記も「旧・豊前国（福岡県側）」を舞台に豊国の由来を語っています。両風土記が分国前の広域国（火国・豊国）の記憶を共有していたことが分かります。
+- **【独自考察・未確定】** 餅が白鳥へ、あるいは白鳥が餅へ変わる伝承は、『山城国風土記』逸文（伊奈利社・秦伊侶具）とも共通する穀霊信仰のモチーフですが、豊後国風土記では冒頭（瑞祥）と速見郡田野（没落）で正反対の結末として配置されています。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（『豊後国風土記』総記）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>豊後国。郡捌所（郷四十、里一百一十）、駅玖所（並小路）、烽伍所（並下国）、寺弐所（僧寺、尼寺）。</p>
+    <p>豊後国者、本、与豊前国合為一国。昔者、纏向日代宮御宇大足彦天皇、詔豊国直等祖菟名手、遣治豊国、往到豊前国仲津郡中臣村。于時、日晚僑宿。明日昧爽、忽有白鳥、従北飛来、翔集此村。菟名手、即勒僕者、遣看其鳥。鳥化為餅。片時之間、更化芋草数千許株。花葉尽栄。菟名手見之為異。歡喜云、「化生之芋、未曾有見。実、至徳之盛、乾坤之瑞。」既而参上朝庭、挙状奏聞。天皇、於茲、歡喜之有、即敕菟名手云、「天之瑞物、地之豊草。汝之治国、可謂豊国。」重賜姓、曰豊国直。因曰豊国。後分両国、以豊後国為名。</p>
+  </div>
+  <p><small>底本参照：冷泉家時雨亭文庫蔵『豊後国風土記』（永仁5年奥書本）、国書DB 書誌ID <code>100260191</code>、miko.org 翻刻（要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『豊後国風土記』総記（現存本文）
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。
