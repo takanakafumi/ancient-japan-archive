@@ -919,6 +919,95 @@ a.layer-tab:focus-visible {
   margin-bottom: 0.35rem;
 }
 
+/* 音声朗読プレイヤー（Web Speech API） */
+.reading-audio {
+  margin-block: 0.75rem 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--archive-border);
+  border-radius: 0.5rem;
+  background: var(--archive-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.reading-audio__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.reading-audio__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+
+.reading-audio__status {
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-2);
+}
+
+.reading-audio__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reading-audio__btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.38rem 0.8rem;
+  border-radius: 0.38rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface-muted);
+  color: var(--sl-color-white);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  min-height: 2.15rem;
+}
+
+.reading-audio__btn--primary {
+  background: var(--sl-color-accent-low);
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-accent-high);
+}
+
+.reading-audio__btn:hover:not(:disabled),
+.reading-audio__btn:focus-visible:not(:disabled) {
+  border-color: var(--sl-color-accent);
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 1px;
+}
+
+.reading-audio__btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.reading-audio__rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline-start: auto;
+  font-size: 0.84rem;
+  color: var(--sl-color-gray-1);
+}
+
+.reading-audio__rate select {
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface-muted);
+  color: var(--sl-color-white);
+  font-size: 0.84rem;
+  min-height: 2.15rem;
+}
+
 @media (max-width: 520px) {
   .osm-map {
     height: 290px;
@@ -926,5 +1015,8 @@ a.layer-tab:focus-visible {
   .reading-translation,
   .fiction-prose {
     padding: 0.95rem 1rem;
+  }
+  .reading-audio__rate {
+    margin-inline-start: 0;
   }
 }

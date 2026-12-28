@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "export:data": "node scripts/export-archive-index.mjs",
+    "build": "npm run export:data && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
