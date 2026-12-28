@@ -4,14 +4,14 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 82,
+    "articleCount": 86,
     "fudokiReadingCount": 36,
-    "kojikiCount": 4,
-    "nihonShokiCount": 9,
-    "readingCount": 49,
+    "kojikiCount": 6,
+    "nihonShokiCount": 11,
+    "readingCount": 53,
     "fictionCount": 18,
     "themeAndSourceCount": 15,
-    "placeCount": 150,
+    "placeCount": 166,
     "sourceCount": 17,
     "verifiedSourceCount": 17
   },
@@ -1012,6 +1012,83 @@
       "source_refs": []
     },
     {
+      "slug": "kojiki/jindai-01-kuniumi",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/",
+      "title": "上巻・国産み段（筑紫島・四面と北西の島々）",
+      "description": "『古事記』上巻・国産み段。伊耶那岐命・伊耶那美命が大八島国を生む際、筑紫島（白日別・豊日別・建日向日豊久士比泥別・建日別）をはじめ伊伎島・津島・女島・知訶島・両児島を生む箇所を、現代語訳・地図・構造図・原文対照・比較表で収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "上巻・国産み段（大八島国・六島の生成）",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "上巻",
+        "国産み",
+        "筑紫島",
+        "豊国",
+        "肥国",
+        "熊曾国",
+        "伊伎島",
+        "津島",
+        "知訶島"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "kojiki/jindai-02-misogi",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-02-misogi/",
+      "title": "上巻・黄泉国〜禊祓段（竺紫日向の橘小門・阿波岐原と三貴子）",
+      "description": "『古事記』上巻・禊祓段。伊耶那岐命が黄泉国から帰り、竺紫日向の橘小門の阿波岐原で禊をして、綿津見三神（阿曇連祖）・墨江三前大神（住吉三神）・天照大御神・月読命・建速須佐之男命を生む段を、現代語訳・地図・関係図・原文対照付きで収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "上巻・黄泉比良坂〜竺紫日向の橘小門の阿波岐原での禊祓段",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "上巻",
+        "禊祓",
+        "橘小門",
+        "阿波岐原",
+        "綿津見三神",
+        "阿曇連",
+        "墨江三前大神",
+        "三貴子",
+        "志賀島"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
       "slug": "kojiki/jindai-03-ukehi-munakata",
       "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-03-ukehi-munakata/",
       "title": "上巻・誓約段（宗像三女神の誕生と筑紫の胸形三宮）",
@@ -1145,6 +1222,90 @@
         "橿日宮",
         "一云",
         "試作"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/jindai-01-kuniumi",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-01-kuniumi/",
+      "title": "巻第一・神代上 第4段（国産み・筑紫洲：本文・九州関係の一書）",
+      "description": "『日本書紀』巻第一・神代上 第4段（国産み）の本文および、筑紫洲・壹岐洲・對馬洲の生成順や扱いが異なる主要一書（第1・第6・第7・第8・第9）をKikiVariantBoxで完全分離し、現代語訳・地図・原文対照付きで収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第一・神代上 第4段（国産み：本文・一書第1・第6・第7・第8・第9）",
+      "variants": [
+        "一書第1：淡路洲を数え、大日本豊秋津洲・淡路洲・伊豫二名洲・筑紫洲・隠岐三子洲・佐度洲・越洲・吉備子洲の順",
+        "一書第6：淡路洲・淡洲を胞とし、大日本・伊豫・筑紫の順",
+        "一書第7：筑紫洲の後に壹岐洲・對馬洲を大八洲に加える（『古事記』に近い構成）",
+        "一書第8：磤馭慮嶋を胞とし、筑紫洲の次に吉備子洲",
+        "一書第9：淡路洲を胞とし、大日本・淡洲・伊豫二名・隱岐三子・佐度・筑紫・吉備子・大洲の順"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第一",
+        "神代上",
+        "国産み",
+        "大八洲",
+        "筑紫洲",
+        "壹岐島",
+        "對馬島"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/jindai-02-misogi",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-02-misogi/",
+      "title": "巻第一・神代上 第5段（三貴子誕生・一書第6・第10「筑紫日向小戸橘之檍原」）",
+      "description": "『日本書紀』巻第一・神代上 第5段の本文（黄泉国・禊祓が存在しない）と、九州の禊祓・住吉大神・阿曇連の少童三神を伝える一書第6、および粟門・速吸名門から橘之小門へ戻る一書第10をKikiVariantBoxで完全分離して収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第一・神代上 第5段（本文、および一書第6・一書第10）",
+      "variants": [
+        "一書第6：黄泉国訪問〜筑紫日向小戸橘之檍原での禊祓・住吉大神・阿曇連所祭の少童命・三貴子",
+        "一書第10：粟門・速吸名門の急流を避け、橘之小門へ還り濯いで磐土命らを生む"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第一",
+        "神代上",
+        "禊祓",
+        "橘之小門",
+        "檍原",
+        "住吉大神",
+        "阿曇連",
+        "少童命",
+        "速吸名門"
       ],
       "sources": [
         "nihon-shoki"
@@ -2964,6 +3125,207 @@
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/"
     },
     {
+      "name": "筑紫国（白日別）",
+      "modern": "福岡県西部・南部（旧筑前・筑後国）",
+      "lat": 33.45,
+      "lng": 130.5,
+      "radiusMeters": 15000,
+      "certainty": "確定",
+      "note": "博多湾岸から筑後川流域を含む広域。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-01-kuniumi",
+      "articleTitle": "上巻・国産み段（筑紫島・四面と北西の島々）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "豊国（豊日別）",
+      "modern": "福岡県東部・大分県（旧豊前・豊後国）",
+      "lat": 33.35,
+      "lng": 131.35,
+      "radiusMeters": 15000,
+      "certainty": "確定",
+      "note": "周防灘・別府湾沿岸を含む。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-01-kuniumi",
+      "articleTitle": "上巻・国産み段（筑紫島・四面と北西の島々）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "肥国（建日向日豊久士比泥別）",
+      "modern": "佐賀県・長崎県・熊本県（旧肥前・肥後国）",
+      "lat": 32.95,
+      "lng": 130.4,
+      "radiusMeters": 18000,
+      "certainty": "確定",
+      "note": "有明海沿岸から西海・火国一帯。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-01-kuniumi",
+      "articleTitle": "上巻・国産み段（筑紫島・四面と北西の島々）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "伊伎島（天比登都柱）",
+      "modern": "長崎県壱岐市",
+      "lat": 33.79,
+      "lng": 129.72,
+      "radiusMeters": 8000,
+      "certainty": "確定",
+      "note": "朝鮮半島航路の中継地。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-01-kuniumi",
+      "articleTitle": "上巻・国産み段（筑紫島・四面と北西の島々）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "津島（天之狭手依比売）",
+      "modern": "長崎県対馬市",
+      "lat": 34.42,
+      "lng": 129.33,
+      "radiusMeters": 12000,
+      "certainty": "確定",
+      "note": "玄界灘を越える国境の島。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-01-kuniumi",
+      "articleTitle": "上巻・国産み段（筑紫島・四面と北西の島々）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "女島（天一根）",
+      "modern": "大分県東国東郡姫島村",
+      "lat": 33.73,
+      "lng": 131.67,
+      "radiusMeters": 3000,
+      "certainty": "有力説",
+      "note": "周防灘に浮かぶ姫島に比定する説が有力。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-01-kuniumi",
+      "articleTitle": "上巻・国産み段（筑紫島・四面と北西の島々）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "知訶島（天之忍男）",
+      "modern": "長崎県五島列島（旧値嘉島）",
+      "lat": 32.85,
+      "lng": 128.95,
+      "radiusMeters": 15000,
+      "certainty": "有力説",
+      "note": "『肥前国風土記』松浦郡の値嘉島条と対応。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-01-kuniumi",
+      "articleTitle": "上巻・国産み段（筑紫島・四面と北西の島々）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "候補A：日向・阿波岐原（江田神社）",
+      "modern": "宮崎県宮崎市阿波岐原町（みそぎ池周辺）",
+      "lat": 31.956,
+      "lng": 131.466,
+      "radiusMeters": 3000,
+      "certainty": "有力説",
+      "note": "「日向」「阿波岐原」の地名一致を重視する通説的な有力候補。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-02-misogi",
+      "articleTitle": "上巻・黄泉国〜禊祓段（竺紫日向の橘小門・阿波岐原と三貴子）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-02-misogi/"
+    },
+    {
+      "name": "候補B：筑紫・小戸（小戸大神宮）",
+      "modern": "福岡県福岡市西区小戸",
+      "lat": 33.593,
+      "lng": 130.315,
+      "radiusMeters": 2500,
+      "certainty": "候補",
+      "note": "博多湾岸に位置し、阿曇連・住吉大神の拠点に近いことを重視する候補。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-02-misogi",
+      "articleTitle": "上巻・黄泉国〜禊祓段（竺紫日向の橘小門・阿波岐原と三貴子）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-02-misogi/"
+    },
+    {
+      "name": "（参考）志賀海神社（阿曇連）",
+      "modern": "福岡県福岡市東区志賀島",
+      "lat": 33.6667,
+      "lng": 130.3033,
+      "radiusMeters": 1500,
+      "certainty": "確定",
+      "note": "綿津見三神を祀り『筑前国風土記』逸文の資珂嶋（鹿嶋）とも重なる海人拠点。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-02-misogi",
+      "articleTitle": "上巻・黄泉国〜禊祓段（竺紫日向の橘小門・阿波岐原と三貴子）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-02-misogi/"
+    },
+    {
       "name": "胸形の奥津宮（沖ノ島）",
       "modern": "福岡県宗像市大島（沖ノ島・宗像大社沖津宮）",
       "lat": 34.2447,
@@ -3149,6 +3511,123 @@
       "articleSlug": "nihon-shoki/chuai-01-kyushu",
       "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "筑紫洲",
+      "modern": "九州本島（福岡・佐賀・長崎・大分・熊本・宮崎・鹿児島）",
+      "lat": 33.1,
+      "lng": 130.8,
+      "radiusMeters": 25000,
+      "certainty": "確定",
+      "note": "『日本書紀』本文は内部を四面に分けず総称する。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-01-kuniumi",
+      "articleTitle": "巻第一・神代上 第4段（国産み・筑紫洲：本文・九州関係の一書）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "壹岐島（壹岐洲）",
+      "modern": "長崎県壱岐市",
+      "lat": 33.79,
+      "lng": 129.72,
+      "radiusMeters": 8000,
+      "certainty": "確定",
+      "note": "本文では潮沫凝成、一書第7では大八洲。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-01-kuniumi",
+      "articleTitle": "巻第一・神代上 第4段（国産み・筑紫洲：本文・九州関係の一書）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "對馬島（對馬洲）",
+      "modern": "長崎県対馬市",
+      "lat": 34.42,
+      "lng": 129.33,
+      "radiusMeters": 12000,
+      "certainty": "確定",
+      "note": "本文では潮沫凝成、一書第7では大八洲。",
+      "region": [
+        "chikuzen",
+        "chikugo",
+        "buzen",
+        "bungo",
+        "hizen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-01-kuniumi",
+      "articleTitle": "巻第一・神代上 第4段（国産み・筑紫洲：本文・九州関係の一書）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-01-kuniumi/"
+    },
+    {
+      "name": "小戸橘之檍原（候補A：宮崎）",
+      "modern": "宮崎県宮崎市阿波岐原町",
+      "lat": 31.956,
+      "lng": 131.466,
+      "radiusMeters": 3000,
+      "certainty": "有力説",
+      "note": "地名「日向・阿波岐原」を重視する候補。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-02-misogi",
+      "articleTitle": "巻第一・神代上 第5段（三貴子誕生・一書第6・第10「筑紫日向小戸橘之檍原」）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-02-misogi/"
+    },
+    {
+      "name": "小戸橘之檍原（候補B：福岡）",
+      "modern": "福岡県福岡市西区小戸",
+      "lat": 33.593,
+      "lng": 130.315,
+      "radiusMeters": 2500,
+      "certainty": "候補",
+      "note": "阿曇連・住吉大神の拠点に近い博多湾岸の候補。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-02-misogi",
+      "articleTitle": "巻第一・神代上 第5段（三貴子誕生・一書第6・第10「筑紫日向小戸橘之檍原」）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-02-misogi/"
+    },
+    {
+      "name": "速吸名門（豊予海峡説）",
+      "modern": "大分県大分市佐賀関〜愛媛県佐田岬（豊予海峡）",
+      "lat": 33.25,
+      "lng": 131.93,
+      "radiusMeters": 5000,
+      "certainty": "有力説",
+      "note": "一書第10および神武即位前紀に見える急流の瀬戸。明石海峡など別説も存在。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-02-misogi",
+      "articleTitle": "巻第一・神代上 第5段（三貴子誕生・一書第6・第10「筑紫日向小戸橘之檍原」）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-02-misogi/"
     },
     {
       "name": "遠瀛・沖津宮（沖ノ島）",
