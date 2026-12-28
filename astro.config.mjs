@@ -80,6 +80,8 @@ export default defineConfig({
             { label: '巻第八・仲哀天皇紀（8年正月〜9年2月条）', slug: 'nihon-shoki/chuai-01-kyushu' },
             { label: '巻第九・神功皇后摂政前紀（9年2月〜12月条）', slug: 'nihon-shoki/jingu-01-expedition' },
             { label: '巻第十七・継体天皇21〜22年条（磐井の乱）', slug: 'nihon-shoki/keitai-01-iwai' },
+            { label: '巻第十八・宣化天皇紀（那津官家・狭手彦）', slug: 'nihon-shoki/senka-01-satehiko' },
+            { label: '巻第十九・欽明天皇紀（任那・筑紫火君・狭手彦）', slug: 'nihon-shoki/kinmei-01-mimana-kyushu' },
           ],
         },
         {
@@ -91,6 +93,7 @@ export default defineConfig({
             { label: '3. 潮の引いた入江で（熊鰐）', slug: 'fiction/crossover/kumawani-water-gate' },
             { label: '4. 折られた石の腕（筑紫君磐井）', slug: 'fiction/crossover/iwai-unbroken-stone' },
             { label: '5. 「土蜘蛛」と呼ぶ声（速津媛・景行巡幸）', slug: 'fiction/crossover/keiko-line-of-tsuchigumo' },
+            { label: '6. 記録に載らない領巾（狭手彦・弟日姫子）', slug: 'fiction/crossover/satehiko-unrecorded-farewell' },
           ],
         },
         {
