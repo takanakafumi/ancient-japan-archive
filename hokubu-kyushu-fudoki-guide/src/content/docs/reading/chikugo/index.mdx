@@ -1,0 +1,119 @@
+---
+title: 筑後国 読む用（風土記逸文 全5条一覧・引用元確認済）
+description: 『筑後国風土記』逸文の全5条（筑後国号［筑紫国名由来］・生葉郡・三毛郡・磐井の墓・腹赤魚）を、引用元文献・引用文脈・甲類/乙類区分・小説層とともに収録する入口ページです。
+draft: false
+type: index
+layer: reading
+region: chikugo
+sidebar:
+  label: 筑後国 読む用一覧
+  order: 0
+---
+
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<span class="archive-badge archive-badge--published">筑後国：完本なし・逸文全5条（甲類・乙類・断片）＋小説層1編 公開中</span>
+
+『筑後国風土記（ちくごのくにふどき）』は完本が現存せず、前田家本『釈日本紀（しゃくにほんぎ）』巻五・巻十・巻十三や『年中行事抄（ねんちゅうぎょうじしょう）』所引『官曹事類（かんそうじるい）』に引かれた<strong>5条の逸文</strong>として伝わっています。
+
+「筑紫（つくし）」という九州全体の古名の由来を3説並べる<strong>筑後国号（甕依姫と筑紫神）</strong>、八女市・岩戸山古墳と照合される石人石馬と政所（衙頭）の詳細記録<strong>筑紫君磐井の墓</strong>、そして高さ九百七十丈の巨樹（三毛郡）や景行天皇の盃（生葉郡）、朝廷への正月献上魚（腹赤魚）まで、全5条を引用元・引用文脈とあわせて収録します。
+
+## 筑後国逸文の収録一覧
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">条文・系統区分</th>
+        <th scope="col">主な引用元文献</th>
+        <th scope="col">現代語訳層（読む用）</th>
+        <th scope="col">小説層・原文層</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">筑後国号（筑紫国名由来・甕依姫）［甲類］</th>
+        <td>前田家本『釈日本紀』巻五「筑紫洲」条</td>
+        <td><a href="/ancient-japan-archive/reading/chikugo/chikushi-name-origin/">読む（全3説・原文対照）</a></td>
+        <td><a href="/ancient-japan-archive/fudoki/chikugo/chikugo-name-origin/">原文層（要約解説）</a></td>
+      </tr>
+      <tr>
+        <th scope="row">磐井の墓（上妻県・衙頭・石人石馬）［乙類］</th>
+        <td>前田家本『釈日本紀』巻十三「筑紫国造磐井」条</td>
+        <td><a href="/ancient-japan-archive/reading/chikugo/iwai-no-haka/">読む（全条・原文対照）</a></td>
+        <td>
+          <a href="/ancient-japan-archive/fiction/chikugo/kamitsuyame/iwai-stone-court/">小説層『上妻の石人——磐井の墓』</a><br />
+          <a href="/ancient-japan-archive/fudoki/chikugo/iwai-no-haka/">原文層（要約解説）</a>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">生葉郡（酒盞）・三毛郡（九百七十丈の楝木）・腹赤魚［甲類・断片］</th>
+        <td>前田家本『釈日本紀』巻十／『年中行事抄』第一</td>
+        <td><a href="/ancient-japan-archive/reading/chikugo/ikuha-mike-haraka/">読む（全3条・原文対照）</a></td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 筑後国逸文の主な比定範囲（現代地図）
+
+<OsmLocationMap
+  id="map-chikugo-hub"
+  title="『筑後国風土記』逸文の主な比定範囲（福岡県南部）"
+  caption="北の国境（筑紫野市原田・筑紫神社方面）から、東のうきは市（生葉郡）、中部の八女市（上妻県・岩戸山古墳）、南の大牟田市（三毛郡）までを示します。"
+  center={[33.24, 130.56]}
+  zoom={9}
+  places={[
+    {
+      name: '筑紫国境・筑紫神（筑紫野市原田周辺）',
+      modern: '福岡県筑紫野市原田（筑紫神社周辺・筑前筑後国境）',
+      lat: 33.4571,
+      lng: 130.5428,
+      radiusMeters: 3500,
+      certainty: '有力説',
+      note: '鞍韉盡之坂・人命盡神（甕依姫の鎮祭）の舞台とされる旧筑前・筑後の国境丘陵。',
+    },
+    {
+      name: '生葉郡（うきは市）',
+      modern: '福岡県うきは市吉井町・浮羽町周辺',
+      lat: 33.3474,
+      lng: 130.755,
+      radiusMeters: 4000,
+      certainty: '確定',
+      note: '景行天皇の「宇枳波夜（うきはや）」に由来すると語られる筑後川中流域の古郡。',
+    },
+    {
+      name: '上妻県・磐井の墓（岩戸山古墳）',
+      modern: '福岡県八女市吉田（国史跡・八女古墳群 岩戸山古墳）',
+      lat: 33.2299,
+      lng: 130.5527,
+      radiusMeters: 2000,
+      certainty: '確定',
+      note: '墳丘・東北角の別区（衙頭）・石人石馬群の考古学的調査が逸文の記述と驚くほど合致する。',
+    },
+    {
+      name: '三毛郡（みけのこおり）',
+      modern: '福岡県大牟田市・みやま市周辺（旧・三池郡）',
+      lat: 33.0303,
+      lng: 130.446,
+      radiusMeters: 4500,
+      certainty: '確定',
+      note: '高さ九百七十丈の楝木（おうち／歴木）の影が有明海を越えて多良岳と山鹿に届いたと語られる。',
+    },
+  ]}
+/>
+
+## 筑後国逸文の系統と構成図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『筑後国風土記』逸文（全5条）の史料系統"
+  caption="『釈日本紀』と『年中行事抄』に伝わる5条が、国名起源・政治史・巨木神話・朝廷貢納を多角的に照らします。"
+  nodes={[
+    { id: 'cg1', label: '九州甲類（郡表記・国名/郡名起源）', sub: '筑後国号（3説と甕依姫）・三毛郡（970丈の楝木）・生葉郡（酒盞／甲乙以外説あり）', tone: 'primary' },
+    { id: 'cg2', label: '九州乙類（県表記・詳細な空間描写）', sub: '上妻県「磐井の墓」（墳丘・墓田・衙頭・石人石馬・上膳県への逃走）', tone: 'secondary' },
+    { id: 'cg3', label: '朝廷記録所引の断片', sub: '腹赤魚（筑後・肥後二国より天平15年正月4日初供、『年中行事抄』所引『官曹事類』）', tone: 'accent' },
+  ]}
+/>

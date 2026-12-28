@@ -169,6 +169,34 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: '筑後国（逸文）',
+              collapsed: true,
+              items: [
+                { label: '筑後国 読む用一覧', slug: 'reading/chikugo' },
+                { label: '1. 筑後国号（筑紫の国名由来と甕依姫）', slug: 'reading/chikugo/chikushi-name-origin' },
+                { label: '2. 磐井の墓（上妻県・衙頭と石人石馬）', slug: 'reading/chikugo/iwai-no-haka' },
+                { label: '3. 生葉郡・三毛郡・腹赤魚', slug: 'reading/chikugo/ikuha-mike-haraka' },
+                {
+                  label: '筑後国（小説層・創作）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'fiction/chikugo/kamitsuyame' } }],
+                },
+              ],
+            },
+            {
+              label: '豊前国（逸文）',
+              collapsed: true,
+              items: [
+                { label: '豊前国 読む用一覧', slug: 'reading/buzen' },
+                { label: '1. 田河郡・鹿春郷と鏡山（全2条）', slug: 'reading/buzen/kawara-and-kagamiyama' },
+                {
+                  label: '豊前国（小説層・創作）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'fiction/buzen/tagawa' } }],
+                },
+              ],
+            },
           ],
         },
         {

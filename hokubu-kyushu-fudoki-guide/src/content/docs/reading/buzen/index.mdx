@@ -1,0 +1,101 @@
+---
+title: 豊前国 読む用（風土記逸文 全条一覧・引用元確認済）
+description: 『豊前国風土記』逸文の確実な2条（田河郡鹿春郷［新羅国神・香春三岳と銅］・田河郡鏡山［石に化した御鏡］）と存疑・参考逸文（広幡八幡大神）の切り分け、小説層1編を収録する入口ページです。
+draft: false
+type: index
+layer: reading
+region: buzen
+sidebar:
+  label: 豊前国 読む用一覧
+  order: 0
+---
+
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<span class="archive-badge archive-badge--published">豊前国：完本なし・確実逸文全2条（＋存疑参考区分済）＋小説層1編 公開中</span>
+
+『豊前国風土記（ぶぜんのくにふどき）』は完本が失われており、現在確実な古風土記逸文として標準校訂本に採用されているのは、いずれも田河郡（たがわのこおり／現・福岡県田川郡香春町周辺）を舞台とする<strong>2条</strong>——『八幡宇佐宮御託宣集』巻十一等に引かれる<strong>鹿春郷（かはるのさと／香春岳）</strong>と、『万葉集註釈』巻三に引かれる<strong>鏡山（かがみやま）</strong>です。
+
+また、中世の八幡縁起類に見える「広幡八幡大神（或書曰）」などは、井上通泰『西海道風土記逸文新考』をはじめ近代以降の風土記研究で<strong>存疑・古風土記外</strong>として区別されてきたため、本アーカイブでも確実な2条と明確に切り分けて整理しています。
+
+## 豊前国逸文の収録一覧
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">条文・系統区分</th>
+        <th scope="col">主な引用元文献</th>
+        <th scope="col">現代語訳層（読む用）</th>
+        <th scope="col">小説層・原文層</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">田河郡・鹿春郷（新羅国神・香春三岳と銅）［甲類］</th>
+        <td>『八幡宇佐宮御託宣集』巻十一（異伝：『香春神社縁起』）</td>
+        <td><a href="/ancient-japan-archive/reading/buzen/kawara-and-kagamiyama/">読む（鹿春郷・鏡山 全2条＋異伝対照）</a></td>
+        <td>
+          <a href="/ancient-japan-archive/fiction/buzen/tagawa/kawara-shinra-god/">小説層『香春三岳——海を渡った神と銅』</a><br />
+          <a href="/ancient-japan-archive/fudoki/buzen/kawara-go-and-mountain/">原文層（要約・異伝比較）</a>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">田河郡・鏡山（石に化した御鏡）［甲類］</th>
+        <td>『万葉集註釈』巻三（311番歌条）</td>
+        <td><a href="/ancient-japan-archive/reading/buzen/kawara-and-kagamiyama/">読む（鹿春郷とあわせて収録）</a></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">参考・存疑：広幡八幡大神（或書曰）</th>
+        <td>『八幡宇佐宮御託宣集』等（「風土記」の明記なし）</td>
+        <td><a href="/ancient-japan-archive/reading/buzen/kawara-and-kagamiyama/">存疑・除外理由を確認</a></td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 豊前国逸文の主な比定範囲（現代地図）
+
+<OsmLocationMap
+  id="map-buzen-hub"
+  title="『豊前国風土記』逸文の比定範囲（福岡県田川郡香春町：香春岳・鏡山）"
+  caption="香春岳（一の岳・二の岳・三の岳）と香春神社、そして香春町大字鏡山の鏡山大神社を示します。"
+  center={[33.672, 130.852]}
+  zoom={13}
+  places={[
+    {
+      name: '田河郡・鹿春郷（香春岳・香春神社）',
+      modern: '福岡県田川郡香春町香春（香春岳三峰・香春神社周辺）',
+      lat: 33.668,
+      lng: 130.8473,
+      radiusMeters: 1800,
+      certainty: '確定',
+      note: '石灰岩質の一ノ岳・二ノ岳・三ノ岳が連なり、周辺に採銅所の地名も残る。',
+    },
+    {
+      name: '田河郡・鏡山（鏡山大神社）',
+      modern: '福岡県田川郡香春町鏡山（鏡山大神社周辺）',
+      lat: 33.6744,
+      lng: 130.8567,
+      radiusMeters: 1200,
+      certainty: '確定',
+      note: '『万葉集』巻三・311番歌（鞍作村主益人「梓弓引き豊国の鏡山」）の舞台としても知られる。',
+    },
+  ]}
+/>
+
+## 豊前国逸文の史料構造図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『豊前国風土記』逸文の史料構造（確実2条＋引用元異同＋存疑区分）"
+  caption="確実な逸文は2条のみですが、『御託宣集』と『香春神社縁起』の銅産出峯の異同など、引用史料批判の好例を含みます。"
+  nodes={[
+    { id: 'bz1', label: '確実な甲類逸文（田河郡2条）', sub: '鹿春郷（清河原・新羅国神・三峰の黄楊/銅/龍骨）／鏡山（神功皇后の御鏡が石に化す）', tone: 'primary' },
+    { id: 'bz2', label: '引用元間の異同（鹿春郷）', sub: '『八幡宇佐宮御託宣集』＝第二峯に銅 ／ 『香春神社縁起』＝第三峯に銅', tone: 'secondary' },
+    { id: 'bz3', label: '存疑・古風土記外（明確に分離）', sub: '「広幡八幡大神」（或書曰・風土記の明記なく古風土記文体でないため除外扱い）', tone: 'accent' },
+  ]}
+/>
