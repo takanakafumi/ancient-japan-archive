@@ -22,6 +22,7 @@ const articles = allDocs
     if (entry.data.draft) return false;
     const t = entry.data.type;
     if (!t || t === 'index' || t === 'guide') return false;
+    if (!articleType && (t === 'reading' || t === 'fiction')) return false;
     if (region && entry.data.region !== region) return false;
     if (articleType && t !== articleType) return false;
     return true;

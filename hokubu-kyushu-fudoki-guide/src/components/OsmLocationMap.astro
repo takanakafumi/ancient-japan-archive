@@ -1,0 +1,155 @@
+---
+import 'leaflet/dist/leaflet.css';
+
+export interface MapPlace {
+  name: string;
+  modern: string;
+  lat: number;
+  lng: number;
+  radiusMeters: number;
+  certainty: '確定' | '有力説' | '候補' | '不明';
+  note: string;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  caption: string;
+  center: [number, number];
+  zoom: number;
+  places: MapPlace[];
+}
+
+const { id, title, caption, center, zoom, places } = Astro.props;
+const payload = JSON.stringify({ id, center, zoom, places });
+---
+
+<figure class="osm-map-figure">
+  <div
+    class="osm-map"
+    id={id}
+    data-osm-map={payload}
+    role="region"
+    aria-label={title}
+  >
+    <p class="osm-map__fallback">地図（OpenStreetMap）を読み込み中です…</p>
+  </div>
+  <figcaption class="osm-map-figure__caption">
+    <strong>{title}</strong>：{caption}
+    <span class="osm-map-figure__note">
+      ※比定が「有力説」「候補」の地点は点ではなく範囲（円）で示しています。地図データ：© OpenStreetMap contributors。
+    </span>
+  </figcaption>
+</figure>
+
+<div class="archive-table-wrap osm-table-wrap" tabindex="0" role="region" aria-label={`${title}の比定地一覧`}>
+  <table class="archive-status-table osm-table">
+    <thead>
+      <tr>
+        <th scope="col">風土記の地名</th>
+        <th scope="col">現代の比定地</th>
+        <th scope="col">確度</th>
+        <th scope="col">補足</th>
+      </tr>
+    </thead>
+    <tbody>
+      {places.map((p) => (
+        <tr>
+          <th scope="row">{p.name}</th>
+          <td>{p.modern}</td>
+          <td>
+            <span
+              class:list={[
+                'archive-badge',
+                p.certainty === '確定'
+                  ? 'archive-badge--published'
+                  : p.certainty === '有力説'
+                    ? 'archive-badge--ai'
+                    : 'archive-badge--unverified',
+              ]}
+            >
+              {p.certainty}
+            </span>
+          </td>
+          <td>{p.note}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const CERTAINTY_COLOR = {
+    確定: { stroke: '#1e6b4a', fill: '#2a9d6a' },
+    有力説: { stroke: '#224b73', fill: '#4a7fb5' },
+    候補: { stroke: '#8c5a18', fill: '#c98d32' },
+    不明: { stroke: '#59554d', fill: '#787369' },
+  } as const;
+
+  async function initMaps() {
+    const nodes = document.querySelectorAll<HTMLElement>('[data-osm-map]');
+    if (!nodes.length) return;
+    const L = await import('leaflet');
+
+    nodes.forEach((el) => {
+      if (el.dataset.initialized === 'true') return;
+      el.dataset.initialized = 'true';
+      const raw = el.dataset.osmMap;
+      if (!raw) return;
+      const cfg = JSON.parse(raw) as {
+        center: [number, number];
+        zoom: number;
+        places: Array<{
+          name: string;
+          modern: string;
+          lat: number;
+          lng: number;
+          radiusMeters: number;
+          certainty: keyof typeof CERTAINTY_COLOR;
+          note: string;
+        }>;
+      };
+
+      el.innerHTML = '';
+      const map = L.map(el, {
+        scrollWheelZoom: false,
+      }).setView(cfg.center, cfg.zoom);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 17,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors',
+      }).addTo(map);
+
+      cfg.places.forEach((place) => {
+        const colors = CERTAINTY_COLOR[place.certainty] ?? CERTAINTY_COLOR.不明;
+        const isRange = place.certainty !== '確定';
+        const circle = L.circle([place.lat, place.lng], {
+          radius: place.radiusMeters,
+          color: colors.stroke,
+          weight: 2,
+          dashArray: isRange ? '6 4' : undefined,
+          fillColor: colors.fill,
+          fillOpacity: 0.22,
+        }).addTo(map);
+
+        const popupHtml = `
+          <div style="font-size:13px;line-height:1.5;max-width:220px;">
+            <strong>${place.name}</strong><br />
+            <span>現代比定：${place.modern}</span><br />
+            <span>確度：<b>${place.certainty}</b>${isRange ? '（比定は諸説・範囲表示）' : ''}</span><br />
+            <small>${place.note}</small>
+          </div>
+        `;
+        circle.bindPopup(popupHtml);
+        circle.bindTooltip(`${place.name}（${place.certainty}）`, {
+          direction: 'top',
+        });
+      });
+
+      // Keep map crisp if opened inside responsive layout
+      setTimeout(() => map.invalidateSize(), 200);
+    });
+  }
+
+  initMaps();
+</script>

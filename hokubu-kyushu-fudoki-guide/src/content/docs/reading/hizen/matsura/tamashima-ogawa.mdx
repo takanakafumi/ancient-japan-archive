@@ -1,0 +1,154 @@
+---
+title: 玉島小河と「希見国」（郡名由来）
+description: 『肥前国風土記』松浦郡冒頭の郡名由来条。現代語訳層（忠実訳・読み仮名・象徴人物解説・地図・時代の層図・原文対照）の試作です。
+draft: false
+type: reading
+layer: reading
+county: matsura
+region: hizen
+source_status: surviving_text
+source_ref: fudoki/hizen/matsura-tamashima-and-hirefuri
+period:
+  - ancient
+tags:
+  - 読む用
+  - 松浦郡
+  - 玉島小河
+  - 希見国
+  - 気長足姫尊
+sources:
+  - hizen-fudoki
+  - hizen-fudoki-saga-museum
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/hizen/matsura/kagami-watari-hirefuri
+  - reading/hizen/matsura/chika-shima
+  - fudoki/hizen/matsura-tamashima-and-hirefuri
+sidebar:
+  label: 1. 玉島小河（郡名由来）
+  order: 2
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/hizen/matsura-tamashima-and-hirefuri"
+  readingSlug="reading/hizen/matsura/tamashima-ogawa"
+  sourceLabel="原文層・既存要約"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<div class="reading-question">
+  <span class="reading-question__label">編集上の問い</span>
+  <p>なぜ「松浦（まつら）」という郡名が、針でアユを釣ったときの「めづらし」という言葉から始まったと語られているのでしょうか。そして、<strong>「四月にアユを釣れるのは女性だけ」</strong>という不思議な習俗は、何を示しているのでしょうか。</p>
+</div>
+
+<ArchiveFigure
+  src="/images/hizen/matsura-tamashima.webp"
+  alt="川石のある清らかな渓流が静かな入江と霞む海岸の山峯へ続く風景"
+  caption="清らかな川と入江をイメージした風景挿絵（現代語訳層のため人物の顔・装束は描いていません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p>松浦郡（まつらのこほり）。郷（さと）十一所、里（こざと）二十六。駅（うまや）五所。烽（とぶひ）八所。</p>
+  <p>むかし、気長足姫尊（おきながたらしひめのみこと）は、新羅（しらき）を討とうとしてこの郡へやって来た。玉島小河（たましまのをがは）のほとりで食事をとっていたときのことである。</p>
+  <p>尊は針を曲げて釣針にした。飯粒を餌にした。裳（も）の糸をほどいて釣糸にした。川の中の石に登り、その釣針を掲げて祈った。</p>
+  <p>「私は新羅を討ち、その財宝を得ようとしている。もしこの戦がうまくいき、勝って帰れるのなら、アユよ、この針を呑め。」</p>
+  <p>そのまま糸を投げ入れた。しばらくすると、はたしてアユが釣れた。</p>
+  <p>尊はこう言った。「なんて珍しいことだろう。」</p>
+  <p>「希見（きけん）」とは、土地の言葉で「めづらし」のことである。そこでこの国を「希見国（めづらのくに）」と呼ぶようになった。それが今なまって「松浦郡」と言われている。</p>
+  <p>そのため、この国の女たちは、初夏の四月になると、いつも針でアユを釣る。だが、男たちが釣ろうとしても、釣ることはできない。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '気長足姫尊',
+      reading: 'おきながたらしひめのみこと',
+      symbol: 'hook',
+      symbolLabel: '曲げた針・飯粒・裳の糸',
+      category: '伝承上の人物',
+      note: '記紀で神功皇后に比定される人物。ただし風土記の記述は奈良時代の伝承であり、実際の遠征や年代をそのまま史実と断定することはできない。',
+    },
+    {
+      name: 'この国の婦女・男夫',
+      reading: 'をみな・をとこ',
+      symbol: 'wave',
+      symbolLabel: '四月の川・年魚（アユ）',
+      category: '地域の習俗',
+      note: '「女性だけが針でアユを釣れる」という対比は、春の川辺での予祝や女性の祭祀的役割と結び付けて議論されることがあるが、風土記本文はその理由を語らない。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-matsura-tamashima"
+  title="玉島小河の比定地（唐津市浜玉町周辺）"
+  caption="現在の玉島川（唐津市浜玉町）を候補範囲として示しています。川中の石の具体的な位置は伝承上の比定にとどまります。"
+  center={[33.442, 130.064]}
+  zoom={12}
+  places={[
+    {
+      name: '玉島小河（たましまのをがわ）',
+      modern: '佐賀県唐津市浜玉町・玉島川流域',
+      lat: 33.4415,
+      lng: 130.0636,
+      radiusMeters: 1600,
+      certainty: '有力説',
+      note: '玉島神社（唐津市浜玉町南山）や万葉垂綸石公園付近が伝承地として知られる。ただし後世の神社・歌碑の位置が古代の「川中の石」そのものを証明するわけではない。',
+    },
+  ]}
+/>
+
+## 時代の層図
+
+<StructureDiagram
+  kind="timeline"
+  title="玉島小河の伝承に重なる4つの時代"
+  caption="伝承の舞台年代・記録された時代・後世の受容・現代の風景を分けて読むための図です。"
+  nodes={[
+    { id: 't1', label: '伝承の舞台（時代不詳）', sub: '気長足姫尊の渡海前夜・川辺の釣りの占い', tone: 'muted' },
+    { id: 't2', label: '記録の時代（8世紀・奈良時代）', sub: '『肥前国風土記』が「希見国→松浦郡」と四月の習俗を記す', tone: 'primary' },
+    { id: 't3', label: '後世の伝承・文芸（平安〜近代）', sub: '玉島神社・万葉歌碑など地域の名所として定着', tone: 'secondary' },
+    { id: 't4', label: '現在の土地（唐津市浜玉町）', sub: '玉島川が流れるが、古代の川筋や「石」の位置は断定できない', tone: 'accent' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 「めづら（希見）」という音は、のちの「まつら（松浦）」へ音が転じたとするのが風土記の説明ですが、『魏志倭人伝』に見える「末盧（まつら）」との関係も含め、地名の本来の語源は風土記の由来説だけでは決まりません。
+- **【独自考察・未確定】** なぜ「四月に女性だけがアユを釣れる」と書かれているのかについては、農耕開始期の川辺の儀礼や、女性の占い・予祝を背景に考える見解がありますが、本文には説明がないため未確定です。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（『肥前国風土記』松浦郡冒頭条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>松浦郡。郷壱拾壱所、里二十六、駅伍所、烽捌所。</p>
+    <p>昔者、気長足姫尊、欲征伐新羅、行於此郡、而進食於玉島小河之側。於茲、皇后、勾針為鉤、飯粒為餌、裳糸為緡、登河中之石、捧鉤祝曰、「朕、欲征伐新羅、求彼財宝。其事成功凱旋者、細鱗之魚、呑朕鉤緡。」既而投鉤。片時果得其魚。皇后曰、「甚希見物。」（希見、謂梅豆羅志。）因曰希見国。今訛謂松浦郡。所以、此国婦女、孟夏四月、常以針釣之年魚。男夫雖釣、不能獲之。</p>
+  </div>
+  <p><small>底本参照：寛政12年（1800）荒木田久老校刊本（国書DB 書誌ID <code>200017457</code>）および維基文庫「古風土記/肥前國風土記」（校訂本での文字異同は要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『肥前国風土記』松浦郡・郡名由来条（現存本文）
+- **訳の方針**：上記漢文原文を基準に、既存現代語訳を転載せず独自に現代語訳を作成。セリフ（「なんて珍しいことだろう」）は意味が通る現代語に置き換え、地名由来（「希見＝めづらし」→希見国→松浦郡）は地の文で接続しています。
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（岩波書店、1958年）、植垣節也校注・訳『風土記』（小学館、1997年）。
+- **残存状況**：現存本文として残るが、最古写本は平安時代末期写本であり、奈良時代の原本そのものではない。

@@ -62,6 +62,19 @@ export default defineConfig({
           ],
         },
         {
+          label: '読む用（三層試作）',
+          items: [
+            {
+              label: '現代語訳層（肥前国・松浦郡）',
+              items: [{ autogenerate: { directory: 'reading/hizen/matsura' } }],
+            },
+            {
+              label: '小説層・創作（肥前国・松浦郡）',
+              items: [{ autogenerate: { directory: 'fiction/hizen/matsura' } }],
+            },
+          ],
+        },
+        {
           label: 'テーマから探す',
           items: [
             {

@@ -1,0 +1,207 @@
+---
+title: 賀周里・逢鹿駅・登望駅・大家島
+description: 『肥前国風土記』松浦郡の北西〜西部の4短条（賀周里・逢鹿駅・登望駅・大家島）を、現代語訳・象徴人物解説・地図・階層図・原文対照でまとめた試作ページです。
+draft: false
+type: reading
+layer: reading
+county: matsura
+region: hizen
+source_status: surviving_text
+source_ref: fudoki/hizen/matsura-tamashima-and-hirefuri
+period:
+  - ancient
+tags:
+  - 読む用
+  - 松浦郡
+  - 賀周里
+  - 逢鹿駅
+  - 登望駅
+  - 大家島
+  - 海松橿媛
+  - 大身
+sources:
+  - hizen-fudoki
+  - hizen-fudoki-saga-museum
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/hizen/matsura/tamashima-ogawa
+  - reading/hizen/matsura/chika-shima
+  - fudoki/hizen/matsura-tamashima-and-hirefuri
+sidebar:
+  label: 3. 賀周里・駅・大家島
+  order: 4
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/hizen/matsura-tamashima-and-hirefuri"
+  readingSlug="reading/hizen/matsura/kashu-stations-oya"
+  sourceLabel="原文層・既存要約"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<p>松浦郡の北西から西にかけて並記される4つの短い条文を、水増しせず原文の長さに沿って収録します。ここには、地域の「土蜘蛛」と呼ばれる人々への討伐伝承と、古代の駅・海産物の記録がコンパクトに並んでいます。</p>
+
+<ArchiveFigure
+  src="/images/top/northern-kyushu-landscape.webp"
+  alt="霞む山稜と静かな入江、苔むした川石と遠景の松の風景"
+  caption="霞む入り江と山稜のイメージ挿絵（既存トップ挿絵を暫定共用。現代語訳層のため人物・動物は描いていません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照／専用洞窟画は枠回復後に差し替え予定）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p><strong>【賀周里（かすのさと）】</strong></p>
+  <p>郡の西北にある。</p>
+  <p>むかし、この里に海松橿媛（みるかしひめ）という土蜘蛛（つちぐも）がいた。纏向日代宮（まきむくのひしろのみや）で天下を治めた天皇（景行天皇）が国を巡ったとき、お供の大屋田子（おほやたこ）を遣わして討ち滅ぼさせた。大屋田子は日下部君（くさかべのきみ）らの祖先にあたる。</p>
+  <p>そのとき、四方に霞（かすみ）が立ちこめ、周囲の色も形も見えなかった。そこで「霞里（かすみのさと）」と呼んだ。それが今なまって「賀周里」と言われている。</p>
+
+  <p><strong>【逢鹿駅（あふかのうまや）】</strong></p>
+  <p>郡の西北にある。</p>
+  <p>むかし、気長足姫尊（おきながたらしひめのみこと）が新羅（しらき）を討とうとして行幸したとき、この道で鹿に出会った。そこで「遇鹿駅（あふかのうまや）」と名付けた。駅の東の海には、アワビ・サザエ・タイ・ワカメ（海藻）・ミル（海松）などがある。</p>
+
+  <p><strong>【登望駅（とものうまや）】</strong></p>
+  <p>郡の西北にある。</p>
+  <p>むかし、気長足姫尊がこの場所に立ち寄り、男装（雄装）をした。そのとき、背負っていた鞆（とも／弓を引くときに腕につける革具）がこの村に落ちた。そこで「鞆駅（とものうまや）」と名付けた。駅の東西の海には、アワビ・サザエ・タイ・さまざまな魚・ワカメ・ミルなどがある。</p>
+
+  <p><strong>【大家島（おほやのしま）】</strong></p>
+  <p>郡の西にある。</p>
+  <p>むかし、纏向日代宮の天皇（景行天皇）が巡幸したとき、この村に大身（おほみ）という土蜘蛛がいた。いつも天皇の命を拒み、降伏しようとしなかった。天皇は勅命を下して討ち滅ぼさせた。</p>
+  <p>それ以来、海人（白水郎／あま）たちがこの島に家を作って住むようになった。そこで「大家郷（おほやのさと）」と呼ぶ。郷の南には洞窟（窟）があり、鍾乳石（鐘乳）とモクレン（木蘭）がある。周囲の海には、アワビ・サザエ・タイ・さまざまな魚・ワカメ・ミルが多い。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '海松橿媛',
+      reading: 'みるかしひめ',
+      symbol: 'mist',
+      symbolLabel: '四方に立ちこめる霞',
+      category: '土蜘蛛（在地の民への呼び名）',
+      note: '「土蜘蛛」は風土記などで朝廷に従わない土地の民や首長に用いられた呼び名。実際の姿や集団の性格を現代の言葉だけで断定することはできない。',
+    },
+    {
+      name: '大屋田子',
+      reading: 'おほやたこ',
+      symbol: 'crown',
+      symbolLabel: '日下部君の祖系',
+      category: '伝承上の人物',
+      note: '景行天皇の陪従と記され、鏡渡条の弟日姫子と同じく「日下部君等の祖」と注記される点が注目される。',
+    },
+    {
+      name: '大身・白水郎',
+      reading: 'おほみ・あま',
+      symbol: 'cave',
+      symbolLabel: '南の洞窟と鍾乳石・海の幸',
+      category: '在地の首長・海人集団',
+      note: '大家島では大身が討たれた後に白水郎（海人）が家を作って住み着いたと語られる。島の産物記述（アワビ・サザエ・鍾乳石など）が詳細。',
+    },
+    {
+      name: '気長足姫尊',
+      reading: 'おきながたらしひめのみこと',
+      symbol: 'bracer',
+      symbolLabel: '道で出会った鹿・落とした鞆',
+      category: '伝承上の人物',
+      note: '逢鹿駅・登望駅の両条で、渡海前の移動と地名起源に結び付けられて登場する。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-matsura-kashu-stations"
+  title="賀周里・逢鹿駅・登望駅・大家島の比定範囲"
+  caption="玄海町資料等で示される唐津市北部の比定地と、大家島の有力候補範囲（馬渡島周辺ほか諸説）を現代地図に重ねています。"
+  center={[33.515, 129.88]}
+  zoom={11}
+  places={[
+    {
+      name: '賀周里（かすのさと）',
+      modern: '佐賀県唐津市見借（みるかし）付近',
+      lat: 33.4468,
+      lng: 129.9376,
+      radiusMeters: 1200,
+      certainty: '有力説',
+      note: '『延喜式』賀周駅とともに唐津市見借に比定される。',
+    },
+    {
+      name: '逢鹿駅（あふかのうまや）',
+      modern: '佐賀県唐津市相賀（おうか）付近',
+      lat: 33.5064,
+      lng: 129.957,
+      radiusMeters: 1100,
+      certainty: '有力説',
+      note: '玄海町資料等で相賀付近に比定。「あふか」→「おうか」の連続が指摘される。',
+    },
+    {
+      name: '登望駅（とものうまや）',
+      modern: '佐賀県唐津市呼子町小友付近',
+      lat: 33.5468,
+      lng: 129.9066,
+      radiusMeters: 1100,
+      certainty: '有力説',
+      note: '「鞆（とも）」→「登望」→「小友（おとも）」の連続が指摘される。',
+    },
+    {
+      name: '大家島（おほやのしま）',
+      modern: '佐賀県唐津市鎮西町・馬渡島ほか',
+      lat: 33.5686,
+      lng: 129.7636,
+      radiusMeters: 2800,
+      certainty: '候補',
+      note: '馬渡島に比定する説のほか周辺離島を候補とする議論もあり、確定ではない。',
+    },
+  ]}
+/>
+
+## 土地の階層図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="郡西北・西部の拠点配置（松浦郡の海陸ネットワーク）"
+  caption="内陸の里（賀周）から半島の駅（逢鹿・登望）を経て、海上の島（大家島）へ抜ける並びを示します。"
+  nodes={[
+    { id: 'h1', label: '松浦郡（駅5所・郷11所の一部）', sub: '古代官道と玄界灘航路が交わる地域', tone: 'primary' },
+    { id: 'h2', label: '賀周里（唐津市見借付近・有力説）', sub: '霞の伝承と土蜘蛛・海松橿媛', tone: 'secondary' },
+    { id: 'h3', label: '逢鹿駅 → 登望駅（相賀・呼子町小友付近）', sub: '東西の海にアワビ・サザエ・タイ・海藻の記録', tone: 'secondary' },
+    { id: 'h4', label: '大家島（馬渡島ほか候補・諸説）', sub: '白水郎の居住・南の洞窟（鍾乳石・木蘭）', tone: 'accent' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 賀周里の討伐者「大屋田子」と、鏡渡・褶振峯条の「弟日姫子」はいずれも「日下部君（くさかべのきみ）等の祖」と注記されており、この地域の伝承保持に日下部君氏族が深く関わった可能性が論じられます。
+- **【独自考察・未確定】** 大家島の正確な島名比定（馬渡島か他の島か）や、「南の洞窟の鍾乳石」が現在どの地形にあたるかは確定していません。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（賀周里・逢鹿駅・登望駅・大家島条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>賀周里。在郡西北。昔者、此里有土蜘蛛、名曰海松橿媛。纏向日代宮御宇天皇、巡国之時、遣陪従大屋田子（日下部君等祖也）誅滅。時霞四含、不見物色。因曰霞里。今謂賀周里、訛之也。</p>
+    <p>逢鹿駅。在郡西北。曩者、気長足姫尊、欲征伐新羅、行幸之時、於此道路、有鹿遇之。因名遇鹿駅。駅東海、有蚫、螺、鯛、海藻、海松等。</p>
+    <p>登望駅。在郡西北。昔者、気長足姫尊、到於此処、留為雄装。御負之鞆、落於此村。因号鞆駅。駅東西之海、有蚫、螺、鯛、雑魚、海藻、海松等。</p>
+    <p>大家島。在郡西。昔者、纏向日代宮御宇天皇、巡幸之時、此村有土蜘蛛、名曰大身。恒拒皇命、不肯降服。天皇勅命誅滅。自爾以来、白水郎等、就於此島、造宅居之。因曰大家郷。郷南有窟。有鐘乳及木蘭。廻縁之海、蚫、螺、鯛、雑魚及海藻、海松、多之。</p>
+  </div>
+  <p><small>底本参照：寛政12年（1800）荒木田久老校刊本（国書DB 書誌ID <code>200017457</code>）、維基文庫「古風土記/肥前國風土記」（欠字「〓部君」は「日下部君」、「部西北」は「郡西北」として miko.org 翻刻と照合、要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『肥前国風土記』松浦郡・賀周里・逢鹿駅・登望駅・大家島条（現存本文）
+- **現代比定参照**：玄海町公開資料「第一章 美しい自然」（賀周＝唐津市見借、逢賀＝相賀、登望＝呼子町友地区）。
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（岩波書店、1958年）、植垣節也校注・訳『風土記』（小学館、1997年）。

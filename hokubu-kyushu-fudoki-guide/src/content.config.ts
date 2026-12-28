@@ -11,10 +11,17 @@ const articleTypes = [
   'geography',
   'site',
   'essay',
+  'reading',
+  'fiction',
 ] as const;
 
 const projectFields = z.object({
   type: z.enum([...articleTypes, 'guide', 'index']).optional(),
+  layer: z.enum(['source', 'reading', 'fiction']).optional(),
+  county: z.string().optional(),
+  source_ref: z.string().optional(),
+  reading_ref: z.string().optional(),
+  fiction_ref: z.string().optional(),
   region: z
     .enum([
       'chikuzen',
@@ -65,6 +72,14 @@ const docs = defineCollection({
             message: '記事ページでは source_status が必須です',
           });
         }
+      }
+
+      if (data.type === 'fiction' && !data.reading_ref) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['reading_ref'],
+          message: '小説層（type: fiction）では素材の条への reading_ref が必須です',
+        });
       }
     }),
 });

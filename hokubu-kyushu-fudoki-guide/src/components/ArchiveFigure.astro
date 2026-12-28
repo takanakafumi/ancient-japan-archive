@@ -6,6 +6,7 @@ interface Props {
   width: number;
   height: number;
   aiGenerated?: boolean;
+  variant?: 'archive' | 'fiction';
   credit?: string;
   loading?: 'eager' | 'lazy';
 }
@@ -17,6 +18,7 @@ const {
   width,
   height,
   aiGenerated = true,
+  variant = 'archive',
   credit,
   loading = 'lazy',
 } = Astro.props;
@@ -28,13 +30,21 @@ const resolvedSrc = src.startsWith('/')
     ? src
     : `${base}/${src}`;
 
+const isFiction = variant === 'fiction';
+const badgeText = isFiction
+  ? '創作イメージ挿絵（AI生成・小説層）'
+  : 'イメージ挿絵（AI生成）';
+const noteText = isFiction
+  ? '※創作上の視覚イメージであり、史実の人物像・装束を復元したものではありません。'
+  : '※史料・発掘成果に基づく正確な復元図ではありません。';
+
 const normalizedAlt =
   aiGenerated && !alt.includes('イメージ挿絵') && !alt.includes('AI生成')
-    ? `${alt}（イメージ挿絵・AI生成）`
+    ? `${alt}（${badgeText}）`
     : alt;
 ---
 
-<figure class="archive-figure">
+<figure class:list={['archive-figure', isFiction && 'archive-figure--fiction']}>
   <img
     src={resolvedSrc}
     alt={normalizedAlt}
@@ -45,14 +55,12 @@ const normalizedAlt =
   />
   <figcaption class="archive-figure__caption">
     {aiGenerated && (
-      <span class="archive-badge archive-badge--ai">イメージ挿絵（AI生成）</span>
-    )}
-    <span class="archive-figure__text">{caption}</span>
-    {aiGenerated && (
-      <span class="archive-figure__note">
-        ※史料・発掘成果に基づく正確な復元図ではありません。
+      <span class:list={['archive-badge', isFiction ? 'archive-badge--fiction' : 'archive-badge--ai']}>
+        {badgeText}
       </span>
     )}
+    <span class="archive-figure__text">{caption}</span>
+    {aiGenerated && <span class="archive-figure__note">{noteText}</span>}
     {credit && <span class="archive-figure__note">出典・作成：{credit}</span>}
   </figcaption>
 </figure>

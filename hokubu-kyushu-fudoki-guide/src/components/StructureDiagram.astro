@@ -1,0 +1,279 @@
+---
+export interface DiagramNode {
+  id: string;
+  label: string;
+  sub?: string;
+  tone?: 'primary' | 'secondary' | 'accent' | 'muted';
+}
+
+export interface DiagramEdge {
+  from: string;
+  to: string;
+  label?: string;
+}
+
+interface Props {
+  kind: 'relations' | 'arc' | 'hierarchy' | 'timeline';
+  title: string;
+  caption: string;
+  nodes: DiagramNode[];
+  edges?: DiagramEdge[];
+}
+
+const { kind, title, caption, nodes, edges = [] } = Astro.props;
+
+const boxW = 168;
+const boxH = 58;
+const gapX = 48;
+const padX = 28;
+const padY = 26;
+
+const layout = (() => {
+  if (kind === 'arc') {
+    const count = nodes.length;
+    const width = Math.max(520, padX * 2 + count * boxW + Math.max(0, count - 1) * gapX);
+    const height = 152;
+    const positioned = nodes.map((n, i) => ({
+      ...n,
+      x: padX + i * (boxW + gapX),
+      y: 44,
+      w: boxW,
+      h: boxH,
+    }));
+    return { width, height, positioned };
+  }
+  if (kind === 'hierarchy') {
+    const width = 620;
+    const rowH = 74;
+    const height = padY * 2 + nodes.length * rowH - 16;
+    const positioned = nodes.map((n, i) => {
+      const indent = Math.min(i, 3) * 42;
+      return {
+        ...n,
+        x: padX + indent,
+        y: padY + i * rowH,
+        w: Math.max(260, width - padX * 2 - indent),
+        h: 52,
+      };
+    });
+    return { width, height, positioned };
+  }
+  if (kind === 'timeline') {
+    const width = 620;
+    const rowH = 78;
+    const height = padY * 2 + nodes.length * rowH - 16;
+    const positioned = nodes.map((n, i) => ({
+      ...n,
+      x: 132,
+      y: padY + i * rowH,
+      w: width - 160,
+      h: 54,
+    }));
+    return { width, height, positioned };
+  }
+  // relations: clean 2-row grid
+  const cols = Math.min(3, Math.max(2, Math.ceil(nodes.length / 2)));
+  const width = Math.max(560, padX * 2 + cols * boxW + (cols - 1) * gapX);
+  const rows = Math.ceil(nodes.length / cols);
+  const height = padY * 2 + rows * (boxH + 54) - 34;
+  const positioned = nodes.map((n, i) => {
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    return {
+      ...n,
+      x: padX + c * (boxW + gapX),
+      y: padY + r * (boxH + 54),
+      w: boxW,
+      h: boxH,
+    };
+  });
+  return { width, height, positioned };
+})();
+
+const nodeMap = new Map(layout.positioned.map((n) => [n.id, n]));
+const kindLabel: Record<Props['kind'], string> = {
+  relations: '人物関係図',
+  arc: '対立と転換の図',
+  hierarchy: '土地の階層図',
+  timeline: '時代の層図',
+};
+const markerId = `arrow-${kind}-${title.replace(/\W/g, '').slice(0, 12) || 'd'}`;
+---
+
+<figure class="structure-diagram">
+  <div class="structure-diagram__header">
+    <span class="archive-badge">{kindLabel[kind]}</span>
+    <span class="structure-diagram__title">{title}</span>
+  </div>
+  <div class="structure-diagram__scroll">
+    <svg
+      role="img"
+      viewBox={`0 0 ${layout.width} ${layout.height}`}
+      class="structure-diagram__svg"
+    >
+      <title>{kindLabel[kind]}：{title}</title>
+      <defs>
+        <marker
+          id={markerId}
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 9 5 L 0 9 z" class="sd-arrow" />
+        </marker>
+      </defs>
+
+      {kind === 'timeline' && (
+        <line
+          x1="78"
+          y1={padY + 14}
+          x2="78"
+          y2={layout.height - padY - 14}
+          class="sd-spine"
+        />
+      )}
+
+      {kind === 'arc' &&
+        layout.positioned.slice(0, -1).map((n, i) => {
+          const next = layout.positioned[i + 1];
+          return (
+            <line
+              x1={n.x + n.w}
+              y1={n.y + n.h / 2}
+              x2={next.x - 4}
+              y2={next.y + next.h / 2}
+              class="sd-edge"
+              marker-end={`url(#${markerId})`}
+            />
+          );
+        })}
+
+      {kind === 'relations' &&
+        edges.map((e) => {
+          const from = nodeMap.get(e.from);
+          const to = nodeMap.get(e.to);
+          if (!from || !to) return null;
+          const x1 = from.x + from.w / 2;
+          const y1 = from.y + from.h / 2;
+          const x2 = to.x + to.w / 2;
+          const y2 = to.y + to.h / 2;
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          const len = Math.hypot(dx, dy) || 1;
+          const sx = x1 + (dx / len) * 34;
+          const sy = y1 + (dy / len) * 28;
+          const ex = x2 - (dx / len) * 40;
+          const ey = y2 - (dy / len) * 32;
+          const mx = (sx + ex) / 2;
+          const my = (sy + ey) / 2 - 6;
+          return (
+            <g>
+              <line
+                x1={sx}
+                y1={sy}
+                x2={ex}
+                y2={ey}
+                class="sd-edge"
+                marker-end={`url(#${markerId})`}
+              />
+              {e.label && (
+                <g>
+                  <rect
+                    x={mx - e.label.length * 6 - 6}
+                    y={my - 11}
+                    width={e.label.length * 12 + 12}
+                    height="18"
+                    rx="4"
+                    class="sd-edge-bg"
+                  />
+                  <text x={mx} y={my + 2} text-anchor="middle" class="sd-edge-label">
+                    {e.label}
+                  </text>
+                </g>
+              )}
+            </g>
+          );
+        })}
+
+      {kind === 'hierarchy' &&
+        layout.positioned.slice(1).map((n, idx) => {
+          const prev = layout.positioned[idx];
+          return (
+            <path
+              d={`M ${prev.x + 18} ${prev.y + prev.h} L ${prev.x + 18} ${n.y + n.h / 2} L ${n.x - 4} ${n.y + n.h / 2}`}
+              fill="none"
+              class="sd-edge"
+              marker-end={`url(#${markerId})`}
+            />
+          );
+        })}
+
+      {layout.positioned.map((n, i) => (
+        <g>
+          {kind === 'timeline' && (
+            <g>
+              <circle cx="78" cy={n.y + n.h / 2} r="7" class={`sd-dot sd-dot--${n.tone ?? 'primary'}`} />
+              <text x="64" y={n.y + n.h / 2 + 4} text-anchor="end" class="sd-step">
+                {`第${i + 1}層`}
+              </text>
+            </g>
+          )}
+          <rect
+            x={n.x}
+            y={n.y}
+            width={n.w}
+            height={n.h}
+            rx="8"
+            class={`sd-node sd-node--${n.tone ?? 'primary'}`}
+          />
+          <text
+            x={kind === 'hierarchy' || kind === 'timeline' ? n.x + 16 : n.x + n.w / 2}
+            y={n.sub ? n.y + n.h / 2 - 4 : n.y + n.h / 2 + 5}
+            text-anchor={kind === 'hierarchy' || kind === 'timeline' ? 'start' : 'middle'}
+            class="sd-label"
+          >
+            {n.label}
+          </text>
+          {n.sub && (
+            <text
+              x={kind === 'hierarchy' || kind === 'timeline' ? n.x + 16 : n.x + n.w / 2}
+              y={n.y + n.h / 2 + 15}
+              text-anchor={kind === 'hierarchy' || kind === 'timeline' ? 'start' : 'middle'}
+              class="sd-sub"
+            >
+              {n.sub}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  </div>
+  <figcaption class="structure-diagram__caption">
+    {caption}
+    <details class="structure-diagram__details">
+      <summary>図の内容をテキストで読む</summary>
+      <ul>
+        {nodes.map((n) => (
+          <li>
+            <strong>{n.label}</strong>
+            {n.sub ? `：${n.sub}` : ''}
+          </li>
+        ))}
+        {edges.map((e) => {
+          const from = nodeMap.get(e.from);
+          const to = nodeMap.get(e.to);
+          if (!from || !to) return null;
+          return (
+            <li>
+              {from.label} → {to.label}
+              {e.label ? `（${e.label}）` : ''}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  </figcaption>
+</figure>
