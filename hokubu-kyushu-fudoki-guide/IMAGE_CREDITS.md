@@ -19,3 +19,6 @@
 | `public/images/hizen/saga-camphor.webp` | 肥前国：佐嘉郡の地名起源 | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約100KB） | 霞む丘陵と穏やかな川辺に立つ巨楠のシルエット。和紙調・墨絵/淡彩版画。人物・文字・鳥居・現代要素なし。 |
 | `public/images/hizen/seta-hime-stone.webp` | 肥前国：世田姫と佐嘉川の石神 | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約132KB） | 澄んだ川辺の苔むした自然石と上流へ集まる小魚の影。和紙調・墨絵/淡彩版画。しめ縄・鳥居・人物・文字なし。 |
 | `public/images/hizen/matsura-tamashima.webp` | 肥前国：松浦郡の伝承 | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約85KB） | 川石のある清らかな渓流から静かな入江と霞む海岸峯を望む風景。和紙調・墨絵/淡彩版画。人物・舟・文字なし。 |
+| `public/images/chikugo/iwai-kofun.webp` | 筑後国：筑紫君磐井の墓（上妻県） | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約108KB） | 霞む筑紫平野の背景に静かに横たわる古墳丘と苔むした石造物のシルエット。和紙調・墨絵/淡彩版画。人物・文字・現代要素なし。 |
+| `public/images/chikugo/sakakai-pass.webp` | 筑後国：筑紫の国名由来と甕依姫 | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約133KB） | 深い霧が漂う国境の山道と険しい坂、木立と静かな尾根。和紙調・墨絵/淡彩版画。人物・鳥居・文字なし。 |
+| `public/images/buzen/kawara-mountains.webp` | 豊前国：田河郡鹿春郷と香春岳 | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約112KB） | 清らかな小川のほとりから望む三つの連なる石灰岩質の山峯と薄霧。和紙調・墨絵/淡彩版画。人物・近代採石場・文字なし。 |
