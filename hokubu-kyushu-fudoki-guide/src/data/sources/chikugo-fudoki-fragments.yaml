@@ -1,15 +1,15 @@
-title: 筑後国風土記（逸文：磐井の墓／筑紫国名由来）
+title: 筑後国風土記（逸文：筑後国号・磐井の墓・生葉郡・三毛郡・腹赤魚）
 source_type: primary
 preservation: fragmentary_quotation
-work_period: 奈良時代（逸文。引用元『釈日本紀』の伝来・成立に留意）
+work_period: 奈良時代（逸文。引用元『釈日本紀』『年中行事抄』等の伝来・成立に留意）
 
 edition:
-  title: 前田家本『釈日本紀』巻十三「筑紫国造磐井」条・巻五「筑後国」条所引
+  title: 前田家本『釈日本紀』巻五「筑紫洲」条・巻十「的邑」「歴木」条・巻十三「筑紫国造磐井」条・『年中行事抄』第一所引『官曹事類』
   editor_or_translator: ""
   publisher: ""
   publication_year: ""
-  volume: 釈日本紀 巻五・巻十三
-  isbn_or_identifier: "校訂本対照：日本古典文学大系2 p.507-508（磐井の墓）"
+  volume: 釈日本紀 巻五・十・十三／年中行事抄 第一
+  isbn_or_identifier: "校訂本対照：日本古典文学大系2 p.507-508（磐井の墓）ほか"
 
 digital_references:
   - label: 国立国会図書館レファレンス協同データベース「筑紫国造磐井について、『筑後国風土記』に記述があると聞いたので」
