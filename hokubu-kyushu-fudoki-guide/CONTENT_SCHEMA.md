@@ -245,6 +245,17 @@ edition:
   volume: ""
   isbn_or_identifier: ""
 
+collation_editions: []
+# 照合専用の現代校訂本（転載不可）を分離登録する場合のみ追加:
+#   - title: ""
+#     editor_or_translator: ""
+#     publisher: ""
+#     publication_year: ""
+#     volume: ""
+#     isbn_or_identifier: ""
+#     url: "https://..."
+#     notes: ""
+
 digital_references: []
 # 確認済みデジタル資料がある場合のみ追加:
 #   - label: ""
@@ -358,6 +369,20 @@ const sources = defineCollection({
       volume: z.string().default(''),
       isbn_or_identifier: z.string().default(''),
     }),
+    collation_editions: z
+      .array(
+        z.object({
+          title: z.string(),
+          editor_or_translator: z.string().default(''),
+          publisher: z.string().default(''),
+          publication_year: z.string().default(''),
+          volume: z.string().default(''),
+          isbn_or_identifier: z.string().default(''),
+          url: z.url().optional(),
+          notes: z.string().default(''),
+        })
+      )
+      .default([]),
     digital_references: z
       .array(
         z.object({

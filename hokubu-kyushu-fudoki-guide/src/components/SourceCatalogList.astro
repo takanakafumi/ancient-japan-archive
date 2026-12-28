@@ -93,6 +93,40 @@ const reproLabels: Record<string, string> = {
               )}
             </dd>
 
+            {isVerified && data.collation_editions.length > 0 && (
+              <>
+                <dt>照合用校訂本（転載不可）</dt>
+                <dd>
+                  <ul>
+                    {data.collation_editions.map((ce) => {
+                      const ceMeta = [
+                        ce.editor_or_translator,
+                        ce.publisher,
+                        ce.publication_year,
+                        ce.volume,
+                        ce.isbn_or_identifier,
+                      ]
+                        .filter(Boolean)
+                        .join('／');
+                      return (
+                        <li>
+                          {ce.url ? (
+                            <a href={ce.url} target="_blank" rel="noopener noreferrer">
+                              {ce.title}
+                            </a>
+                          ) : (
+                            <span>{ce.title}</span>
+                          )}
+                          {ceMeta && <span>（{ceMeta}）</span>}
+                          {ce.notes && <span> — {ce.notes}</span>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </dd>
+              </>
+            )}
+
             {isVerified && data.digital_references.length > 0 && (
               <>
                 <dt>デジタル参照</dt>

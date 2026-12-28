@@ -3472,39 +3472,94 @@
     },
     {
       "id": "kojiki",
-      "title": "古事記（國學院大學 古典文化学事業『古事記』神名データベース）",
+      "title": "古事記（パブリックドメイン底本：経済雑誌社『国史大系』第7巻・近世刊本）",
       "source_type": "primary",
       "preservation": "not_applicable",
-      "work_period": "奈良時代",
+      "work_period": "奈良時代（和銅5年・712年成立）",
       "verification_status": "verified",
       "digital_references": [
         {
-          "label": "國學院大學 神名データベース「白日別」",
-          "url": "https://kojiki.kokugakuin.ac.jp/shinmei/shirahiwake/",
+          "label": "国立国会図書館 次世代デジタルライブラリー『国史大系 第7巻』（古事記上・中・下巻収録・PD）",
+          "url": "https://lab.ndl.go.jp/dl/book/991097",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "国立国会図書館デジタルコレクション『国史大系 第7巻』（info:ndljp/pid/991097・PD）",
+          "url": "https://dl.ndl.go.jp/pid/991097",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "国文学研究資料館 国書データベース『古事記』（外題：延佳神主校正『鼇頭古事記』3冊完備・自由利活用可）",
+          "url": "https://kokusho.nijl.ac.jp/biblio/200001762/1",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "国文学研究資料館 国書データベース『訂正古訓古事記』（享和3年・1803年刊、名古屋大学蔵・中下巻2冊・自由利活用可）",
+          "url": "https://kokusho.nijl.ac.jp/biblio/100309037",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "維基文庫（Wikisource・不変換原文 /wiki/ 版）「古事記」（作業用PD電子テキスト・要原本照合）",
+          "url": "https://zh.wikisource.org/wiki/%E5%8F%A4%E4%BA%8B%E8%A8%98",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "日本語版 Wikisource「古事記 (国史大系)」（PD書誌確認・info:ndljp/pid/991097）",
+          "url": "https://ja.wikisource.org/wiki/%E5%8F%A4%E4%BA%8B%E8%A8%98_(%E5%9B%BD%E5%8F%B2%E5%A4%A7%E7%B3%BB)",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "国立国会図書館サーチ『新編日本古典文学全集 1 古事記』（照合用書誌確認）",
+          "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002607052",
           "accessed_date": "2026-12-28"
         }
       ]
     },
     {
       "id": "nihon-shoki",
-      "title": "日本書紀（全30巻・日本古典文学大系／新編日本古典文学全集）",
+      "title": "日本書紀（パブリックドメイン底本：経済雑誌社『国史大系』第1巻・寛文9年刊本）",
       "source_type": "primary",
       "preservation": "not_applicable",
       "work_period": "奈良時代（養老4年・720年成立）",
       "verification_status": "verified",
       "digital_references": [
         {
-          "label": "国文学研究資料館 国書データベース『日本書紀』（書誌ID 100231049）",
+          "label": "国立国会図書館デジタルコレクション『国史大系 第1巻 日本書紀』（info:ndljp/pid/991091・PD）",
+          "url": "https://dl.ndl.go.jp/pid/991091",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "日本語版 Wikisource「日本書紀 (国史大系)」（経済雑誌社『国史大系』第1巻・PD書誌確認）",
+          "url": "https://ja.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80_(%E5%9B%BD%E5%8F%B2%E5%A4%A7%E7%B3%BB)",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "国文学研究資料館 国書データベース『日本書紀』（寛文9年・1669年刊15冊、京都女子大学蔵・書誌ID 100231049）",
           "url": "https://kokusho.nijl.ac.jp/biblio/100231049/30",
           "accessed_date": "2026-12-28"
         },
         {
-          "label": "岩波書店 日本古典文学大系 第2期（『日本書紀』上・下 坂本太郎ほか校注）",
-          "url": "https://www.iwanami.co.jp/search/s8090.html",
+          "label": "国文学研究資料館 国書データベース『日本書紀』（寛文9年・1669年刊15冊、茨城大学蔵・書誌ID 100306018）",
+          "url": "https://kokusho.nijl.ac.jp/biblio/100306018",
           "accessed_date": "2026-12-28"
         },
         {
-          "label": "CiNii 図書『日本書紀』（新編日本古典文学全集 2〜4、小島憲之ほか校注・訳）",
+          "label": "維基文庫（Wikisource・不変換原文 /wiki/ 版）「日本書紀」（全30巻・作業用PD電子テキスト・要原本照合）",
+          "url": "https://zh.wikisource.org/wiki/%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "岩波書店公式「日本古典文学大系 第2期 67 日本書紀 上」（照合用書誌確認）",
+          "url": "https://www.iwanami.co.jp/book/b260613.html",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "岩波書店公式「日本古典文学大系 第2期 68 日本書紀 下」（照合用書誌確認）",
+          "url": "https://www.iwanami.co.jp/book/b260614.html",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "CiNii 図書『日本書紀』（新編日本古典文学全集 2〜4・照合用書誌確認）",
           "url": "https://ci.nii.ac.jp/ncid/BN10491888",
           "accessed_date": "2026-12-28"
         }
