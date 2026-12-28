@@ -65,6 +65,8 @@ export default defineConfig({
           label: '古事記（九州関係）',
           items: [
             { label: '古事記 案内（九州関係）', slug: 'kojiki' },
+            { label: '上巻・国産み段（筑紫島）', slug: 'kojiki/jindai-01-kuniumi' },
+            { label: '上巻・禊祓段（橘小門・綿津見・住吉）', slug: 'kojiki/jindai-02-misogi' },
             { label: '上巻・誓約段（宗像三女神）', slug: 'kojiki/jindai-03-ukehi-munakata' },
             { label: '中巻・景行天皇段（倭建命・熊曾建）', slug: 'kojiki/keiko-01-yamatotakeru' },
             { label: '中巻・仲哀天皇段（神功皇后）', slug: 'kojiki/chuai-01-jingu' },
@@ -75,6 +77,8 @@ export default defineConfig({
           label: '日本書紀（九州関係）',
           items: [
             { label: '日本書紀 案内（九州関係）', slug: 'nihon-shoki' },
+            { label: '巻第一・神代上第4段（国産み・筑紫洲）', slug: 'nihon-shoki/jindai-01-kuniumi' },
+            { label: '巻第一・神代上第5段（禊祓・一書第6/10）', slug: 'nihon-shoki/jindai-02-misogi' },
             { label: '巻第一・神代上第6段（誓約・宗像三女神）', slug: 'nihon-shoki/jindai-03-ukehi-munakata' },
             { label: '巻第七・景行天皇12〜13年条（巡幸・土蜘蛛・熊襲）', slug: 'nihon-shoki/keiko-01-kyushu-early' },
             { label: '巻第七・景行天皇17〜19年条（火国・御木巨樹・八女・的邑）', slug: 'nihon-shoki/keiko-02-kyushu-return' },
