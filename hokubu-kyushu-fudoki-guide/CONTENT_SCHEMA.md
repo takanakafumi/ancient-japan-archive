@@ -399,3 +399,12 @@ export const collections = { docs, sources };
 - ビルド成果物（`dist/`）に `draft: true` の記事が出力されていないこと
 
 初期版では、本文の意味内容や史料解釈の正しさを自動判定しようとしない。人間による編集レビューで確認する。
+
+## 13. 図版・AI 生成挿絵の配置規約
+
+記事や入口ページに挿絵を配置する場合は、`EDITORIAL_POLICY.md` §5.4 に準拠し以下を統一する。
+
+- 配置先：`public/images/<region-or-section>/<slug>.webp`（例：`public/images/top/northern-kyushu-landscape.webp`、`public/images/hizen/seta-hime-stone.webp`）
+- 表示コンポーネント：`src/components/ArchiveFigure.astro` を使用する（`base` パス自動付与、CLS 防止の `width` / `height` 必須指定、AI 生成イメージ注記・`alt` 自動補完）。
+- 台帳記録：生成ツール・作成日・プロンプト概要・作成方針を `IMAGE_CREDITS.md` へ追記する。
+- 記事本文で `.mdx` 拡張子を使用する場合も、見出し規約（H1 重複禁止、必須3セクション）は `.md` と同一とする。

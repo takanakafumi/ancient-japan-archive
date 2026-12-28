@@ -218,6 +218,12 @@ if (fs.existsSync(distDir)) {
 
     const imgMatches = [...mainHtml.matchAll(/<img\b[^>]*>/gi)];
     const imgCount = imgMatches.length;
+    for (const im of imgMatches) {
+      const altMatch = im[0].match(/\balt="([^"]*)"/i);
+      if (!altMatch || !altMatch[1].trim()) {
+        errors.push(`dist${urlPath}: alt属性が空または未指定の <img> が存在します`);
+      }
+    }
 
     // Check internal links & resources across full document
     const brokenRefs = [];
