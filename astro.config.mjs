@@ -66,6 +66,7 @@ export default defineConfig({
           items: [
             { label: '古事記 案内（九州関係）', slug: 'kojiki' },
             { label: '中巻・仲哀天皇段（神功皇后）', slug: 'kojiki/chuai-01-jingu' },
+            { label: '下巻・継体天皇段（竺紫君石井）', slug: 'kojiki/keitai-01-iwai' },
           ],
         },
         {
@@ -74,6 +75,7 @@ export default defineConfig({
             { label: '日本書紀 案内（九州関係）', slug: 'nihon-shoki' },
             { label: '巻第八・仲哀天皇紀（8年正月〜9年2月条）', slug: 'nihon-shoki/chuai-01-kyushu' },
             { label: '巻第九・神功皇后摂政前紀（9年2月〜12月条）', slug: 'nihon-shoki/jingu-01-expedition' },
+            { label: '巻第十七・継体天皇21〜22年条（磐井の乱）', slug: 'nihon-shoki/keitai-01-iwai' },
           ],
         },
         {
@@ -83,6 +85,7 @@ export default defineConfig({
             { label: '1. 魚は約束を覚えている（神功皇后）', slug: 'fiction/crossover/jingu-fish-remembers' },
             { label: '2. 書き換えられた名乗り（五十跡手）', slug: 'fiction/crossover/itote-two-speeches' },
             { label: '3. 潮の引いた入江で（熊鰐）', slug: 'fiction/crossover/kumawani-water-gate' },
+            { label: '4. 折られた石の腕（筑紫君磐井）', slug: 'fiction/crossover/iwai-unbroken-stone' },
           ],
         },
         {
