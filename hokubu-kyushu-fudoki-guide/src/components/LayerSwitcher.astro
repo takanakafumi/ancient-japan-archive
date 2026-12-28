@@ -1,4 +1,6 @@
 ---
+import ReadingAudioPlayer from './ReadingAudioPlayer.astro';
+
 interface Props {
   active: 'source' | 'reading' | 'fiction';
   sourceSlug?: string;
@@ -63,3 +65,5 @@ const tabs = [
     })}
   </div>
 </nav>
+
+{(active === 'reading' || active === 'fiction') && <ReadingAudioPlayer mode={active} />}
