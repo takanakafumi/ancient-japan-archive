@@ -4,14 +4,14 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 79,
+    "articleCount": 82,
     "fudokiReadingCount": 36,
-    "kojikiCount": 3,
-    "nihonShokiCount": 8,
-    "readingCount": 47,
-    "fictionCount": 17,
+    "kojikiCount": 4,
+    "nihonShokiCount": 9,
+    "readingCount": 49,
+    "fictionCount": 18,
     "themeAndSourceCount": 15,
-    "placeCount": 143,
+    "placeCount": 150,
     "sourceCount": 17,
     "verifiedSourceCount": 17
   },
@@ -483,6 +483,46 @@
         "reading/chikuzen/oka-omiwa-munakata-others",
         "nihon-shoki/chuai-01-kyushu",
         "kojiki/chuai-01-jingu"
+      ]
+    },
+    {
+      "slug": "fiction/crossover/munakata-sea-road-jewels",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/fiction/crossover/munakata-sea-road-jewels/",
+      "title": "海北道中の玉——宗像三女神クロスオーバー（小説層・創作）",
+      "description": "『古事記』誓約段・『日本書紀』神代上第6段（本文・一書第1〜3）・『筑前国風土記』逸文（『釈日本紀』巻七の確実断片「胸肩神躰は玉」）を横断する短編小説（創作）。剣の伝承と玉の伝承、胸肩と水沼の交錯を描きます。",
+      "type": "fiction",
+      "layer": "fiction",
+      "region": "cross-regional",
+      "county": null,
+      "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
+      "tags": [
+        "クロスオーバー",
+        "小説層",
+        "創作",
+        "宗像三女神",
+        "道主貴",
+        "胸肩君",
+        "筑紫水沼君",
+        "沖ノ島",
+        "筑前国",
+        "古事記",
+        "日本書紀"
+      ],
+      "sources": [
+        "chikuzen-fudoki-fragments",
+        "kojiki",
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": [
+        "reading/chikuzen/oka-omiwa-munakata-others",
+        "kojiki/jindai-03-ukehi-munakata",
+        "nihon-shoki/jindai-03-ukehi-munakata"
       ]
     },
     {
@@ -972,6 +1012,42 @@
       "source_refs": []
     },
     {
+      "slug": "kojiki/jindai-03-ukehi-munakata",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-03-ukehi-munakata/",
+      "title": "上巻・誓約段（宗像三女神の誕生と筑紫の胸形三宮）",
+      "description": "『古事記』上巻・天照大御神と建速須佐之男命の誓約（うけい）段。十拳剣から生まれた多紀理毗売命・市寸嶋比売命・多岐都比売命（田寸津比売命）が、筑紫の胸形の奥津宮・中津宮・辺津宮に鎮座し胸形君らが祀るに至る段を、現代語訳・地図・関係図・原文対照・3書比較表で収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "上巻・天照大御神と建速須佐之男命の誓約（うけい）段",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "上巻",
+        "誓約",
+        "宗像三女神",
+        "胸形君",
+        "多紀理毗売命",
+        "市寸嶋比売命",
+        "多岐都比売命",
+        "沖ノ島",
+        "筑前国"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
       "slug": "kojiki/keiko-01-yamatotakeru",
       "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/keiko-01-yamatotakeru/",
       "title": "中巻・景行天皇段（倭建命・熊曾建討伐）",
@@ -1069,6 +1145,47 @@
         "橿日宮",
         "一云",
         "試作"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/jindai-03-ukehi-munakata",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-03-ukehi-munakata/",
+      "title": "巻第一・神代上 第6段（誓約・宗像三女神：本文・一書第1〜3）",
+      "description": "『日本書紀』巻第一・神代上 第6段の本文および3つの異伝「一書」（一書第1：天孫を助けよ／一書第2：勾玉から生まれ遠瀛に市杵嶋姫／一書第3：宇佐嶋・海北道中・道主貴・筑紫水沼君）を、KikiVariantBoxで完全分離し、現代語訳・地図・関係図・原文対照付きで収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "buzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第一・神代上 第6段（誓約：本文・一書第1・一書第2・一書第3）",
+      "variants": [
+        "一書第1：日神が三剣を食して三女神を生み、道中に降り天孫を助けよと教える",
+        "一書第2：羽明玉の勾玉を交換、日神が玉から市杵嶋姫（遠瀛）・田心姫（中瀛）・湍津姫（海濱）を生む",
+        "一書第3：葦原中国の宇佐嶋へ降り、今在海北道中・号曰道主貴・筑紫水沼君等が祭る神"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第一",
+        "神代上",
+        "誓約",
+        "宗像三女神",
+        "道主貴",
+        "宇佐嶋",
+        "胸肩君",
+        "筑紫水沼君",
+        "海北道中"
       ],
       "sources": [
         "nihon-shoki"
@@ -2847,6 +2964,57 @@
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/"
     },
     {
+      "name": "胸形の奥津宮（沖ノ島）",
+      "modern": "福岡県宗像市大島（沖ノ島・宗像大社沖津宮）",
+      "lat": 34.2447,
+      "lng": 130.1045,
+      "radiusMeters": 1200,
+      "certainty": "確定",
+      "note": "4〜9世紀の大量の祭祀遺物（鏡・勾玉・金製指輪など）が出土し、世界文化遺産に登録されています。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-03-ukehi-munakata",
+      "articleTitle": "上巻・誓約段（宗像三女神の誕生と筑紫の胸形三宮）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-03-ukehi-munakata/"
+    },
+    {
+      "name": "胸形の中津宮（大島）",
+      "modern": "福岡県宗像市大島（宗像大社中津宮）",
+      "lat": 33.8961,
+      "lng": 130.4227,
+      "radiusMeters": 1500,
+      "certainty": "確定",
+      "note": "九州本土と沖ノ島の中間に位置する玄界灘の要衝。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-03-ukehi-munakata",
+      "articleTitle": "上巻・誓約段（宗像三女神の誕生と筑紫の胸形三宮）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-03-ukehi-munakata/"
+    },
+    {
+      "name": "胸形の辺津宮（田島）",
+      "modern": "福岡県宗像市田島（宗像大社辺津宮）",
+      "lat": 33.8312,
+      "lng": 130.5142,
+      "radiusMeters": 1800,
+      "certainty": "確定",
+      "note": "釣川河口に近い本土側の本拠地。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-03-ukehi-munakata",
+      "articleTitle": "上巻・誓約段（宗像三女神の誕生と筑紫の胸形三宮）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-03-ukehi-munakata/"
+    },
+    {
       "name": "周芳沙麼之浦",
       "modern": "山口県防府市三田尻周辺",
       "lat": 34.0455,
@@ -2981,6 +3149,78 @@
       "articleSlug": "nihon-shoki/chuai-01-kyushu",
       "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "遠瀛・沖津宮（沖ノ島）",
+      "modern": "福岡県宗像市大島（沖ノ島）",
+      "lat": 34.2447,
+      "lng": 130.1045,
+      "radiusMeters": 1200,
+      "certainty": "確定",
+      "note": "海北道中の絶海祭祀遺跡。本文と一書第2で祭神名が入れ替わる。",
+      "region": [
+        "chikuzen",
+        "buzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-03-ukehi-munakata",
+      "articleTitle": "巻第一・神代上 第6段（誓約・宗像三女神：本文・一書第1〜3）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-03-ukehi-munakata/"
+    },
+    {
+      "name": "海濱・辺津宮（田島）",
+      "modern": "福岡県宗像市田島（宗像大社辺津宮）",
+      "lat": 33.8312,
+      "lng": 130.5142,
+      "radiusMeters": 1800,
+      "certainty": "確定",
+      "note": "胸肩君らの拠点地。",
+      "region": [
+        "chikuzen",
+        "buzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-03-ukehi-munakata",
+      "articleTitle": "巻第一・神代上 第6段（誓約・宗像三女神：本文・一書第1〜3）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-03-ukehi-munakata/"
+    },
+    {
+      "name": "宇佐嶋（一書第3）",
+      "modern": "大分県宇佐市南宇佐（宇佐神宮周辺）",
+      "lat": 33.5262,
+      "lng": 131.3746,
+      "radiusMeters": 3000,
+      "certainty": "有力説",
+      "note": "一書第3が三女神の最初の降臨地とする「葦原中国の宇佐嶋」。宇佐神宮の祭神伝承とも重なる。",
+      "region": [
+        "chikuzen",
+        "buzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-03-ukehi-munakata",
+      "articleTitle": "巻第一・神代上 第6段（誓約・宗像三女神：本文・一書第1〜3）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-03-ukehi-munakata/"
+    },
+    {
+      "name": "（参考）筑紫水沼君の拠点圏",
+      "modern": "福岡県久留米市三潴町・大川市周辺（旧三潴郡）",
+      "lat": 33.24,
+      "lng": 130.45,
+      "radiusMeters": 5000,
+      "certainty": "有力説",
+      "note": "一書第3が「道主貴」を祭る氏族として挙げる水沼君の候補領域。",
+      "region": [
+        "chikuzen",
+        "buzen",
+        "kyushu-wide"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-03-ukehi-munakata",
+      "articleTitle": "巻第一・神代上 第6段（誓約・宗像三女神：本文・一書第1〜3）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-03-ukehi-munakata/"
     },
     {
       "name": "橿日宮・橿日浦",
