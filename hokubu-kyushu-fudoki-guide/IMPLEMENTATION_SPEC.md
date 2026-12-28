@@ -130,6 +130,15 @@ Starlight 標準のコンテンツ配置 `src/content/docs/` を使用する。`
 - 同一セクション内の混在：太字ラベル接頭辞（`**【史料記述】**` / `**【研究知見】**` / `**【後世伝承】**` / `**【独自考察・未確定】**`）
 - 誤読防止の注意喚起：Starlight 標準の Aside（`:::note[後世伝承]` / `:::caution[独自考察・未確定]`）
 
+#### 挿絵・図版の表示仕様（`ArchiveFigure.astro`）
+
+AI 生成挿絵および図版は `src/components/ArchiveFigure.astro` を経由して配置する。
+
+- `base: '/ancient-japan-archive'` パスを自動付与し、GitHub Pages のサブパス配下でリンク切れを防止する
+- `width` / `height` を明示してレイアウトシフト（CLS）を防止し、WebP 形式で軽量化する
+- `aiGenerated={true}`（既定）の画像は `イメージ挿絵（AI生成）` バッジおよび「史料・発掘成果に基づく正確な復元図ではありません。」の注記・`alt` 補完を自動付与する
+- 画風・プロンプト方針・メタデータは `EDITORIAL_POLICY.md` §5.4 および `IMAGE_CREDITS.md` に記録する
+
 ## 5. 検索
 
 MVP では Starlight 標準の全文検索を利用する。日本語の検索精度を実データで確認し、必要なら Pagefind の日本語向け設定・分かち書き等を調査する。初期段階で独自検索エンジンを開発しない。

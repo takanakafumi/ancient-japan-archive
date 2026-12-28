@@ -1,0 +1,58 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  aiGenerated?: boolean;
+  credit?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const {
+  src,
+  alt,
+  caption,
+  width,
+  height,
+  aiGenerated = true,
+  credit,
+  loading = 'lazy',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const resolvedSrc = src.startsWith('/')
+  ? `${base}${src}`
+  : src.startsWith('http://') || src.startsWith('https://')
+    ? src
+    : `${base}/${src}`;
+
+const normalizedAlt =
+  aiGenerated && !alt.includes('イメージ挿絵') && !alt.includes('AI生成')
+    ? `${alt}（イメージ挿絵・AI生成）`
+    : alt;
+---
+
+<figure class="archive-figure">
+  <img
+    src={resolvedSrc}
+    alt={normalizedAlt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding={loading === 'eager' ? 'sync' : 'async'}
+  />
+  <figcaption class="archive-figure__caption">
+    {aiGenerated && (
+      <span class="archive-badge archive-badge--ai">イメージ挿絵（AI生成）</span>
+    )}
+    <span class="archive-figure__text">{caption}</span>
+    {aiGenerated && (
+      <span class="archive-figure__note">
+        ※史料・発掘成果に基づく正確な復元図ではありません。
+      </span>
+    )}
+    {credit && <span class="archive-figure__note">出典・作成：{credit}</span>}
+  </figcaption>
+</figure>

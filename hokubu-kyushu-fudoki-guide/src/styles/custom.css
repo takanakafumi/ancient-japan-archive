@@ -313,6 +313,48 @@ a.archive-card:focus-visible {
   color: var(--sl-color-gray-1);
 }
 
+/* 図版・イメージ挿絵コンポーネント */
+.archive-figure {
+  margin-block: 1.5rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface);
+}
+
+.archive-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.35rem;
+  border: 1px solid var(--archive-border-muted);
+}
+
+.archive-figure__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--sl-color-gray-1);
+}
+
+.archive-figure__text {
+  font-weight: 500;
+}
+
+.archive-figure__note {
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-2);
+}
+
+.archive-badge--ai {
+  background: var(--archive-badge-bg);
+  color: var(--archive-badge-fg);
+}
+
 @media (max-width: 480px) {
   .source-entry__dl {
     grid-template-columns: 1fr;
@@ -329,6 +371,7 @@ a.archive-card:focus-visible {
   .archive-badge,
   .source-entry,
   .archive-article-meta__item,
+  .archive-figure,
   .archive-status-table th,
   .archive-status-table td {
     border: 1px solid CanvasText;
