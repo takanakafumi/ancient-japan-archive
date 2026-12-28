@@ -1,0 +1,103 @@
+---
+title: 土蜘蛛・海人・渡来系勢力——風土記が描く北部九州の地域勢力
+description: 北部九州五か国の風土記に見える「土蜘蛛」、白水郎（海人）、筑紫君、物部・漢部・新羅国神など多様な地域勢力の記述を横断整理する。
+draft: false
+type: historical
+region: cross-regional
+source_status: multiple_sources
+period:
+  - ancient
+tags:
+  - 人物・氏族
+  - 土蜘蛛
+  - 海人
+  - 筑紫君磐井
+  - 五十跡手
+  - 渡来系
+sources:
+  - hizen-fudoki
+  - bungo-fudoki
+  - chikuzen-fudoki-fragments
+  - chikugo-fudoki-fragments
+  - buzen-fudoki-fragments
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/hizen/matsura/chika-shima
+  - reading/bungo/naori
+  - reading/chikuzen/ito-itote-and-stones
+  - reading/chikugo/iwai-no-haka
+  - reading/buzen/kawara-and-kagamiyama
+sidebar:
+  order: 3
+---
+
+import StructureDiagram from '../../../components/StructureDiagram.astro';
+
+## 概要
+
+北部九州五か国の風土記には、ヤマト王権の巡幸や使者の到来を迎える側、あるいは対峙する側として、きわめて多様な在地勢力が登場します。山野の堡（とりで）や岩窟を拠点とする「土蜘蛛（つちぐも）」、玄界灘・五島列島・豊後水道で漁撈と航海を担う「白水郎（あま／海人）」、国造・県主クラスの有力首長（怡土県主の祖・五十跡手、筑紫君磐井、佐嘉の県主の祖・大荒田など）、さらには漢部（あやべ）や新羅渡来の神に象徴される渡来系集団まで、五か国の記述は<strong>単一ではない多層的な古代九州社会</strong>の輪郭を映し出しています。
+
+<StructureDiagram
+  title="北部九州風土記に見える地域勢力の4類型"
+  caption="史料本文・逸文における呼称と描写の傾向を整理した図（実態の民族・出自を断定するものではありません）"
+  kind="relation"
+  nodes={[
+    { id: 'g1', label: '土蜘蛛（つちぐも）', sub: '堡・石窟に拠る在地首長群（抗戦・帰順・儀礼助言まで多様）' },
+    { id: 'g2', label: '白水郎（あま／海人）', sub: '値嘉嶋・海部郡・志賀島など沿岸・離島で潜水漁撈・貢納に従事' },
+    { id: 'g3', label: '県主・君（有力地域首長）', sub: '五十跡手（怡土）・筑紫君磐井（上妻）・大荒田（佐嘉）' },
+    { id: 'g4', label: '渡来系集団・外来の神', sub: '三根郡の漢部・田河郡鹿春の新羅国神・姫社の織女神伝承' },
+  ]}
+  edges={[
+    { from: 'g1', to: 'g3', label: '在地社会の重層関係（佐嘉・大荒田と二女など）' },
+    { from: 'g2', to: 'g4', label: '玄界灘・豊後水道を通じた海域交流' },
+    { from: 'g3', to: 'g4', label: '対外交渉・資源（銅・玉・海産物）の掌握' },
+  ]}
+/>
+
+## 史料に書かれていること
+
+<strong>【史料記述】</strong> 五か国の風土記本文・逸文から、主要な勢力類型ごとの記述を整理します。
+
+### 1. 「土蜘蛛」の多様な描かれ方
+
+<strong>【史料記述】</strong> 『肥前国風土記』と『豊後国風土記』では、「土蜘蛛」という語がきわめて高頻度に現れますが、その内実は一律ではありません。
+
+- <strong>抗戦・討伐の対象</strong>：豊後国直入郡の打猨（うちさる）・八田（やた）・國摩侶（くにまろ）や速見郡の青・白、肥前国小城郡・杵島郡・藤津郡の土蜘蛛たちは、皇命に従わず堡や石窟に立てこもったため討伐されたと記されます（<a href="/ancient-japan-archive/reading/bungo/naori/">直入郡</a>・<a href="/ancient-japan-archive/reading/hizen/ogi/">小城郡</a>）。
+- <strong>帰順し貢納する海民的首長</strong>：肥前国松浦郡値嘉嶋の大耳（おおみみ）・垂耳（たりみみ）は、土蜘蛛と呼ばれながらも、木の皮で御贄の鮑（あわび）の見本を削り出して天皇に献上し、赦されて貢納を続ける存在として描かれます（<a href="/ancient-japan-archive/reading/hizen/matsura/chika-shima/">値嘉嶋</a>）。
+- <strong>儀礼の知恵で地域を救う存在</strong>：肥前国佐嘉郡の大山田女・狭山田女は、土蜘蛛でありながら荒ぶる神を和める祭祀法を進言し、「賢女」と称えられます（<a href="/ancient-japan-archive/reading/hizen/saga/camphor-and-kenjo/">佐嘉郡</a>）。
+
+### 2. 白水郎（海人）と海域のネットワーク
+
+<strong>【史料記述】</strong> 沿岸・離島部では「白水郎（あま）」が鮮明に記録されています。
+
+- <strong>肥前国・値嘉嶋（五島列島・平戸方面）</strong>：白水郎は容貌が隼人に似て騎射を好み、言語も一般とは異なると記され、鮑・螺（さざえ）・海藻などを産する海域集団として特記されています（<a href="/ancient-japan-archive/reading/hizen/matsura/chika-shima/">値嘉嶋</a>）。
+- <strong>豊後国・海部郡</strong>：郡名の由来そのものが「此郡の百姓は並びに海辺の白水郎なり」と説明されます（<a href="/ancient-japan-archive/reading/bungo/ama/">海部郡</a>）。
+- <strong>筑前国・資珂嶋（志賀島）</strong>：逸文に、海人（阿曇氏との関わりが議論される「白水郎」）の活動や打上げた舟・塩焼きの伝承が残ります（<a href="/ancient-japan-archive/reading/chikuzen/kasuya-shika-kashii-umi/">糟屋郡・博多湾岸</a>）。
+
+### 3. 県主・君クラスの地域首長
+
+<strong>【史料記述】</strong>
+
+- <strong>五十跡手（いとて）</strong>：『筑前国風土記』逸文（『釈日本紀』所引）では、怡土県主らの祖とされ、仲哀天皇の来航を引嶋（彦島）で出迎える際、八尺瓊・白銅鏡・十握剣を榊に掛けて献上し、「高麗国（こまのくに）の意呂山（おろやま）から天降った日桙（ひぼこ）の苗裔」と名乗ります（<a href="/ancient-japan-archive/reading/chikuzen/ito-itote-and-stones/">怡土郡</a>）。
+- <strong>筑紫君磐井（つくしのきみいわい）</strong>：『筑後国風土記』逸文（『釈日本紀』所引）は、上妻県に造営された壮大な墓（石人・石馬・衙頭・解部・偸人・石猪など）を克明に記し、官軍に敗れて豊前国上膳県へ逃れ死んだという最期を伝えます（<a href="/ancient-japan-archive/reading/chikugo/iwai-no-haka/">磐井の墓</a>）。
+
+### 4. 渡来系集団と新羅由来の伝承
+
+<strong>【史料記述】</strong> 肥前国三根郡漢部郷には来目皇子の新羅征討計画に際して兵器を造らせるため置かれた「忍海漢人（おしぬみのあやひと）」の定住が記され（<a href="/ancient-japan-archive/reading/hizen/mine/">三根郡</a>）、豊前国田河郡鹿春郷の逸文には「昔、新羅国の神が自ら渡来してこの河原に住んだ」と明記されています（<a href="/ancient-japan-archive/reading/buzen/kawara-and-kagamiyama/">田河郡・鹿春郷</a>）。また肥前国基肆郡姫社郷の織女神や、前述の五十跡手の日桙苗裔伝承も、朝鮮半島との密接な往来を背景としています。
+
+## 出典・残存状況
+
+- <strong>本文現存</strong>：『肥前国風土記』『豊後国風土記』（奈良時代原本は現存せず、写本・近世刊本により伝存）。
+- <strong>逸文伝存</strong>：『筑前国風土記』『筑後国風土記』『豊前国風土記』各逸文（『釈日本紀』『万葉集註釈』『宇佐託宣集』等所引）。
+- <strong>参照校訂本</strong>：秋本吉郎校注『風土記』（岩波書店、1958年）、植垣節也校注・訳『風土記』（小学館、1997年）。
+
+## 現在の土地との関係
+
+<strong>【研究知見】</strong> 現代の古代史・考古学では、「土蜘蛛」は特定の異民族名ではなく、中央王権の視点から在地の中小首長や山野・離島の住民に付された他称（蔑称を帯びる場合もあるが、風土記では必ずしも敵対者だけを指さない）と理解するのが一般的です。また、糸島平野（怡土）・八女古墳群（上妻）・香春岳周辺の産銅地帯（田河）などでは、朝鮮半島系遺物や石人石馬・大規模墳墓が確認されており、風土記に描かれた地域勢力の多様性と一定の地域的対応を示しています。
+
+## 独自考察・未解決の問題
+
+:::caution[独自考察・未確定]
+『肥前国風土記』値嘉嶋条における「白水郎は容貌が隼人に似て、言葉が俗人（一般の里人）と異なる」という観察は、8世紀初頭の律令国家が西海道周縁の海民集団をどのように他者化しつつ編成したかを示す貴重な記録です。一方で、こうした記述が実際の言語差・習俗差をどこまで反映し、どこまで中央側の類型的な異郷観によるものかは、風土記本文のみからは確定できません。
+:::

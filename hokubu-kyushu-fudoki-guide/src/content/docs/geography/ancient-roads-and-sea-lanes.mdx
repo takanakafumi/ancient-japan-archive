@@ -1,0 +1,105 @@
+---
+title: 北部九州の古代交通路——玄界灘・有明海・豊後水道と内陸の駅路
+description: 北部九州五か国の風土記に見える駅（うまや）・烽（とぶひ）・津（みなと）・海峡・国境峠の記述から、古代の海陸交通ネットワークを整理する。
+draft: false
+type: geography
+region: cross-regional
+source_status: multiple_sources
+period:
+  - ancient
+tags:
+  - 地理・地名・交通
+  - 駅路
+  - 烽
+  - 海上交通
+  - 玄界灘
+  - 有明海
+  - 豊後水道
+sources:
+  - hizen-fudoki
+  - bungo-fudoki
+  - chikuzen-fudoki-fragments
+  - chikugo-fudoki-fragments
+  - buzen-fudoki-fragments
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/hizen/matsura/kashu-stations-oya
+  - reading/hizen/sonogi/ukiana-suka-hayakito
+  - reading/bungo/ama
+  - reading/chikuzen/oka-omiwa-munakata-others
+  - reading/chikugo/chikushi-name-origin
+sidebar:
+  order: 2
+---
+
+import StructureDiagram from '../../../components/StructureDiagram.astro';
+
+## 概要
+
+北部九州五か国は、朝鮮半島・中国大陸へ向かう<strong>玄界灘・五島列島ルート</strong>、瀬戸内海へ抜ける<strong>関門海峡・豊後水道ルート</strong>、そして九州内陸を縦横に結ぶ<strong>有明海・筑紫平野・阿蘇外輪〜豊後ルート</strong>が交差する古代日本列島の交通結節点でした。『肥前国風土記』と『豊後国風土記』の冒頭総記および各郡条には、郷・里・駅（うまや）・烽（とぶひ）・城（き）の数が整然と掲げられ、各地の海峡・港湾・峠が物語の舞台として繰り返し登場します。本記事では五か国の記述を横断し、史料に現れる海陸の要衝を整理します。
+
+<StructureDiagram
+  title="北部九州五か国の古代海陸交通ネットワーク（風土記記述より）"
+  caption="本文・逸文に登場する主要な海峡・港湾・駅・峠の接続関係を示す概念図"
+  kind="route"
+  nodes={[
+    { id: 'r1', label: '関門・玄界灘ルート（筑前・豊前）', sub: '引嶋・塢舸水門（遠賀川河口）・資珂嶋（志賀島）・怡土（深江）' },
+    { id: 'r2', label: '西海・遣唐使ルート（肥前松浦〜値嘉嶋）', sub: '逢鹿駅・登望駅・値嘉嶋（遣唐使停泊地・相子田停・川原浦）' },
+    { id: 'r3', label: '有明海・早岐瀬戸ルート（肥前南岸・筑後）', sub: '速来門（早岐瀬戸）・彼杵・藤津・高来・三毛（有明海東岸）' },
+    { id: 'r4', label: '内陸・豊後水道ルート（筑紫平野〜豊後）', sub: '基肆（国境峠）・日田盆地・球珠・直入・大分・速見・海部・国埼' },
+  ]}
+  edges={[
+    { from: 'r1', to: 'r2', label: '玄界灘西航（松浦・五島へ）' },
+    { from: 'r1', to: 'r4', label: '大宰府〜基肆峠〜筑紫平野・豊後' },
+    { from: 'r2', to: 'r3', label: '早岐瀬戸・西彼杵経由で有明海へ' },
+    { from: 'r3', to: 'r4', label: '有明海・筑後川流域と内陸を結ぶ' },
+  ]}
+/>
+
+## 史料に書かれていること
+
+<strong>【史料記述】</strong> 五か国の風土記に見える交通・軍事・通信施設と海陸の要衝を整理すると以下のとおりです。
+
+### 1. 律令制下の行政・交通インフラ（駅・烽・城）
+
+<strong>【史料記述】</strong> 現存する『肥前国風土記』および『豊後国風土記』の冒頭総記には、国全体の施設数が明記されています。
+
+| 国名 | 郡・郷・里 | 駅（うまや） | 烽（とぶひ） | 城（き） | 寺（てら） |
+| --- | --- | --- | --- | --- | --- |
+| 肥前国（総記） | 11郡・70郷・187里 | 18所（小路） | 20所（下国） | 1所（基肄城と解される） | 2所 |
+| 豊後国（総記） | 8郡・40郷・110里 | 9所（並びに小路） | 5所（並びに下国） | 記載なし | 2所 |
+
+とくに肥前国に<strong>烽20所・駅18所</strong>が配置されている点は、朝鮮半島・大陸に面する西海道前線としての防衛・通信網の密度を端的に物語ります（<a href="/ancient-japan-archive/reading/hizen/sokki/">肥前国総記</a>・<a href="/ancient-japan-archive/reading/bungo/sokki/">豊後国総記</a>）。
+
+### 2. 西海の港湾と遣唐使の停泊地
+
+<strong>【史料記述】</strong> 『肥前国風土記』松浦郡値嘉嶋条には、遣唐使の船がこの島から発して美彌良久之埼（みみらくのさき）を目指し、西海へ漕ぎ出す様子が記され、船が停泊できる港として「相子田停（あこたのわたり）」「川原浦（かわらのうら）」などが具体的に挙げられています（<a href="/ancient-japan-archive/reading/hizen/matsura/chika-shima/">値嘉嶋</a>）。また松浦郡には逢鹿駅（おうかのうまや）・登望駅（とものうまや）など沿岸の駅と、烽・渡船場の記事が続きます（<a href="/ancient-japan-archive/reading/hizen/matsura/kashu-stations-oya/">松浦郡後半</a>）。
+
+### 3. 急流の海峡と内海の難所
+
+<strong>【史料記述】</strong>
+
+- <strong>速来門（はやきと）</strong>：『肥前国風土記』彼杵郡条は、満潮時には流れが速く激しく渦巻く海峡（現在の早岐瀬戸に比定）の様子を記します（<a href="/ancient-japan-archive/reading/hizen/sonogi/ukiana-suka-hayakito/">彼杵郡後半</a>）。
+- <strong>塢舸水門（おかのみなと）と引嶋</strong>：『筑前国風土記』逸文では、遠賀川河口とみられる塢舸水門や、関門海峡の要衝である引嶋（彦島）が仲哀天皇・神功皇后の航路上の拠点として現れます（<a href="/ancient-japan-archive/reading/chikuzen/ito-itote-and-stones/">怡土郡</a>・<a href="/ancient-japan-archive/reading/chikuzen/oka-omiwa-munakata-others/">筑前国逸文群</a>）。
+- <strong>豊後水道・国埼</strong>：『豊後国風土記』海部郡・国埼郡は、瀬戸内海・伊予方面から舟で渡り来る際の目印となる岬（国之埼）や海人集団の活動域として描かれます（<a href="/ancient-japan-archive/reading/bungo/ama/">海部郡</a>・<a href="/ancient-japan-archive/reading/bungo/kunisaki/">国埼郡</a>）。
+
+### 4. 国境の峠と内陸の巡幸路
+
+<strong>【史料記述】</strong> 陸路では、筑前国と筑後国の境にある峻岨な坂（現在の基山周辺に比定される説あり）で馬の鞍が擦り切れるほどの難所が語られ（<a href="/ancient-japan-archive/reading/chikugo/chikushi-name-origin/">筑後国号</a>）、肥前国基肆郡では「霧之国」の伝承とともに山城（基肄城）を擁する交通の要衝が描かれます（<a href="/ancient-japan-archive/reading/hizen/kii/kii-yama-and-sakadono/">基肆郡</a>）。また『豊後国風土記』全体を通じて、景行天皇の巡幸は日田・球珠・直入・大野・海部・大分・速見・国埼という内陸盆地から東岸へ抜けるルート上に配されています。
+
+## 出典・残存状況
+
+- <strong>本文現存</strong>：『肥前国風土記』『豊後国風土記』（総記の数値には写本間の微細な異同があるため、岩波大系本・小学館全集本などの校異参照が推奨されます）。
+- <strong>逸文伝存</strong>：『筑前国風土記』『筑後国風土記』『豊前国風土記』各逸文。
+- <strong>参照校訂本</strong>：秋本吉郎校注『風土記』（岩波書店、1958年）、植垣節也校注・訳『風土記』（小学館、1997年）。
+
+## 現在の土地との関係
+
+<strong>【研究知見】</strong> 律令期の西海道駅路（大宰府から西路＝肥前・肥後方面、東路＝豊前・豊後方面へ分岐する官道）は、発掘調査によって道路遺構や駅家関連遺跡（小郡官衙遺跡、基肄城跡、肥前国府跡、豊後国府関連遺跡など）の解明が進んでいます。風土記に記された駅・烽の配置は、『延喜式』兵部省諸国駅伝馬条との比較研究を通じて古代官道網の変遷を辿る基礎史料となっています。
+
+## 独自考察・未解決の問題
+
+:::caution[独自考察・未確定]
+『肥前国風土記』と『豊後国風土記』に記された景行天皇や日本武尊の巡幸ルートは、実際の歴史的遠征の道筋そのものというより、8世紀の律令国家が把握していた西海道駅路や沿岸航路の地理感覚を過去の王権物語へ投影したものとする見解が有力です。ただし、各郡に記載された個別の駅名・烽の位置比定については、発掘によって確定した地点と、地名残存からの推測にとどまる地点が混在しているため、比定確度を分けて参照する必要があります。
+:::
