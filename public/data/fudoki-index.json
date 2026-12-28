@@ -4,12 +4,12 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 66,
+    "articleCount": 67,
     "fudokiReadingCount": 36,
     "kojikiCount": 1,
     "nihonShokiCount": 2,
     "readingCount": 39,
-    "fictionCount": 12,
+    "fictionCount": 13,
     "themeAndSourceCount": 15,
     "placeCount": 123,
     "sourceCount": 17,
@@ -271,6 +271,46 @@
       "reading_ref": "reading/chikuzen/ito-itote-and-stones",
       "fiction_ref": null,
       "source_refs": []
+    },
+    {
+      "slug": "fiction/crossover/itote-two-speeches",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/fiction/crossover/itote-two-speeches/",
+      "title": "書き換えられた名乗り——五十跡手クロスオーバー（小説層・創作）",
+      "description": "『筑前国風土記』逸文（怡土郡）・『日本書紀』仲哀8年正月条・『古事記』仲哀天皇段を横断する短編小説（創作）。引嶋での同じ出迎えが「日桙の苗裔」「王権を寿ぐ祝詞」「完全な沈黙」の3通りに割れる落差を描きます。",
+      "type": "fiction",
+      "layer": "fiction",
+      "region": "cross-regional",
+      "county": null,
+      "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
+      "tags": [
+        "クロスオーバー",
+        "小説層",
+        "創作",
+        "五十跡手",
+        "怡土郡",
+        "穴門引嶋",
+        "天日槍",
+        "仲哀天皇",
+        "筑前国",
+        "古事記",
+        "日本書紀"
+      ],
+      "sources": [
+        "chikuzen-fudoki-fragments",
+        "nihon-shoki",
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": [
+        "reading/chikuzen/ito-itote-and-stones",
+        "nihon-shoki/chuai-01-kyushu",
+        "kojiki/chuai-01-jingu"
+      ]
     },
     {
       "slug": "fiction/crossover/jingu-fish-remembers",
