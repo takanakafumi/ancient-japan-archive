@@ -1,0 +1,185 @@
+/* 北部九州 古代風土記案内 — 資料館・デジタルアーカイブ調のベーススタイル */
+
+:root {
+  --sl-font: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic',
+    'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --sl-text-body: 1rem;
+  --sl-line-height: 1.8;
+  --sl-line-height-headings: 1.35;
+
+  /* ダークモード（Starlight既定）: 落ち着いた藍・墨調 */
+  --sl-color-accent-low: #17273b;
+  --sl-color-accent: #6c96c2;
+  --sl-color-accent-high: #c5dcf3;
+  --sl-color-white: #f5f3ee;
+  --sl-color-gray-1: #e6e3dc;
+  --sl-color-gray-2: #c5c1b8;
+  --sl-color-gray-3: #969187;
+  --sl-color-gray-4: #5c5851;
+  --sl-color-gray-5: #383530;
+  --sl-color-gray-6: #24221f;
+  --sl-color-black: #171614;
+
+  --archive-surface: #201e1b;
+  --archive-border: #6c675d;
+  --archive-badge-bg: #263342;
+  --archive-badge-fg: #dbe8f7;
+  --archive-warn-bg: #3b2d18;
+  --archive-warn-fg: #f7e3bd;
+}
+
+:root[data-theme='light'] {
+  /* ライトモード: 和紙・資料館調（コントラスト4.5:1以上を確保） */
+  --sl-color-accent-low: #dce6f2;
+  --sl-color-accent: #224b73;
+  --sl-color-accent-high: #14324f;
+  --sl-color-white: #1c1b18;
+  --sl-color-gray-1: #2b2925;
+  --sl-color-gray-2: #403d37;
+  --sl-color-gray-3: #59554d;
+  --sl-color-gray-4: #787369;
+  --sl-color-gray-5: #cfc9be;
+  --sl-color-gray-6: #eeeae1;
+  --sl-color-gray-7: #f6f3ec;
+  --sl-color-black: #faf8f4;
+
+  --archive-surface: #f4f0e8;
+  --archive-border: #767065;
+  --archive-badge-bg: #e3ecf6;
+  --archive-badge-fg: #14324f;
+  --archive-warn-bg: #f6ebd4;
+  --archive-warn-fg: #4e3409;
+}
+
+/* 可読性と行折り返し */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content th {
+  text-wrap: balance;
+}
+
+.sl-markdown-content p,
+.sl-markdown-content blockquote,
+.sl-markdown-content li {
+  text-wrap: pretty;
+}
+
+.sl-markdown-content p {
+  line-height: 1.85;
+}
+
+/* ステータス・史料区分バッジ */
+.archive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-badge-bg);
+  color: var(--archive-badge-fg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.archive-badge--unverified {
+  background: var(--archive-warn-bg);
+  color: var(--archive-warn-fg);
+}
+
+/* 地域・テーマ入口グリッド */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem;
+}
+
+.archive-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface);
+  text-decoration: none;
+  color: inherit;
+}
+
+.archive-card:hover,
+.archive-card:focus-visible {
+  border-color: var(--sl-color-accent);
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.archive-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+  margin: 0;
+}
+
+.archive-card__meta {
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-2);
+  margin: 0;
+}
+
+.archive-card__desc {
+  font-size: 0.92rem;
+  color: var(--sl-color-gray-1);
+  margin: 0;
+}
+
+/* 出典台帳カード */
+.source-entry {
+  padding: 1rem 1.2rem;
+  margin-block: 1rem;
+  border: 1px solid var(--archive-border);
+  border-radius: 0.5rem;
+  background: var(--archive-surface);
+}
+
+.source-entry__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.source-entry__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.source-entry__dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.source-entry__dl dt {
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+}
+
+.source-entry__dl dd {
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .archive-card,
+  .archive-badge,
+  .source-entry {
+    border: 1px solid CanvasText;
+  }
+}

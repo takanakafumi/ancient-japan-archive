@@ -29,41 +29,44 @@ Markdown で管理する歴史コンテンツを、一般読者がスマート�
 ```text
 ancient-japan-archive/
 ├── README.md
-├── EDITORIAL_POLICY.md
-├── CONTENT_SCHEMA.md
-├── IMPLEMENTATION_SPEC.md
-├── SOURCE_CATALOG.md
-├── src/
-│   ├── content.config.ts
-│   ├── content/
-│   │   └── docs/
-│   │       ├── index.mdx
-│   │       ├── introduction/
-│   │       ├── fudoki/
-│   │       │   ├── hizen/
-│   │       │   ├── chikuzen/
-│   │       │   ├── chikugo/
-│   │       │   ├── buzen/
-│   │       │   └── bungo/
-│   │       ├── people/
-│   │       ├── worship/
-│   │       ├── geography/
-│   │       ├── sites/
-│   │       └── essays/
-│   ├── data/
-│   │   └── sources/
-│   ├── components/
-│   └── styles/
-├── scripts/
-├── public/
-│   ├── images/
-│   └── maps/
-├── astro.config.mjs
-├── package.json
-├── package-lock.json
-└── .github/
-    └── workflows/
-        └── deploy.yml
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+└── hokubu-kyushu-fudoki-guide/
+    ├── README.md
+    ├── EDITORIAL_POLICY.md
+    ├── CONTENT_SCHEMA.md
+    ├── IMPLEMENTATION_SPEC.md
+    ├── SOURCE_CATALOG.md
+    ├── src/
+    │   ├── content.config.ts
+    │   ├── content/
+    │   │   └── docs/
+    │   │       ├── index.mdx
+    │   │       ├── introduction/
+    │   │       ├── fudoki/
+    │   │       │   ├── hizen/
+    │   │       │   ├── chikuzen/
+    │   │       │   ├── chikugo/
+    │   │       │   ├── buzen/
+    │   │       │   └── bungo/
+    │   │       ├── people/
+    │   │       ├── worship/
+    │   │       ├── geography/
+    │   │       ├── sites/
+    │   │       ├── essays/
+    │   │       └── sources/
+    │   ├── data/
+    │   │   └── sources/
+    │   ├── components/
+    │   └── styles/
+    ├── scripts/
+    ├── public/
+    │   ├── images/
+    │   └── maps/
+    ├── astro.config.mjs
+    ├── package.json
+    └── package-lock.json
 ```
 
 Starlight 標準のコンテンツ配置 `src/content/docs/` を使用する。`docs/` をリポジトリ直下のコンテンツ置き場として独自運用しない。

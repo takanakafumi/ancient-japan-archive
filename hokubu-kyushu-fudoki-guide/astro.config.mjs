@@ -1,0 +1,93 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+  site: 'https://takanakafumi.github.io',
+  base: '/ancient-japan-archive',
+  integrations: [
+    starlight({
+      title: '北部九州 古代風土記案内',
+      description:
+        '風土記を入口として北部九州五か国の古代の土地・人々・神々・祭祀を史料根拠とともに紹介するデジタル地域史アーカイブ',
+      defaultLocale: 'root',
+      locales: {
+        root: {
+          label: '日本語',
+          lang: 'ja',
+        },
+      },
+      social: [
+        {
+          icon: 'github',
+          label: 'GitHub',
+          href: 'https://github.com/takanakafumi/ancient-japan-archive',
+        },
+      ],
+      customCss: ['./src/styles/custom.css'],
+      sidebar: [
+        {
+          label: 'はじめに',
+          items: [
+            { label: '風土記と史料の読み方', slug: 'introduction/how-to-read-fudoki' },
+            { label: '編集方針・史料取扱規程', slug: 'introduction/editorial-policy' },
+          ],
+        },
+        {
+          label: '五か国の風土記',
+          items: [
+            {
+              label: '肥前国（本文現存）',
+              items: [{ autogenerate: { directory: 'fudoki/hizen' } }],
+            },
+            {
+              label: '豊後国（本文現存）',
+              items: [{ autogenerate: { directory: 'fudoki/bungo' } }],
+            },
+            {
+              label: '筑前国（逸文）',
+              items: [{ autogenerate: { directory: 'fudoki/chikuzen' } }],
+            },
+            {
+              label: '筑後国（逸文）',
+              items: [{ autogenerate: { directory: 'fudoki/chikugo' } }],
+            },
+            {
+              label: '豊前国（逸文）',
+              items: [{ autogenerate: { directory: 'fudoki/buzen' } }],
+            },
+          ],
+        },
+        {
+          label: 'テーマから探す',
+          items: [
+            {
+              label: '人物・氏族',
+              items: [{ autogenerate: { directory: 'people' } }],
+            },
+            {
+              label: '神と祭祀',
+              items: [{ autogenerate: { directory: 'worship' } }],
+            },
+            {
+              label: '地理・地名・交通',
+              items: [{ autogenerate: { directory: 'geography' } }],
+            },
+            {
+              label: '古墳・遺跡・神社',
+              items: [{ autogenerate: { directory: 'sites' } }],
+            },
+            {
+              label: '横断考察',
+              items: [{ autogenerate: { directory: 'essays' } }],
+            },
+          ],
+        },
+        {
+          label: '出典・資料',
+          items: [{ label: '史料・参考文献台帳', slug: 'sources' }],
+        },
+      ],
+    }),
+  ],
+});
