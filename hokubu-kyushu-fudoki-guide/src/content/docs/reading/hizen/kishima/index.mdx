@@ -1,0 +1,174 @@
+---
+title: 肥前国・杵島郡（牂戨嶋・湯泉・嬢子山）
+description: 『肥前国風土記』杵島郡（きしまのこおり）の現存全2条（郡名由来・湯泉と、土蜘蛛八十女人の嬢子山）を、現代語訳・象徴解説・地図・階層図・原文対照で収録します。
+draft: false
+type: reading
+layer: reading
+county: kishima
+region: hizen
+source_status: surviving_text
+source_ref: fudoki/hizen
+period:
+  - ancient
+tags:
+  - 読む用
+  - 杵島郡
+  - 盤田杵村
+  - 嬢子山
+  - 湯泉
+  - 景行天皇
+  - 土蜘蛛
+sources:
+  - hizen-fudoki
+  - hizen-fudoki-saga-museum
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/hizen/fujitsu
+  - reading/hizen/ogi
+sidebar:
+  label: 杵島郡（全2条）
+  order: 1
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/hizen"
+  readingSlug="reading/hizen/kishima"
+  sourceLabel="肥前国 概要（原文層）"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<div class="reading-question">
+  <span class="reading-question__label">編集上の問い</span>
+  <p>『万葉集註釈』に引かれる有名な歌垣「杵島曲（きしまぶり）」は<strong>『肥前国風土記』逸文</strong>として伝わるもので、現存する『肥前国風土記』本文の杵島郡条には載っていません。現存本文に残るのは、船の杭穴から湧く冷水、岩壁に囲まれた温泉（現在の武雄温泉につながる記録）、そして山頂に立てこもった女性集団「八十女人（やそおみな）」の2条です。</p>
+</div>
+
+<ArchiveFigure
+  src="/images/hizen/seta-hime-stone.webp"
+  alt="澄んだ川辺の苔むした岩と静かな水面の風景"
+  caption="有明海西岸の山麓と湧水・温泉の風土をイメージした風景挿絵（肥前国の既存風景挿絵を共用。特定の場所・時代を復元したものではありません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p><strong>【杵島郡（きしまのこおり）】</strong></p>
+  <p>郷（さと）が4か所（里13）、駅（うまや）が1か所ある。</p>
+  <p>むかし、纏向日代宮（まきむくのひしろのみや）で天下を治めた天皇（景行天皇）が巡幸したとき、御船がこの郡の盤田杵村（いわたきのむら）に停泊した。そのとき、船を繋ぐ杭を打ち込んだ穴（牂戨之穴／かしのあな）から、冷たい水がひとりでに湧き出た。</p>
+  <p>もう一つの伝え（一云）によれば、船が停泊した場所がひとりでに一つの島になったという。天皇はこれをご覧になり、群臣たちにこう仰せになった。</p>
+  <blockquote class="reading-song">
+    「この郡は『牂戨嶋郡（かししまのこおり）』と呼ぶのがよい」
+  </blockquote>
+  <p>今「杵島郡（きしまのこおり）」と言うのは、それがなまったものである。郡の西には温泉（湯泉）が湧き出ている。岩岸がたいそう険しく、人の足跡がめったに届かないほどである。</p>
+
+  <p><strong>【嬢子山（おみなやま）】</strong></p>
+  <p>郡の東北にある。同じ景行天皇が行幸したとき、土蜘蛛（つちぐも）の八十女人（やそおみな／大勢の女たち）がこの山頂におり、いつも天皇の命を拒んで降伏しようとしなかった。そこで兵を遣わして襲い滅ぼさせた。これにより「嬢子山」と呼ぶ。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '景行天皇',
+      reading: 'けいこうてんのう',
+      symbol: 'boat',
+      symbolLabel: '盤田杵村に停泊した御船と杭（牂戨）',
+      category: '記紀・伝承の人物',
+      note: '船を繋ぐ杭穴から清水が湧く奇瑞と、島の出現により郡名を授ける役割を担う。',
+    },
+    {
+      name: '八十女人',
+      reading: 'やそおみな',
+      symbol: 'cave',
+      symbolLabel: '郡東北の山頂に拠った女性の集団',
+      category: '土蜘蛛（在地の民への呼び名）',
+      note: '「八十」は多数の意。女性の首長や集団が山頂を拠点として朝廷の命を拒んだと記されるが、実態を本文だけで断定することはできない。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-hizen-kishima"
+  title="杵島郡（佐賀県武雄市・白石町周辺）の主な比定範囲"
+  caption="郡西の温泉（武雄温泉／旧・柄崎温泉）、盤田杵村（武雄市朝日町周辺候補）、および古代杵島郡域（白石町〜武雄市）を示します。"
+  center={[33.195, 130.06]}
+  zoom={11}
+  places={[
+    {
+      name: '郡西の湯泉（武雄温泉）',
+      modern: '佐賀県武雄市武雄町・武雄温泉周辺',
+      lat: 33.1965,
+      lng: 130.0142,
+      radiusMeters: 1500,
+      certainty: '有力説',
+      note: '旧称「柄崎（つかざき）温泉」。古代から知られる湯泉の記録として著名。',
+    },
+    {
+      name: '盤田杵村（いわたきのむら）',
+      modern: '佐賀県武雄市朝日町（上滝付近ほか候補）',
+      lat: 33.2167,
+      lng: 130.0375,
+      radiusMeters: 2200,
+      certainty: '候補',
+      note: '当時は有明海の入江が内陸まで迫っていたとされ、朝日町上滝周辺などが候補に挙げられる。',
+    },
+    {
+      name: '杵島郡域（白石町・杵島山方面）',
+      modern: '佐賀県杵島郡白石町周辺',
+      lat: 33.181,
+      lng: 130.1435,
+      radiusMeters: 3500,
+      certainty: '有力説',
+      note: '現在の杵島郡白石町・大町町・江北町から武雄市東部へ広がる地域。嬢子山の位置は諸説ある。',
+    },
+  ]}
+/>
+
+## 土地の階層図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『肥前国風土記』杵島郡の構成（郷4・里13・駅1）"
+  caption="内湾の船着き場・西の温泉・東北の山という地形要素と、逸文で知られる「杵島山」との違いを整理します。"
+  nodes={[
+    { id: 'ki1', label: '杵島郡（郷4・里13・駅1）', sub: '盤田杵村の杭穴から湧く冷水／一云に一島を成す', tone: 'primary' },
+    { id: 'ki2', label: '郡西の湯泉（現・武雄温泉周辺か）', sub: '岩岸が極めて険しく人跡まれな温泉', tone: 'secondary' },
+    { id: 'ki3', label: '嬢子山（郡東北）', sub: '土蜘蛛・八十女人の伝承', tone: 'secondary' },
+    { id: 'ki4', label: '【注】歌垣「杵島曲」は逸文に伝存', sub: '現存本文には含まれず『万葉集註釈』引用逸文で伝わる', tone: 'accent' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 杵島郡の「郡西有湯泉」は、藤津郡の塩田川東辺の湯泉（嬉野温泉）、高来郡の峰湯泉（雲仙温泉）とともに、『肥前国風土記』に見える九州古代の温泉記録として知られます。
+- **【独自考察・未確定】** なぜ有名な「杵島曲（歌垣）」が現存本文に含まれず、中世の『万葉集註釈』に逸文として引かれているのかは、『肥前国風土記』の原本と現存抄本の関係を考える上での重要な論点です。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（『肥前国風土記』杵島郡全条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>杵嶋郡。郷肆所（里一十三）、駅壱所。昔者、纏向日代宮御宇天皇、巡幸之時、御船泊此郡盤田杵之村。于時、従船牂戨之穴、冷水自出。一云、船泊之処、自成一島。天皇御覧、詔群臣等曰、「此郡可謂牂戨嶋郡。」今謂杵嶋郡、訛之也。郡西有湯泉出之。巌岸峻極、人跡罕及也。</p>
+    <p>嬢子山（在郡東北）。同天皇、行幸之時、土蜘蛛八十女人、有此山頂、常捍皇命、不肯降服。於茲、遣兵掩滅。因曰嬢子山。</p>
+  </div>
+  <p><small>底本参照：寛政12年（1800）荒木田久老校刊本（国書DB 書誌ID <code>200017457</code>）、miko.org 翻刻および維基文庫「古風土記/肥前國風土記」（要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『肥前国風土記』杵島郡全条（現存本文）
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。

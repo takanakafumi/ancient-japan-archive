@@ -1,0 +1,90 @@
+---
+title: 肥前国・彼杵郡 読む用（三層構成）
+description: 『肥前国風土記』彼杵郡（そのぎのこおり）の全4条（具足玉国の三色の美玉・浮穴郷・周賀郷・速来門）を、現代語訳層・地図・構造図・小説層（創作）で読める入口ページです。
+type: index
+layer: reading
+county: sonogi
+region: hizen
+sidebar:
+  label: 彼杵郡 入口
+  order: 1
+---
+
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<span class="archive-badge archive-badge--published">肥前国・彼杵郡（そのぎのこおり）</span>
+
+<strong>彼杵郡（そのぎのこおり）</strong>は現在の長崎県佐世保市南部（早岐）・川棚町・東彼杵町・大村市・西彼杵半島〜長崎市方面におよぶ大村湾沿岸の広域な郡です。三色の美玉をめぐる追走劇（「具足玉国」）と、早岐瀬戸の急潮や遭難船を救った土蜘蛛・欝比表麻呂の伝承を、現代語訳層2ページと小説層（創作1編）で収録しています。
+
+## 彼杵郡 全条の一覧・読み比べ
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">条・まとまり</th>
+        <th scope="col">現代語訳層（読む用）</th>
+        <th scope="col">小説層（創作）</th>
+        <th scope="col">構造図の型</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">具足玉国（速来津姫・健津三間・篦簗と三色の美玉）</th>
+        <td><a href="/ancient-japan-archive/reading/hizen/sonogi/sonogi-jewels/">読む（忠実訳＋原文対照）</a></td>
+        <td><a href="/ancient-japan-archive/fiction/hizen/sonogi/sonogi-three-jewels/">『具足玉——早岐の三つの玉』</a></td>
+        <td>人物関係図</td>
+      </tr>
+      <tr>
+        <th scope="row">浮穴郷・周賀郷（救郷）・速来門（早岐瀬戸）</th>
+        <td><a href="/ancient-japan-archive/reading/hizen/sonogi/ukiana-suka-hayakito/">読む（忠実訳＋原文対照）</a></td>
+        <td>—（短い地名・海峡条のため未作成）</td>
+        <td>土地の階層図</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 彼杵郡の空間構成（地図）
+
+<OsmLocationMap
+  id="map-sonogi-overview"
+  title="肥前国・彼杵郡（佐世保市早岐〜川棚・大村湾周辺）の比定範囲"
+  caption="大村湾の北の出入口である早岐瀬戸（速来門・速来村）と川棚川流域（川岸村候補）を中心に表示しています。浮穴郷・周賀郷の正確な地点には諸説があります。"
+  center={[33.08, 129.83]}
+  zoom={11}
+  places={[
+    {
+      name: '速来村・速来門（はやきのむら・はやきのと）',
+      modern: '長崎県佐世保市早岐・早岐瀬戸',
+      lat: 33.1335,
+      lng: 129.7993,
+      radiusMeters: 2200,
+      certainty: '確定',
+      note: '大村湾と佐世保湾を結ぶ狭い瀬戸（早岐瀬戸）で、干満差により雷のような急潮が生じる。',
+    },
+    {
+      name: '川岸の村（篦簗の住処候補）',
+      modern: '長崎県東彼杵郡川棚町・川棚川流域周辺',
+      lat: 33.0726,
+      lng: 129.8615,
+      radiusMeters: 2500,
+      certainty: '候補',
+      note: '早岐の南東にある川棚町方面が候補に挙げられることがあるが、正確な村落位置は確定していない。',
+    },
+  ]}
+/>
+
+## 郡の構成（土地の階層図）
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『肥前国風土記』彼杵郡の構成（郷4・里7・駅2・烽3）"
+  caption="内海（大村湾）と外海を結ぶ急潮の海峡、真珠・美玉の産出、そして遭難船救助の記憶が並びます。"
+  nodes={[
+    { id: 'so1', label: '彼杵郡（郷4・里7・駅2・烽3）', sub: '三色の美玉を献上し「具足玉国」と命名', tone: 'primary' },
+    { id: 'so2', label: '郡北・西北（速来村・速来門・浮穴郷）', sub: '美玉の探索、早岐瀬戸の急潮、浮穴沫媛の討伐', tone: 'secondary' },
+    { id: 'so3', label: '郡西南（周賀郷＝旧称・救郷）', sub: '船の杭が化した大磯と、土蜘蛛・欝比表麻呂の救助', tone: 'accent' },
+  ]}
+/>
