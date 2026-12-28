@@ -1,0 +1,140 @@
+---
+title: 肥前国・小城郡（土蜘蛛の堡と日本武尊）
+description: 『肥前国風土記』小城郡（おぎのこおり）の全文（1条：土蜘蛛が堡を築いて隠れ、日本武尊が討った郡名由来）を、原文の長さに沿って現代語訳・象徴解説・地図・階層図・原文対照で収録します。
+draft: false
+type: reading
+layer: reading
+county: ogi
+region: hizen
+source_status: surviving_text
+source_ref: fudoki/hizen
+period:
+  - ancient
+tags:
+  - 読む用
+  - 小城郡
+  - 日本武尊
+  - 土蜘蛛
+  - 堡
+sources:
+  - hizen-fudoki
+  - hizen-fudoki-saga-museum
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/hizen/saga/camphor-and-kenjo
+  - reading/hizen/matsura/tamashima-ogawa
+sidebar:
+  label: 小城郡（全1条）
+  order: 1
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/hizen"
+  readingSlug="reading/hizen/ogi"
+  sourceLabel="肥前国 概要（原文層）"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<p>小城郡（おぎのこおり）は、現存する『肥前国風土記』のなかで最も本文が短い郡のひとつで、郡名由来の1条のみが伝わっています。短い原文を水増しせず、そのままの簡潔さで収録します（小説層は設けません）。</p>
+
+<ArchiveFigure
+  src="/images/hizen/saga-camphor.webp"
+  alt="霞む丘陵と穏やかな川辺の風景"
+  caption="天山山麓から有明海へ開ける平野の風土をイメージした風景挿絵（隣接する佐嘉郡の既存風景挿絵を共用。特定の場所・時代を復元したものではありません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p>小城郡（おぎのこおり）。郷（さと）が7か所（里20）、駅（うまや）が1か所、烽（とぶひ）が1か所ある。</p>
+  <p>むかし、この村に土蜘蛛（つちぐも）がいて、堡（おき／砦・囲い）を造ってそこに隠れ、天皇の命に従おうとしなかった。日本武尊（やまとたけるのみこと）が巡幸した日、ことごとくこれを討ち滅ぼされた。そこで「小城（おぎ／おき）郡」と名付けた。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '小城村の土蜘蛛',
+      reading: 'つちぐも',
+      symbol: 'cave',
+      symbolLabel: '身を隠した「堡（おき）」',
+      category: '土蜘蛛（在地の民への呼び名）',
+      note: '個人名は記されない。「堡（おき）」は土や石で囲った防御施設・砦を指し、のちに「小城（おぎ）」の郡名に結び付けられる。',
+    },
+    {
+      name: '日本武尊',
+      reading: 'やまとたけるのみこと',
+      symbol: 'crown',
+      symbolLabel: '巡幸の日に堡を制圧',
+      category: '記紀・伝承の人物',
+      note: '隣接する佐嘉郡（栄国）に続き、小城郡でも巡幸者として登場する。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-hizen-ogi"
+  title="小城郡（佐賀県小城市・多久市周辺）の比定範囲"
+  caption="現在の小城市周辺を中心とする古代小城郡域を示します。本文中の「堡（おき）」や郡家跡の正確な位置は確定していません。"
+  center={[33.285, 130.205]}
+  zoom={12}
+  places={[
+    {
+      name: '小城郡域（おぎのこおり）',
+      modern: '佐賀県小城市小城町〜多久市方面',
+      lat: 33.2918,
+      lng: 130.1997,
+      radiusMeters: 3500,
+      certainty: '有力説',
+      note: '現在の小城市に郡名が受け継がれている。小城市小城町晴気の寺浦廃寺跡付近などが郡家関連域として議論される。',
+    },
+  ]}
+/>
+
+## 土地の階層図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『肥前国風土記』小城郡の構成（郷7・里20・駅1・烽1）"
+  caption="7郷・20里を持つ大きな郡ですが、現存本文には郡名由来の1条のみが伝わります。"
+  nodes={[
+    { id: 'o1', label: '肥前国（中央部・佐嘉郡の西隣）', sub: '佐賀平野西部〜天山山麓', tone: 'primary' },
+    { id: 'o2', label: '小城郡（郷7・里20・駅1・烽1）', sub: '現存本文は郡名由来（堡＝おき）の1条のみ', tone: 'secondary' },
+    { id: 'o3', label: '残存状況への留意', sub: '『和名抄』には4郷名が見えるが風土記各郷条は伝わらない', tone: 'muted' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 小城郡は「郷七所・里二十」と規模が記されているにもかかわらず、個別郷の伝承が一条も残っていません。これは『肥前国風土記』の現存写本が「抄本（抜粋・省略を経た伝本）」である可能性を考える上で重要な手がかりとされます。
+- **【独自考察・未確定】** 「堡（おき）」が弥生時代の環濠集落や古代の山城・防御拠点を指すのか、あるいは単なる地名語源説話か、本文の短い記述だけでは断定できません。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（『肥前国風土記』小城郡全条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>小城郡。郷漆所（里二十）、駅壱所、烽壱所。昔者、此村有土蜘蛛、造堡隠之、不従皇命。日本武尊、巡幸之日、皆悉誅之。因号小城郡。</p>
+  </div>
+  <p><small>底本参照：寛政12年（1800）荒木田久老校刊本（国書DB 書誌ID <code>200017457</code>）、miko.org 翻刻および維基文庫「古風土記/肥前國風土記」（要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『肥前国風土記』小城郡全条（現存本文）
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。

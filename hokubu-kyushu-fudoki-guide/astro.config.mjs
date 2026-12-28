@@ -81,6 +81,18 @@ export default defineConfig({
                   collapsed: true,
                   items: [{ autogenerate: { directory: 'fiction/hizen/kii' } }],
                 },
+                { label: '養父郡（全4条）', slug: 'reading/hizen/yabu' },
+                { label: '三根郡（全4条）', slug: 'reading/hizen/mine' },
+                {
+                  label: '神埼郡（現代語訳）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'reading/hizen/kanzaki' } }],
+                },
+                {
+                  label: '神埼郡（小説層・創作）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'fiction/hizen/kanzaki' } }],
+                },
                 {
                   label: '佐嘉郡（現代語訳）',
                   collapsed: true,
@@ -91,6 +103,7 @@ export default defineConfig({
                   collapsed: true,
                   items: [{ autogenerate: { directory: 'fiction/hizen/saga' } }],
                 },
+                { label: '小城郡（全1条）', slug: 'reading/hizen/ogi' },
                 {
                   label: '松浦郡（現代語訳）',
                   collapsed: true,
