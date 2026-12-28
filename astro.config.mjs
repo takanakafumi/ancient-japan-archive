@@ -65,6 +65,7 @@ export default defineConfig({
           label: '古事記（九州関係）',
           items: [
             { label: '古事記 案内（九州関係）', slug: 'kojiki' },
+            { label: '上巻・誓約段（宗像三女神）', slug: 'kojiki/jindai-03-ukehi-munakata' },
             { label: '中巻・景行天皇段（倭建命・熊曾建）', slug: 'kojiki/keiko-01-yamatotakeru' },
             { label: '中巻・仲哀天皇段（神功皇后）', slug: 'kojiki/chuai-01-jingu' },
             { label: '下巻・継体天皇段（竺紫君石井）', slug: 'kojiki/keitai-01-iwai' },
@@ -74,6 +75,7 @@ export default defineConfig({
           label: '日本書紀（九州関係）',
           items: [
             { label: '日本書紀 案内（九州関係）', slug: 'nihon-shoki' },
+            { label: '巻第一・神代上第6段（誓約・宗像三女神）', slug: 'nihon-shoki/jindai-03-ukehi-munakata' },
             { label: '巻第七・景行天皇12〜13年条（巡幸・土蜘蛛・熊襲）', slug: 'nihon-shoki/keiko-01-kyushu-early' },
             { label: '巻第七・景行天皇17〜19年条（火国・御木巨樹・八女・的邑）', slug: 'nihon-shoki/keiko-02-kyushu-return' },
             { label: '巻第七・景行天皇27〜28年条（日本武尊・川上梟帥）', slug: 'nihon-shoki/keiko-03-yamatotakeru' },
@@ -94,6 +96,7 @@ export default defineConfig({
             { label: '4. 折られた石の腕（筑紫君磐井）', slug: 'fiction/crossover/iwai-unbroken-stone' },
             { label: '5. 「土蜘蛛」と呼ぶ声（速津媛・景行巡幸）', slug: 'fiction/crossover/keiko-line-of-tsuchigumo' },
             { label: '6. 記録に載らない領巾（狭手彦・弟日姫子）', slug: 'fiction/crossover/satehiko-unrecorded-farewell' },
+            { label: '7. 海北道中の玉（宗像三女神）', slug: 'fiction/crossover/munakata-sea-road-jewels' },
           ],
         },
         {
