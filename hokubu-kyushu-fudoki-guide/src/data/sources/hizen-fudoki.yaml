@@ -1,24 +1,30 @@
-title: 肥前国風土記
+title: 肥前国風土記（寛政12年・荒木田久老校刊本）
 source_type: primary
 preservation: surviving_text
-work_period: 奈良時代
+work_period: 奈良時代（本資料は寛政12年＝1800年刊本）
 
 edition:
-  title: ""
-  editor_or_translator: ""
-  publisher: ""
-  publication_year: ""
-  volume: ""
-  isbn_or_identifier: ""
+  title: 肥前國風土記（寛政12年刊・17丁・1冊）
+  editor_or_translator: 荒木田久老 校（寛政11年3月奥書）
+  publisher: 柳原喜兵衛〈浪華〉
+  publication_year: "1800（寛政12）"
+  volume: 1冊（請求記号 Y1392-001）
+  isbn_or_identifier: "DOI:10.20730/200017457"
 
-digital_references: []
+digital_references:
+  - label: 国文学研究資料館 国書データベース「肥前国風土記」（書誌ID 200017457）
+    url: "https://kokusho.nijl.ac.jp/biblio/200017457"
+    accessed_date: "2026-12-28"
+  - label: 維基文庫「古風土記/肥前國風土記」（漢文翻刻参照）
+    url: "https://zh.wikisource.org/wiki/%E5%8F%A4%E9%A2%A8%E5%9C%9F%E8%A8%98/%E8%82%A5%E5%89%8D%E5%9C%8B%E9%A2%A8%E5%9C%9F%E8%A8%98"
+    accessed_date: "2026-12-28"
 
 usage:
-  text_reproduction: not_checked
+  text_reproduction: allowed
   translation_reproduction: not_allowed
-  notes: "書誌・底本確認待ち"
+  notes: "国書データベース掲載画像は「制限なく自由に利活用いただけます」と明記。現代語訳は既存訳を転載せず独自要約とする。"
 
 verification:
-  status: unverified
-  checked_by: ""
-  checked_date: ""
+  status: verified
+  checked_by: Antigravity（Web一次確認）
+  checked_date: "2026-12-28"

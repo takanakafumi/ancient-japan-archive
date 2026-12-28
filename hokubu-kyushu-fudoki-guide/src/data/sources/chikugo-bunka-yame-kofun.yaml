@@ -1,0 +1,30 @@
+title: 文化庁 国指定文化財等データベース「八女古墳群」「石人／石靱／石盾」
+source_type: official
+preservation: not_applicable
+work_period: "1997年〜（DB公開）"
+
+edition:
+  title: 国指定文化財等データベース（史跡名勝天然記念物・美術工芸品）
+  editor_or_translator: 文化庁
+  publisher: 文化庁
+  publication_year: ""
+  volume: ""
+  isbn_or_identifier: "史跡:401/2678／重文:201/00011206"
+
+digital_references:
+  - label: 史跡「八女古墳群」（大正11年3月8日指定・昭和30年12月23日岩戸山古墳指定・昭和53年3月24日統合指定）
+    url: "https://kunishitei.bunka.go.jp/heritage/detail/401/2678"
+    accessed_date: "2026-12-28"
+  - label: 重要文化財「石人／石靱／石盾 附 石人等残欠」（昭和51年6月5日重文指定・平成22年6月29日追加指定）
+    url: "https://kunishitei.bunka.go.jp/heritage/detail/201/00011206"
+    accessed_date: "2026-12-28"
+
+usage:
+  text_reproduction: not_allowed
+  translation_reproduction: not_allowed
+  notes: "公的データベースの指定年月日・考古資料説明を参照。解説文の丸写しは行わない。"
+
+verification:
+  status: verified
+  checked_by: Antigravity（Web一次確認）
+  checked_date: "2026-12-28"

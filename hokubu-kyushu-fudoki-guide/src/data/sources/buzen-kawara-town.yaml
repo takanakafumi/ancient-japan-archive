@@ -1,0 +1,27 @@
+title: 福岡県香春町公式「香春町の紹介」
+source_type: official
+preservation: not_applicable
+work_period: "2026年"
+
+edition:
+  title: 香春町の紹介（"香春"の由来）
+  editor_or_translator: 香春町 地域振興課
+  publisher: 福岡県田川郡香春町
+  publication_year: "2026-04-01"
+  volume: ""
+  isbn_or_identifier: ""
+
+digital_references:
+  - label: 香春町公式サイト「香春町の紹介」
+    url: "https://www.town.kawara.fukuoka.jp/s044/010/080/070/20171024215306.html"
+    accessed_date: "2026-12-28"
+
+usage:
+  text_reproduction: not_allowed
+  translation_reproduction: not_allowed
+  notes: "地名表記の変遷・現地解説の公的資料として参照。"
+
+verification:
+  status: verified
+  checked_by: Antigravity（Web一次確認）
+  checked_date: "2026-12-28"

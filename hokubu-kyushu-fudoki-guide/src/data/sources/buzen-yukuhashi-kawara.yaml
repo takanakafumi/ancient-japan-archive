@@ -1,0 +1,27 @@
+title: 行橋市デジタルアーカイブ『行橋市史』「秦氏と鉱産－銅生産」
+source_type: official
+preservation: not_applicable
+work_period: ""
+
+edition:
+  title: 『行橋市史』第二編 原始・古代 第五章 第三節 一「秦氏と鉱産－銅生産」
+  editor_or_translator: 行橋市
+  publisher: 福岡県行橋市（ADEAC デジタルアーカイブ）
+  publication_year: ""
+  volume: p.609-611
+  isbn_or_identifier: ""
+
+digital_references:
+  - label: ADEAC 行橋市デジタルアーカイブ「秦氏と鉱産－銅生産」
+    url: "https://adeac.jp/yukuhashi-city/text-list/d100010/ht1025301040"
+    accessed_date: "2026-12-28"
+
+usage:
+  text_reproduction: not_allowed
+  translation_reproduction: not_allowed
+  notes: "『八幡宇佐宮御託宣集』巻十一所引『豊前国風土記』逸文および『香春神社縁起』異伝の確認根拠として参照。発行年はアーカイブ画面未確認のため空欄。"
+
+verification:
+  status: verified
+  checked_by: Antigravity（Web一次確認）
+  checked_date: "2026-12-28"

@@ -1,0 +1,30 @@
+title: 風土記（日本古典文学大系 第1期 2）
+source_type: research
+preservation: not_applicable
+work_period: "1958年"
+
+edition:
+  title: 日本古典文学大系 第1期 2 風土記
+  editor_or_translator: 秋本吉郎 校注
+  publisher: 岩波書店
+  publication_year: "1958-04-05"
+  volume: 第2巻（A5・530頁）
+  isbn_or_identifier: "ISBN:9784000600026"
+
+digital_references:
+  - label: 岩波書店公式「風土記／秋本 吉郎｜日本古典文学大系 第1期」
+    url: "https://www.iwanami.co.jp/book/b260602.html"
+    accessed_date: "2026-12-28"
+  - label: 岩波書店公式「新装版（1993-10-06・532頁・ISBN 9784000044875）」
+    url: "https://www.iwanami.co.jp/book/b260594.html"
+    accessed_date: "2026-12-28"
+
+usage:
+  text_reproduction: not_allowed
+  translation_reproduction: not_allowed
+  notes: "『筑後国風土記』逸文「磐井の墓」は p.507-508（NDLレファ協確認）。その他の個別ページは要実本確認。校注・訓読の転載不可。"
+
+verification:
+  status: verified
+  checked_by: Antigravity（Web一次確認）
+  checked_date: "2026-12-28"

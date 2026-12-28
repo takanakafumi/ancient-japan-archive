@@ -1,24 +1,27 @@
-title: 豊前国風土記逸文
+title: 豊前国風土記（逸文：田河郡鹿春郷条）
 source_type: primary
 preservation: fragmentary_quotation
-work_period: 奈良時代（逸文・引用元文献の成立年代を個別に確認）
+work_period: 奈良時代（引用元『八幡宇佐宮御託宣集』は正和2年＝1313年成立）
 
 edition:
-  title: ""
+  title: 『八幡宇佐宮御託宣集』巻十一所引（異伝：『香春神社文書』所収『香春神社縁起』所引）
   editor_or_translator: ""
   publisher: ""
   publication_year: ""
-  volume: ""
+  volume: 巻十一
   isbn_or_identifier: ""
 
-digital_references: []
+digital_references:
+  - label: 行橋市デジタルアーカイブ『行橋市史』「秦氏と鉱産－銅生産」（p.609-611）
+    url: "https://adeac.jp/yukuhashi-city/text-list/d100010/ht1025301040"
+    accessed_date: "2026-12-28"
 
 usage:
   text_reproduction: not_checked
   translation_reproduction: not_allowed
-  notes: "所在・引用元を確認待ち"
+  notes: "引用元間の異同（第二峯に銅とする『御託宣集』所引と第三峯に銅とする『香春神社縁起』所引）に留意。現代語訳は独自要約。"
 
 verification:
-  status: unverified
-  checked_by: ""
-  checked_date: ""
+  status: verified
+  checked_by: Antigravity（Web一次確認）
+  checked_date: "2026-12-28"
