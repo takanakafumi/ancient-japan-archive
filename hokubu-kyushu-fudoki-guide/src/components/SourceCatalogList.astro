@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+
+const allSources = await getCollection('sources');
+const sortedSources = allSources.sort((a, b) => a.id.localeCompare(b.id));
+
+const sourceTypeLabels: Record<string, string> = {
+  primary: '一次史料',
+  later_record: '後世史料',
+  research: '研究書・論文',
+  official: '公的資料',
+};
+
+const preservationLabels: Record<string, string> = {
+  surviving_text: '本文現存（省略・脱落・伝本差に留意）',
+  fragmentary_quotation: '完本なし・逸文が伝存',
+  not_applicable: '風土記以外の資料',
+};
+
+const reproLabels: Record<string, string> = {
+  allowed: '利用可（条件確認済）',
+  not_allowed: '転載不可',
+  not_checked: '未確認',
+};
+---
+
+{sortedSources.length === 0 ? (
+  <p>登録されている出典台帳データはありません。</p>
+) : (
+  <div>
+    {sortedSources.map((entry) => {
+      const { data } = entry;
+      const isVerified = data.verification.status === 'verified';
+      const hasEdition =
+        data.edition.title ||
+        data.edition.editor_or_translator ||
+        data.edition.publisher ||
+        data.edition.publication_year ||
+        data.edition.volume ||
+        data.edition.isbn_or_identifier;
+
+      return (
+        <section class="source-entry" id={entry.id}>
+          <div class="source-entry__header">
+            <h3 class="source-entry__title">
+              {data.title} <code>({entry.id})</code>
+            </h3>
+            <span
+              class:list={[
+                'archive-badge',
+                !isVerified && 'archive-badge--unverified',
+              ]}
+            >
+              {isVerified ? '書誌確認済' : '書誌未確認（調査待ち）'}
+            </span>
+          </div>
+
+          <dl class="source-entry__dl">
+            <dt>史料区分</dt>
+            <dd>{sourceTypeLabels[data.source_type] ?? data.source_type}</dd>
+
+            {data.preservation && (
+              <>
+                <dt>残存形態</dt>
+                <dd>{preservationLabels[data.preservation] ?? data.preservation}</dd>
+              </>
+            )}
+
+            {data.work_period && (
+              <>
+                <dt>成立時期</dt>
+                <dd>{data.work_period}</dd>
+              </>
+            )}
+
+            <dt>底本・書誌情報</dt>
+            <dd>
+              {isVerified && hasEdition ? (
+                <span>
+                  {[
+                    data.edition.title,
+                    data.edition.editor_or_translator,
+                    data.edition.publisher,
+                    data.edition.publication_year,
+                    data.edition.volume,
+                    data.edition.isbn_or_identifier,
+                  ]
+                    .filter(Boolean)
+                    .join('／')}
+                </span>
+              ) : (
+                <span>未確認（実査・奥付確認待ち）</span>
+              )}
+            </dd>
+
+            <dt>権利・利用方針</dt>
+            <dd>
+              原文：{reproLabels[data.usage.text_reproduction]} ／ 現代語訳：
+              {reproLabels[data.usage.translation_reproduction]}
+            </dd>
+          </dl>
+        </section>
+      );
+    })}
+  </div>
+)}

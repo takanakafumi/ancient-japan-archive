@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  region?: 'chikuzen' | 'chikugo' | 'buzen' | 'bungo' | 'hizen' | 'cross-regional';
+  articleType?: 'fudoki' | 'historical' | 'worship' | 'geography' | 'site' | 'essay';
+}
+
+const { region, articleType } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const statusLabels: Record<string, string> = {
+  surviving_text: '本文現存',
+  fragmentary_quotation: '逸文',
+  later_record: '後世記録',
+  multiple_sources: '複数史料比較',
+};
+
+const allDocs = await getCollection('docs');
+const articles = allDocs
+  .filter((entry) => {
+    if (entry.data.draft) return false;
+    const t = entry.data.type;
+    if (!t || t === 'index' || t === 'guide') return false;
+    if (region && entry.data.region !== region) return false;
+    if (articleType && t !== articleType) return false;
+    return true;
+  })
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'ja'));
+---
+
+{articles.length === 0 ? (
+  <p>現在、公開済みの記事はありません（史料・出典の調査中）。</p>
+) : (
+  <div class="archive-grid">
+    {articles.map((entry) => (
+      <a class="archive-card" href={`${base}/${entry.id}/`}>
+        <p class="archive-card__title">{entry.data.title}</p>
+        {entry.data.source_status && (
+          <p class="archive-card__meta">
+            史料区分：{statusLabels[entry.data.source_status] ?? entry.data.source_status}
+          </p>
+        )}
+        {entry.data.description && (
+          <p class="archive-card__desc">{entry.data.description}</p>
+        )}
+      </a>
+    ))}
+  </div>
+)}
