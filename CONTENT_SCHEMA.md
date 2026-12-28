@@ -37,6 +37,8 @@ Starlight の `index.mdx` 等のスプラッシュ／一覧ページでは、`ty
 
 読む用・三層構成および3書並列構成では、補助フィールドとして `layer`（`source` / `reading` / `fiction`）・`county`・`source_ref`・`reading_ref`・`fiction_ref`・`source_refs`（複数書物を横断する小説層が基盤層の各条・段へ戻るための参照配列）・`locator`・`variants`・`edition_pages` を利用できる。
 
+今後のクロスオーバー創作小説は、既存の五か国別風土記小説（`src/content/docs/fiction/{hizen,bungo,chikuzen,chikugo,buzen}/`）を維持したまま、`src/content/docs/fiction/crossover/`（URL：`/fiction/crossover/<slug>/`）へ配置し、`source_refs` で基盤層（`fudoki/`・`reading/`・`kojiki/`・`nihon-shoki/`）の各条・段へ接続する。
+
 ## 3. 地域コード（`region`）
 
 `region` は単一値または配列（複数地域指定可）で以下のコードを使用する。既存の単一値指定と後方互換。
