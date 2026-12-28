@@ -4,14 +4,14 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 71,
+    "articleCount": 76,
     "fudokiReadingCount": 36,
-    "kojikiCount": 2,
-    "nihonShokiCount": 3,
-    "readingCount": 41,
-    "fictionCount": 15,
+    "kojikiCount": 3,
+    "nihonShokiCount": 6,
+    "readingCount": 45,
+    "fictionCount": 16,
     "themeAndSourceCount": 15,
-    "placeCount": 127,
+    "placeCount": 137,
     "sourceCount": 17,
     "verifiedSourceCount": 17
   },
@@ -394,6 +394,53 @@
         "kojiki/chuai-01-jingu",
         "nihon-shoki/chuai-01-kyushu",
         "nihon-shoki/jingu-01-expedition"
+      ]
+    },
+    {
+      "slug": "fiction/crossover/keiko-line-of-tsuchigumo",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/fiction/crossover/keiko-line-of-tsuchigumo/",
+      "title": "「土蜘蛛」と呼ぶ声——速津媛と景行巡幸クロスオーバー（小説層・創作）",
+      "description": "『豊後国風土記』（速見郡・直入郡・大野郡）・『肥前国風土記』（総記）・『日本書紀』景行12〜28年条・『古事記』景行天皇段を横断する短編小説（創作）。誰が王権に順って名を残し、誰が「土蜘蛛」と呼ばれたかの境界線を描きます。",
+      "type": "fiction",
+      "layer": "fiction",
+      "region": "cross-regional",
+      "county": null,
+      "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
+      "tags": [
+        "クロスオーバー",
+        "小説層",
+        "創作",
+        "速津媛",
+        "景行天皇",
+        "土蜘蛛",
+        "海石榴市",
+        "赤湯泉",
+        "豊後国",
+        "肥前国",
+        "日本書紀",
+        "古事記"
+      ],
+      "sources": [
+        "bungo-fudoki",
+        "hizen-fudoki",
+        "nihon-shoki",
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": [
+        "reading/bungo/hayami/hayatsuhime-and-hotsprings",
+        "reading/bungo/naori",
+        "reading/bungo/ono",
+        "reading/hizen/sokki",
+        "nihon-shoki/keiko-01-kyushu-early",
+        "nihon-shoki/keiko-02-kyushu-return",
+        "nihon-shoki/keiko-03-yamatotakeru",
+        "kojiki/keiko-01-yamatotakeru"
       ]
     },
     {
@@ -886,6 +933,39 @@
       "source_refs": []
     },
     {
+      "slug": "kojiki/keiko-01-yamatotakeru",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/keiko-01-yamatotakeru/",
+      "title": "中巻・景行天皇段（倭建命・熊曾建討伐）",
+      "description": "『古事記』中巻・景行天皇段のうち、小碓命（倭男具那命／後の倭建命）による熊曾建兄弟の討伐と「倭建御子」の名の由来（出雲建段の手前まで）を、現代語訳・象徴人物解説・関係図・原文対照・3書比較表で収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "中巻・景行天皇段（抜粋：大碓命の件〜小碓命の熊曾建兄弟討伐・「倭建御子」の名義〜穴戸神の言向けまで。前段の系譜および後段の出雲建・東征は範囲外）",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "中巻",
+        "景行天皇",
+        "倭建命",
+        "小碓命",
+        "熊曾建",
+        "倭比売命"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
       "slug": "kojiki/keitai-01-iwai",
       "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/keitai-01-iwai/",
       "title": "下巻・継体天皇段（系譜・竺紫君石井の反乱と討伐）",
@@ -995,6 +1075,117 @@
         "宇瀰",
         "一云",
         "試作"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/keiko-01-kyushu-early",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-01-kyushu-early/",
+      "title": "巻第七・景行天皇12〜13年条（神夏磯媛・速津媛・土蜘蛛・熊襲梟帥）",
+      "description": "『日本書紀』巻第七・景行天皇12年秋7月〜13年夏5月条（周芳娑麼・神夏磯媛・鼻垂/耳垂/麻剥/土折猪折・長峽県京・碩田国・速津媛・鼠石窟の青/白・海石榴市・血田・柏峡大野の蹈石・日向高屋宮・熊襲梟帥と二女）を収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "buzen",
+        "bungo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第七・景行天皇12年秋7月条、8月己酉条、9月戊辰条、冬10月条、11月条、12月丁酉条、13年夏5月条",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第七",
+        "景行天皇",
+        "神夏磯媛",
+        "速津媛",
+        "土蜘蛛",
+        "鼠石窟",
+        "海石榴市",
+        "柏峡大野",
+        "熊襲梟帥",
+        "市乾鹿文"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/keiko-02-kyushu-return",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-02-kyushu-return/",
+      "title": "巻第七・景行天皇17〜19年条（日向思邦歌・火国・御木巨樹・八女・的邑）",
+      "description": "『日本書紀』巻第七・景行天皇17年3月〜19年9月条（子湯県・思邦歌・熊県・水嶋・火国・玉杵名邑の津頬・阿蘇国・御木国970丈の歴木・八女津媛・的邑＝浮羽・大和帰還）を収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "hizen",
+        "chikugo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第七・景行天皇17年春3月己酉条、18年春3月条、夏4月甲子条・壬申条、5月壬辰朔条、6月癸亥条・丙子条、秋7月甲午条・丁酉条、8月条、19年秋9月癸卯条",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第七",
+        "景行天皇",
+        "思邦歌",
+        "火国",
+        "阿蘇国",
+        "御木国",
+        "歴木",
+        "八女津媛",
+        "的邑"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/keiko-03-yamatotakeru",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-03-yamatotakeru/",
+      "title": "巻第七・景行天皇27〜28年条（日本武尊の熊襲征討・川上梟帥）",
+      "description": "『日本書紀』巻第七・景行天皇27年秋8月〜28年春2月条（熊襲再叛・16歳の日本武尊・美濃の弟彦公・川上梟帥＝取石鹿文の宴と「日本武皇子」の称号・吉備穴済と難波柏済の悪神・復奏）を収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第七・景行天皇27年秋8月条、冬10月己酉条、12月条、28年春2月乙丑朔条",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第七",
+        "景行天皇",
+        "日本武尊",
+        "川上梟帥",
+        "取石鹿文",
+        "熊襲",
+        "弟彦公"
       ],
       "sources": [
         "nihon-shoki"
@@ -2886,6 +3077,196 @@
       "articleSlug": "nihon-shoki/jingu-01-expedition",
       "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "豊前国長峽県（京）",
+      "modern": "福岡県京都郡みやこ町・行橋市周辺",
+      "lat": 33.7,
+      "lng": 130.96,
+      "radiusMeters": 4500,
+      "certainty": "有力説",
+      "note": "旧京都郡（みやこぐん）の名を残す地域。",
+      "region": [
+        "buzen",
+        "bungo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-01-kyushu-early",
+      "articleTitle": "巻第七・景行天皇12〜13年条（神夏磯媛・速津媛・土蜘蛛・熊襲梟帥）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-01-kyushu-early/"
+    },
+    {
+      "name": "速見邑（速津媛）",
+      "modern": "大分県別府市・速見郡周辺",
+      "lat": 33.28,
+      "lng": 131.49,
+      "radiusMeters": 5000,
+      "certainty": "有力説",
+      "note": "『豊後国風土記』速見郡条と対応します。",
+      "region": [
+        "buzen",
+        "bungo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-01-kyushu-early",
+      "articleTitle": "巻第七・景行天皇12〜13年条（神夏磯媛・速津媛・土蜘蛛・熊襲梟帥）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-01-kyushu-early/"
+    },
+    {
+      "name": "碩田国（大分）",
+      "modern": "大分県大分市周辺",
+      "lat": 33.238,
+      "lng": 131.612,
+      "radiusMeters": 5000,
+      "certainty": "有力説",
+      "note": "『豊後国風土記』大分郡条の「碩田国」に対応。",
+      "region": [
+        "buzen",
+        "bungo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-01-kyushu-early",
+      "articleTitle": "巻第七・景行天皇12〜13年条（神夏磯媛・速津媛・土蜘蛛・熊襲梟帥）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-01-kyushu-early/"
+    },
+    {
+      "name": "直入県・禰疑野・柏峡大野",
+      "modern": "大分県竹田市直入町〜久住町周辺",
+      "lat": 33.04,
+      "lng": 131.35,
+      "radiusMeters": 6000,
+      "certainty": "候補",
+      "note": "『豊後国風土記』直入郡条の禰疑野・蹶石野・球覃郷に対応します。",
+      "region": [
+        "buzen",
+        "bungo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-01-kyushu-early",
+      "articleTitle": "巻第七・景行天皇12〜13年条（神夏磯媛・速津媛・土蜘蛛・熊襲梟帥）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-01-kyushu-early/"
+    },
+    {
+      "name": "海石榴市・血田（参考）",
+      "modern": "大分県豊後大野市周辺",
+      "lat": 32.98,
+      "lng": 131.58,
+      "radiusMeters": 5000,
+      "certainty": "候補",
+      "note": "『豊後国風土記』では大野郡に収録されます。",
+      "region": [
+        "buzen",
+        "bungo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-01-kyushu-early",
+      "articleTitle": "巻第七・景行天皇12〜13年条（神夏磯媛・速津媛・土蜘蛛・熊襲梟帥）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-01-kyushu-early/"
+    },
+    {
+      "name": "八代県豊村（火国着岸）",
+      "modern": "熊本県八代市周辺",
+      "lat": 32.51,
+      "lng": 130.6,
+      "radiusMeters": 5000,
+      "certainty": "候補",
+      "note": "『肥前国風土記』総記の火の国の由来譚とも響き合う不知火の伝承地。",
+      "region": [
+        "hizen",
+        "chikugo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-02-kyushu-return",
+      "articleTitle": "巻第七・景行天皇17〜19年条（日向思邦歌・火国・御木巨樹・八女・的邑）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-02-kyushu-return/"
+    },
+    {
+      "name": "阿蘇国",
+      "modern": "熊本県阿蘇市周辺",
+      "lat": 32.95,
+      "lng": 131.12,
+      "radiusMeters": 6000,
+      "certainty": "有力説",
+      "note": "阿蘇盆地の広域。",
+      "region": [
+        "hizen",
+        "chikugo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-02-kyushu-return",
+      "articleTitle": "巻第七・景行天皇17〜19年条（日向思邦歌・火国・御木巨樹・八女・的邑）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-02-kyushu-return/"
+    },
+    {
+      "name": "筑紫後国御木（高田行宮）",
+      "modern": "福岡県大牟田市〜みやま市高田町周辺",
+      "lat": 33.08,
+      "lng": 130.47,
+      "radiusMeters": 4500,
+      "certainty": "有力説",
+      "note": "『筑後国風土記』逸文の三毛郡倒木（970丈）に対応。",
+      "region": [
+        "hizen",
+        "chikugo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-02-kyushu-return",
+      "articleTitle": "巻第七・景行天皇17〜19年条（日向思邦歌・火国・御木巨樹・八女・的邑）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-02-kyushu-return/"
+    },
+    {
+      "name": "八女県",
+      "modern": "福岡県八女市周辺",
+      "lat": 33.21,
+      "lng": 130.56,
+      "radiusMeters": 5000,
+      "certainty": "有力説",
+      "note": "女神・八女津媛の伝承地。",
+      "region": [
+        "hizen",
+        "chikugo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-02-kyushu-return",
+      "articleTitle": "巻第七・景行天皇17〜19年条（日向思邦歌・火国・御木巨樹・八女・的邑）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-02-kyushu-return/"
+    },
+    {
+      "name": "的邑（浮羽）",
+      "modern": "福岡県うきは市周辺",
+      "lat": 33.34,
+      "lng": 130.78,
+      "radiusMeters": 4000,
+      "certainty": "有力説",
+      "note": "『筑後国風土記』逸文の生葉郡・酒盞（うきは）に対応。",
+      "region": [
+        "hizen",
+        "chikugo",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keiko-02-kyushu-return",
+      "articleTitle": "巻第七・景行天皇17〜19年条（日向思邦歌・火国・御木巨樹・八女・的邑）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-02-kyushu-return/"
     },
     {
       "name": "筑紫御井郡（決戦地）",
