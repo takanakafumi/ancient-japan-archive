@@ -36,3 +36,7 @@
 | `public/images/fiction/chikuzen-itote-sakaki.webp` | 小説層（創作）：引嶋の賢木——五十跡手の出迎え | AI生成創作イメージ挿絵（小説層専用・人物あり） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約114KB） | 海峡の霧の中、勾玉・鏡・剣を掛けた榊を舳先に立てて遠方の船団を迎える五十跡手の後ろ姿。小説層専用（※船・装束は創作上の意匠であり史実復元ではない）。和紙調・墨絵/淡彩版画。文字なし。 |
 | `public/images/fiction/chikugo-iwai-stone-court.webp` | 小説層（創作）：上妻の石人——磐井の墓 | AI生成創作イメージ挿絵（小説層専用・人物あり） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約121KB） | 夕暮れの丘で石人・石盾の傍らに立ち平野を見渡す首長の後ろ姿。小説層専用（※人物・石造物配置は創作上の意匠であり史実復元ではない）。和紙調・墨絵/淡彩版画。文字なし。 |
 | `public/images/fiction/buzen-kawara-shinra-god.webp` | 小説層（創作）：香春三岳——海を渡った神と銅 | AI生成創作イメージ挿絵（小説層専用・人物あり） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約127KB） | 朝霧の清らかな河原から石灰岩質の三つの峯を見上げる渡来の二人（後ろ姿）。小説層専用（※人物・装束・笠は創作上の意匠であり史実復元ではない）。和紙調・墨絵/淡彩版画。文字なし。 |
+| `public/images/reading/bungo-hayami-beppu-yufu.webp` | 読む用（現代語訳層）：豊後国速見郡 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約117KB） | 赤みを帯びた自然の湯沼と苔むした岩場から立ちのぼる湯けむり、背後に霞む双耳峰の由布岳。人物・鳥居・建築・文字なし。 |
+| `public/images/reading/bungo-ama-kunisaki-coast.webp` | 読む用（現代語訳層）：豊後国海部郡・大分郡・国埼郡 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約112KB） | 松林の岬と豊後水道へ開ける静かな入江、霞の中に連なる国東半島の稜線。人物・舟・鳥居・文字なし。 |
+| `public/images/reading/chikuzen-shika-sandbar.webp` | 読む用（現代語訳層）：筑前国糟屋郡・博多湾岸ほか | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約99KB） | 博多湾を横切る松並木の長い砂州（海の中道）と遠方に浮かぶ志賀島の島影。人物・舟・近代建築・文字なし。 |
+
