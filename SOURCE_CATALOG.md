@@ -148,13 +148,13 @@ AI は書誌情報を推測で補完してはならない。確認できてい�
 - 画像・地図・図版は個別に利用条件を確認する。
 - 権利状態が不明なものは公開コンテンツへ掲載しない。
 
-## 9. 台帳の登録状況（全16件確認済・記紀PD底本確定）
+## 9. 台帳の登録状況（全17件確認済・記紀PD底本確定）
 
 正本データは `src/data/sources/*.yaml` とし、Web 公開ページ `/sources/` で自動表示する。Web 上で一次確認できた書誌・引用元・公的資料のみ `verification.status: verified` とし、市販校訂本の個別ページ番号など実本確認が必要な項目は推測せず空欄または「要実本確認」と明示している。
 
 | ID | 資料名 | `source_type` | `preservation` | 状態 |
 | --- | --- | --- | --- | --- |
-| `hizen-fudoki` | 肥前国風土記（寛政12年・荒木田久老校刊本） | `primary` | `surviving_text` | `verified`（国書DB・DOI確認済／`text_reproduction: allowed`） |
+| `hizen-fudoki` | 肥前国風土記（最善古写本：国宝「猪熊本」／原文電子化参照：寛政12年・荒木田久老校刊本） | `primary` | `surviving_text` | `verified`（猪熊本・国書DB・DOI確認済／`text_reproduction: allowed`） |
 | `hizen-fudoki-saga-museum` | 佐賀県立博物館「国宝『肥前国風土記』」解説 | `official` | `not_applicable` | `verified` |
 | `bungo-fudoki` | 豊後国風土記（冷泉家時雨亭文庫蔵・寛政12年刊本／国書DB写本） | `primary` | `surviving_text` | `verified`（文化遺産オンライン・国書DB確認済） |
 | `chikuzen-fudoki-fragments` | 筑前国風土記（逸文：資珂嶋・瀰夫能泉・怡土郡・児饗野ほか） | `primary` | `fragmentary_quotation` | `verified`（引用元『釈日本紀』『万葉集註釈』等確認済） |
@@ -168,6 +168,7 @@ AI は書誌情報を推測で補完してはならない。確認できてい�
 | `buzen-kawara-town` | 福岡県香春町公式「香春町の紹介」 | `official` | `not_applicable` | `verified` |
 | `fudoki-iwanami-1958` | 秋本吉郎校注『風土記』（日本古典文学大系2） | `research` | `not_applicable` | `verified`（ISBN・刊行情報確認済） |
 | `fudoki-shogakukan-1997` | 植垣節也校注・訳『風土記』（新編日本古典文学全集5） | `research` | `not_applicable` | `verified`（ISBN・刊行情報確認済） |
+| `fudoki-yamakawa-2008` | 矢嶋泉・沖森卓也・佐藤信著・編『豊後国風土記 肥前国風土記』（山川出版社） | `research` | `not_applicable` | `verified`（ISBN・山川出版社公式確認済／冷泉家本・猪熊本準拠、照合専用） |
 | `kojiki` | 古事記（PD底本：経済雑誌社『国史大系』第7巻・近世刊本） | `primary` | `not_applicable` | `verified`（PD底本・照合用校訂本分離登録済／`text_reproduction: allowed`・個別ページ要実本確認） |
 | `nihon-shoki` | 日本書紀（PD底本：経済雑誌社『国史大系』第1巻・寛文9年刊本） | `primary` | `not_applicable` | `verified`（PD底本・照合用校訂本分離登録済／`text_reproduction: allowed`・個別ページ要実本確認） |
 

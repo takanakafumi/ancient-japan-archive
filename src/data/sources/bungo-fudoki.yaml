@@ -11,6 +11,16 @@ edition:
   volume: 1帖（重要文化財）
   isbn_or_identifier: "国書DB 書誌ID: 100260191 / DOI: 10.20730/100260191（安永7年写本・永仁5年奥書転写）"
 
+collation_editions:
+  - title: 豊後国風土記 肥前国風土記
+    editor_or_translator: 矢嶋泉・沖森卓也・佐藤信 著・編
+    publisher: 山川出版社
+    publication_year: "2008-01-31"
+    volume: A5判・112頁
+    isbn_or_identifier: "ISBN:978-4-634-59393-0"
+    url: "https://onlineshop.yamakawa.co.jp/product/59393"
+    notes: "冷泉家本を尊重した現代校訂本文・訓読（照合・異同確認専用、転載不可。個別ページ番号は実本確認後に記事側へ記入）。"
+
 digital_references:
   - label: 文化遺産オンライン「豊後国風土記」（冷泉家時雨亭文庫蔵・永仁5年奥書）
     url: "https://online.bunka.go.jp/db/heritages/detail/158401"
