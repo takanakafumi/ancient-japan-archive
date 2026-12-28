@@ -4,14 +4,14 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 68,
+    "articleCount": 71,
     "fudokiReadingCount": 36,
-    "kojikiCount": 1,
-    "nihonShokiCount": 2,
-    "readingCount": 39,
-    "fictionCount": 14,
+    "kojikiCount": 2,
+    "nihonShokiCount": 3,
+    "readingCount": 41,
+    "fictionCount": 15,
     "themeAndSourceCount": 15,
-    "placeCount": 123,
+    "placeCount": 127,
     "sourceCount": 17,
     "verifiedSourceCount": 17
   },
@@ -310,6 +310,46 @@
         "reading/chikuzen/ito-itote-and-stones",
         "nihon-shoki/chuai-01-kyushu",
         "kojiki/chuai-01-jingu"
+      ]
+    },
+    {
+      "slug": "fiction/crossover/iwai-unbroken-stone",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/fiction/crossover/iwai-unbroken-stone/",
+      "title": "折られた石の腕——筑紫君磐井クロスオーバー（小説層・創作）",
+      "description": "『筑後国風土記』逸文「磐井の墓」・『日本書紀』継体21〜22年条・『古事記』下巻・継体天皇段を横断する短編小説（創作）。「御井郡で斬られた」正史と「上膳県の山へ消え石人の手が折られた」土地の記憶の落差を描きます。",
+      "type": "fiction",
+      "layer": "fiction",
+      "region": "cross-regional",
+      "county": null,
+      "source_status": "multiple_sources",
+      "locator": null,
+      "variants": [],
+      "edition_pages": null,
+      "tags": [
+        "クロスオーバー",
+        "小説層",
+        "創作",
+        "筑紫君磐井",
+        "葛子",
+        "物部麁鹿火",
+        "糟屋屯倉",
+        "衙頭",
+        "筑後国",
+        "古事記",
+        "日本書紀"
+      ],
+      "sources": [
+        "chikugo-fudoki-fragments",
+        "kojiki",
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": [
+        "reading/chikugo/iwai-no-haka",
+        "kojiki/keitai-01-iwai",
+        "nihon-shoki/keitai-01-iwai"
       ]
     },
     {
@@ -846,6 +886,41 @@
       "source_refs": []
     },
     {
+      "slug": "kojiki/keitai-01-iwai",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/keitai-01-iwai/",
+      "title": "下巻・継体天皇段（系譜・竺紫君石井の反乱と討伐）",
+      "description": "『古事記』下巻・継体天皇段の全文（伊波礼之玉穂宮・系譜・竺紫君石井の不服従と物部荒甲・大伴金村による討伐・御年・御陵）を、現代語訳・象徴人物解説・関係図・原文対照・3書比較表で収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "chikugo",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "下巻・継体天皇段（全文：伊波礼之玉穂宮・系譜・竺紫君石井の反乱と討伐・御年・御陵）",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "下巻",
+        "継体天皇",
+        "筑紫君磐井",
+        "竺紫君石井",
+        "物部荒甲",
+        "大伴金村"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
       "slug": "nihon-shoki/chuai-01-kyushu",
       "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/",
       "title": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
@@ -920,6 +995,45 @@
         "宇瀰",
         "一云",
         "試作"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/keitai-01-iwai",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keitai-01-iwai/",
+      "title": "巻第十七・継体天皇21〜22年条（筑紫国造磐井の乱・糟屋屯倉）",
+      "description": "『日本書紀』巻第十七・継体天皇21年6月〜22年12月条（近江毛野の任那派遣・磐井の新羅通謀と挙兵・物部麁鹿火への斧鉞授与・御井郡の決戦と磐井斬殺・子葛子の糟屋屯倉献上）を、現代語訳・関係図・地図・原文対照・3書比較表で収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "chikugo",
+        "chikuzen",
+        "buzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第十七・継体天皇21年夏6月壬辰朔甲午（3日）条、21年秋8月辛卯朔（1日）条、22年冬11月甲寅朔甲子（11日）条、22年12月条",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第十七",
+        "継体天皇",
+        "筑紫君磐井",
+        "物部麁鹿火",
+        "大伴金村",
+        "近江毛野",
+        "葛子",
+        "糟屋屯倉",
+        "御井郡"
       ],
       "sources": [
         "nihon-shoki"
@@ -2772,6 +2886,86 @@
       "articleSlug": "nihon-shoki/jingu-01-expedition",
       "articleTitle": "巻第九・神功皇后摂政前紀（9年2月〜12月条）",
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
+    },
+    {
+      "name": "筑紫御井郡（決戦地）",
+      "modern": "福岡県久留米市〜小郡市周辺（旧御井郡）",
+      "lat": 33.32,
+      "lng": 130.55,
+      "radiusMeters": 4500,
+      "certainty": "有力説",
+      "note": "筑後川北岸〜高良山麓を含む旧御井郡の広域。具体的な戦場地点は確定していません。",
+      "region": [
+        "chikugo",
+        "chikuzen",
+        "buzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keitai-01-iwai",
+      "articleTitle": "巻第十七・継体天皇21〜22年条（筑紫国造磐井の乱・糟屋屯倉）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keitai-01-iwai/"
+    },
+    {
+      "name": "糟屋屯倉（葛子献上地）",
+      "modern": "福岡県糟屋郡・福岡市東区周辺",
+      "lat": 33.62,
+      "lng": 130.46,
+      "radiusMeters": 4000,
+      "certainty": "有力説",
+      "note": "博多湾岸・立花山麓〜多々良川流域の候補範囲。大和王権の直轄拠点として設定されました。",
+      "region": [
+        "chikugo",
+        "chikuzen",
+        "buzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keitai-01-iwai",
+      "articleTitle": "巻第十七・継体天皇21〜22年条（筑紫国造磐井の乱・糟屋屯倉）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keitai-01-iwai/"
+    },
+    {
+      "name": "（参考）磐井の墓＝岩戸山古墳",
+      "modern": "福岡県八女市吉田（旧上妻県）",
+      "lat": 33.2266,
+      "lng": 130.5572,
+      "radiusMeters": 600,
+      "certainty": "有力説",
+      "note": "『日本書紀』本文には墓の記述はなく、『筑後国風土記』逸文の記載と考古学的知見から比定されています。",
+      "region": [
+        "chikugo",
+        "chikuzen",
+        "buzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keitai-01-iwai",
+      "articleTitle": "巻第十七・継体天皇21〜22年条（筑紫国造磐井の乱・糟屋屯倉）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keitai-01-iwai/"
+    },
+    {
+      "name": "（参考）豊前国上膳県（風土記の敗走先）",
+      "modern": "福岡県豊前市・上毛町周辺（求菩提山麓）",
+      "lat": 33.57,
+      "lng": 131.08,
+      "radiusMeters": 6000,
+      "certainty": "候補",
+      "note": "『筑後国風土記』逸文のみが伝える磐井の逃走・終焉地です。",
+      "region": [
+        "chikugo",
+        "chikuzen",
+        "buzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/keitai-01-iwai",
+      "articleTitle": "巻第十七・継体天皇21〜22年条（筑紫国造磐井の乱・糟屋屯倉）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keitai-01-iwai/"
     },
     {
       "name": "丹生郷・佐尉郷（方面）",
