@@ -159,6 +159,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="高来郡の景行天皇・神大野宿禰・山の神「高来津座」の関係図"
+  caption="対岸の長渚浜から島原半島の山を望んだ景行天皇、偵察の使者・神大野宿禰、および自ら出迎えた山の神の相関です。"
+  nodes={[
+    { id: 'tk-keiko', role: '王権', label: '景行天皇（長渚浜行宮）', sub: '肥後側から望んだ山が離れ島か陸続きかを調べさせる', group: 'court', tier: 0 },
+    { id: 'tk-ono', role: '王権の使者', label: '神大野宿禰（みわのおおの）', sub: '勅命を受けて高来郡へ渡り、山の神の出迎えを受ける', group: 'local', tier: 1 },
+    { id: 'tk-kami', role: '山の神', label: '高来津座（たかくつくら）', sub: '「この山の神」と名乗って使者を参迎（高来郡の由来）', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'tk-keiko', to: 'tk-ono', label: '山の様子を偵察命令' },
+    { from: 'tk-kami', to: 'tk-ono', label: '自ら迎え出て名乗る', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 峰湯泉条の「熱きこと余湯に異なり、冷水を和して沐浴す」「味酸し」「硫黄・白土」という記載は、8世紀初頭における雲仙の酸性硫黄泉の科学的に極めて正確な観察記録です。また「和松（にきまつ）」はゴヨウマツ等の食用種子をつけるマツ類を指すと考えられています。

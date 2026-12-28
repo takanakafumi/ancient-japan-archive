@@ -150,6 +150,23 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="筑後国号逸文：筑紫君・肥君の連合祭祀と甕依姫・荒神の関係図"
+  caption="筑前・筑後国境の峻岨な坂に居た「人命盡神」に対し、筑紫君と肥君が共同で占い、甕依姫を祝（はふり）に立てて和めた構造です。"
+  nodes={[
+    { id: 'cn-clans', role: '広域豪族連合', label: '筑紫君・肥君（共同で卜占）', sub: '国境を挟んだ二大豪族が協力し、祝を立てて災厄に対処', group: 'local', tier: 0 },
+    { id: 'cn-hime', role: '筑紫君らの祖・祝', label: '甕依姫（みかよりひめ）', sub: '祝に立てられ、国境の荒ぶる神を祭祀で和めた女性祭司', group: 'local', tier: 1 },
+    { id: 'cn-god', role: '国境の荒神', label: '人命盡神 → 筑紫神', sub: '往来の半ばを奪った荒神が、祭祀により守護する神へ転換', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'cn-clans', to: 'cn-hime', label: '共同卜占で祝に擁立' },
+    { from: 'cn-hime', to: 'cn-god', label: '祭祀によって鎮め和める', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 『古事記』国産み神話では筑紫国の別名を「白日別（しらひわけ）」としており、風土記逸文の「盡（つくし）」語源説とは別系統の伝承です。また『釈日本紀』巻五では本条の「二・三・四」の前に「一」として「地形が木兎（みみずく）に似る」説が置かれていますが、それは風土記ではなく別説として切り分けられています。

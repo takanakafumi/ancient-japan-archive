@@ -152,6 +152,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="杵島郡の景行天皇・八十女人・郡内湯泉の関係図"
+  caption="盤田杵村へ停泊して郡名を授けた景行天皇と、山頂に拠った女性の土蜘蛛集団「八十女人」の対比です。"
+  nodes={[
+    { id: 'ki-emperor', role: '王権', label: '景行天皇（御船の停泊）', sub: '杭穴の清水と島の出現により「杵島郡」と命名', group: 'court', tier: 0 },
+    { id: 'ki-women', role: '土蜘蛛（女性集団）', label: '八十女人（やそおみな）', sub: '郡東北の山頂に拠り、皇命を拒んで抗戦した多数の女性集団', group: 'conflict', tier: 1 },
+    { id: 'ki-spring', role: '地域の自然・風俗', label: '湯泉・嬢子山（歌垣）', sub: '東麓の湯泉（武雄温泉に比定）と男女が集う歌垣の伝承', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'ki-emperor', to: 'ki-women', label: '皇命への拒否・討伐', style: 'conflict' },
+    { from: 'ki-emperor', to: 'ki-spring', label: '杭穴の湧水と郡名起源', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 杵島郡の「郡西有湯泉」は、藤津郡の塩田川東辺の湯泉（嬉野温泉）、高来郡の峰湯泉（雲仙温泉）とともに、『肥前国風土記』に見える九州古代の温泉記録として知られます。

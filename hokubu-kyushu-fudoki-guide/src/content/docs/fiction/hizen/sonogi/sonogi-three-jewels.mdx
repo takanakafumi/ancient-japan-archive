@@ -30,6 +30,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -57,6 +58,28 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="具足玉——景行天皇・神代直・速来津姫・健津三間・篦簗の関係図"
+  caption="物語を読む前の背景整理（『肥前国風土記』彼杵郡「具足玉国」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-emperor', role: '王権', label: '景行天皇', sub: '三色の美玉を喜び「具足玉国」と名付ける', group: 'court', tier: 0 },
+    { id: 'f-naoshi', role: '天皇の使者', label: '神代直（くましろのあたい）', sub: '速来村から健村・川岸村をたどり三つの玉を収受', group: 'court', tier: 0 },
+    { id: 'f-hime', role: '速来村の女酋', label: '速来津姫（はやきつひめ）', sub: '弟・健津三間の秘蔵する玉のありかを証言', group: 'local', tier: 1 },
+    { id: 'f-mima', role: '健村の首長', label: '健津三間（たけつみま）', sub: '落石岑で捕縛され、二玉を差し出して篦簗の名を告げる', group: 'conflict', tier: 2 },
+    { id: 'f-noyana', role: '川岸村の首長', label: '篦簗（のやな）', sub: '第三の美玉を差し出し、赦免を得る', group: 'local', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-emperor', to: 'f-naoshi', label: '美玉探索へ派遣' },
+    { from: 'f-hime', to: 'f-naoshi', label: '弟の玉を証言' },
+    { from: 'f-naoshi', to: 'f-mima', label: '落石岑で追跡・捕縛', style: 'conflict' },
+    { from: 'f-mima', to: 'f-noyana', label: '美玉の所在を密告', style: 'dashed' },
+    { from: 'f-noyana', to: 'f-naoshi', label: '美玉を献上' },
+  ]}
 />
 
 <article class="fiction-prose">

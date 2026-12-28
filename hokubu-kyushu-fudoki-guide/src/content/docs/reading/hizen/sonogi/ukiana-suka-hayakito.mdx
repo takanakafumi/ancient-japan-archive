@@ -145,6 +145,24 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="彼杵郡後半：抗戦の浮穴沫媛と救助の欝比表麻呂（対比関係図）"
+  caption="同じ「土蜘蛛」と呼ばれながら、命を拒んで討たれた浮穴沫媛と、遭難船を救った欝比表麻呂が対照的に配置されています。"
+  nodes={[
+    { id: 'su-keiko', role: '王権（景行朝）', label: '景行天皇・神代直', sub: '宇佐浜行宮から未服従の村の煙を望み、討伐へ遣わす', group: 'court', tier: 0 },
+    { id: 'su-jingu', role: '王権（神功朝）', label: '気長足姫尊（御船団）', sub: '新羅出兵の途次に周賀郷へ停泊し、お供の船が遭難しかける', group: 'court', tier: 0 },
+    { id: 'su-ukiana', role: '抗戦土蜘蛛', label: '浮穴沫媛（うきあなわひめ）', sub: '皇命を拒み無礼であったとして誅殺（浮穴郷の由来）', group: 'conflict', tier: 1 },
+    { id: 'su-utsuhi', role: '救助土蜘蛛', label: '欝比表麻呂（うつひおまろ）', sub: '風で沈みかけたお供の船を救い上げる（救郷＝周賀郷の由来）', group: 'migrant', tier: 1 },
+  ]}
+  edges={[
+    { from: 'su-keiko', to: 'su-ukiana', label: '神代直を遣わし討伐', style: 'conflict' },
+    { from: 'su-utsuhi', to: 'su-jingu', label: '遭難船を救助・貢献' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 周賀郷条の「欝比表麻呂」のように、土蜘蛛が朝廷側の船を救助したことで「救郷」の名がついた例は、『肥前国風土記』において「土蜘蛛」が単なる悪役ではなく、卓越した航海・祭祀・地域の技を持つ在地の民として捉えられていた側面を物語ります。

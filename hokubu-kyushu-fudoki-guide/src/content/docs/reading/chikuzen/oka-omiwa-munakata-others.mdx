@@ -199,6 +199,25 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="筑前国・筑紫逸文群：王権・藤原宇合・大三輪神・胸肩大神の関係図"
+  caption="遠賀川河口の塢舸水門、大三輪神社の創祀伝承、宗像大神のご神体（玉）、および天平年間の西海道節度使・藤原宇合を並べた全体図です。"
+  nodes={[
+    { id: 'ok-court', role: '王権（伝承層）', label: '仲哀天皇・神功皇后', sub: '塢舸水門への航行と、大三輪神社・胸肩神への奉幣伝承', group: 'court', tier: 0 },
+    { id: 'ok-umakai', role: '奈良朝の官人', label: '藤原宇合（西海道節度使）', sub: '天平4年（732）着任。逸文断片に残る実在の律令防衛官', group: 'court', tier: 0 },
+    { id: 'ok-miwa', role: '遠征・祭祀神', label: '大三輪神（大己貴神社に比定）', sub: '神功皇后が新羅遠征の際に刀矛を奉ったとされる神', group: 'spirit', tier: 1 },
+    { id: 'ok-munakata', role: '海上守護神', label: '胸肩神（宗像大神）・玉', sub: '『釈日本紀』が「ご神体は玉」と伝える玄界灘の信仰拠点', group: 'spirit', tier: 1 },
+  ]}
+  edges={[
+    { from: 'ok-court', to: 'ok-miwa', label: '新羅出兵時に刀矛奉納', style: 'dashed' },
+    { from: 'ok-court', to: 'ok-munakata', label: '海上安全の祈願', style: 'dashed' },
+    { from: 'ok-umakai', to: 'ok-munakata', label: '8世紀西海道防衛の管轄圏', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 西海道節度使・藤原宇合条は、わずか数十文字の断片ながら「天平4年（732）に宇合が『前議の偏りを嫌い、当時の要を考えた』」という具体的な年紀・人名を含みます。このため、甲類・乙類とは別系統の平安期以降の撰述とする説（井上通泰『新考』）と、乙類（あるいは天平期編纂の筑前風土記序文・総記の一部）とみる説の両論が現在まで議論されています。

@@ -29,6 +29,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -56,6 +57,27 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="褶振峯——弟日姫子・大伴狭手彦・日下部君一族・蛇神の関係図"
+  caption="物語を読む前の背景整理（『肥前国風土記』松浦郡「鏡渡・褶振峯」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-court', role: '宣化朝朝廷', label: '武少広国押楯天皇', sub: '任那・百済救援のため大伴狭手彦を派遣', group: 'court', tier: 0 },
+    { id: 'f-satehiko', role: '中央将軍', label: '大伴狭手彦連', sub: '篠原村の弟日姫子に求婚・鏡を贈ったのち渡海', group: 'court', tier: 0 },
+    { id: 'f-otohi', role: '松浦の女性', label: '弟日姫子（日下部君祖）', sub: '褶振峯に登り領巾を振る。五日後の異変を麻糸でたどる', group: 'local', tier: 1 },
+    { id: 'f-kin', role: '在地親族', label: '従女・親族（日下部君一族）', sub: '異変を知って急ぎ峯へ駆けつけ遺骸を葬る', group: 'local', tier: 1 },
+    { id: 'f-snake', role: '山頂沼の霊異', label: '狭手彦に似た蛇神', sub: '夜ごとに通い、麻糸の先で正体を現す', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-court', to: 'f-satehiko', label: '渡海・救援を命じる' },
+    { from: 'f-satehiko', to: 'f-otohi', label: '求婚・鏡の贈与', style: 'dashed', bidirectional: true },
+    { from: 'f-otohi', to: 'f-kin', label: '従女が急報・葬送', style: 'dashed' },
+    { from: 'f-snake', to: 'f-otohi', label: '麻糸の追跡・異変', style: 'conflict', bidirectional: true },
+  ]}
 />
 
 <article class="fiction-prose">

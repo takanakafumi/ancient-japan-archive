@@ -155,6 +155,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="海部郡の景行天皇・白水郎（海人）・丹生郷の資源集団の関係図"
+  caption="豊後水道の航海・漁撈を担う白水郎（郡名由来）、赤土・朱と関わる丹生郷の人々、および巡幸する景行天皇の相関です。"
+  nodes={[
+    { id: 'am-keiko', role: '王権', label: '景行天皇（宮浦の停泊）', sub: '豊後水道沿岸を通り、郡名「海部」と佐尉郷・穂門郷に連なる', group: 'court', tier: 0 },
+    { id: 'am-ama', role: '沿岸の海民', label: '海辺の白水郎（あま／海部）', sub: '潜水・漁撈・航海を担う在地集団。郡名「海部」の由来', group: 'migrant', tier: 1 },
+    { id: 'am-nifu', role: '在地の資源集団', label: '丹生郷のむかしの人々', sub: '赤土・水銀朱（丹）の採取・利用と結びつく土地の民', group: 'local', tier: 1 },
+  ]}
+  edges={[
+    { from: 'am-keiko', to: 'am-ama', label: '宮浦停泊・海民の把握' },
+    { from: 'am-ama', to: 'am-nifu', label: '沿岸部での生業・交流', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 丹生郷条の「詄（あやまつ）」という文字は意味が通りにくく、近世以来「採」「取」「淘（よなぐ＝選り分ける）」などの誤写とみる校訂案が議論されてきました。一方、そのまま「朱沙と誤認した（あるいは朱沙を混ぜた）」と読む説もあり、底本の字面と意味解釈のあいだに幅があります。

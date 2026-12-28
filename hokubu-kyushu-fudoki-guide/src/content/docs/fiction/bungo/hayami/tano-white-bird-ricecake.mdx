@@ -29,6 +29,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -56,6 +57,23 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="田野——郡内の百姓・白鳥と化した餅・豊饒の田の関係図"
+  caption="物語を読む前の背景整理（『豊後国風土記』速見郡「田野」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-farmer', role: '奢った農耕民', label: '田野の百姓たち', sub: '豊かな田の富に奢り、餅を的にして弓で射てしまう', group: 'conflict', tier: 0 },
+    { id: 'f-bird', role: '飛び去った穀霊', label: '白鳥と化した餅', sub: '的にされた瞬間、白鳥となって南の空へ飛び去る', group: 'spirit', tier: 1 },
+    { id: 'f-field', role: '豊饒と荒廃', label: '田野の水田（後の荒野）', sub: '白鳥が去った直後から苗が枯れ、百姓も死に絶える', group: 'local', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-farmer', to: 'f-bird', label: '餅を的にして射る', style: 'conflict' },
+    { from: 'f-bird', to: 'f-field', label: '南へ飛去→田が荒廃', style: 'conflict' },
+  ]}
 />
 
 <article class="fiction-prose">

@@ -92,6 +92,37 @@ const targetLabel = mode === 'reading' ? '現代語訳' : '小説本文';
     const content = document.querySelector('.sl-markdown-content');
     if (!content) return [];
 
+    if (mode === 'fiction') {
+      const prose = content.querySelector('.fiction-prose');
+      if (prose) {
+        const text = extractSpeakableText(prose).trim();
+        const rawParts = text
+          .replace(/\r/g, '')
+          .split(/(?<=[。！？\n])/)
+          .map((s) => s.replace(/\s+/g, ' ').trim())
+          .filter((s) => s.length > 0);
+        const chunks: string[] = [];
+        for (const part of rawParts) {
+          if (part.length <= 160) {
+            chunks.push(part);
+          } else {
+            const sub = part.split(/(?<=、)/);
+            let buf = '';
+            for (const piece of sub) {
+              if ((buf + piece).length > 160 && buf) {
+                chunks.push(buf.trim());
+                buf = piece;
+              } else {
+                buf += piece;
+              }
+            }
+            if (buf.trim()) chunks.push(buf.trim());
+          }
+        }
+        return chunks;
+      }
+    }
+
     const collected: string[] = [];
     let inReadingSection = mode === 'fiction';
 

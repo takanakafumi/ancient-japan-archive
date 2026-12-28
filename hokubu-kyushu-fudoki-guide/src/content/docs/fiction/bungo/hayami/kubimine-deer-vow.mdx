@@ -29,6 +29,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -56,6 +57,23 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="頸峰——宅田の田主と苗を守った鹿の誓約関係図"
+  caption="物語を読む前の背景整理（『豊後国風土記』速見郡「頸峰」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-owner', role: '宅田の農耕民', label: '田主（たぬし）', sub: '苗を荒らした鹿を捕らえるが、人語を聞いて畏れ放免する', group: 'local', tier: 0 },
+    { id: 'f-deer', role: '誓約する鹿', label: '頸峰の鹿（くびみねのしか）', sub: '代々苗を食べぬと誓い、猪の害を免れさせると約束', group: 'spirit', tier: 1 },
+    { id: 'f-field', role: '守られた棚田', label: '宅田の苗（豊作）', sub: '誓約どおり鹿や猪に荒らされず実りを保つ', group: 'local', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-owner', to: 'f-deer', label: '捕縛→畏れて放免', style: 'dashed', bidirectional: true },
+    { from: 'f-deer', to: 'f-field', label: '苗を守る誓約を履行', style: 'dashed' },
+  ]}
 />
 
 <article class="fiction-prose">

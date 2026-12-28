@@ -168,6 +168,24 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="基肆山・長岡神社・酒殿泉をめぐる王権・占卜官・土地神の関係図"
+  caption="巡幸する景行天皇、随行の卜部殖坂、そして甲鎧を求めた土地神（酒殿泉）の相関です。"
+  nodes={[
+    { id: 'ky-emperor', role: '王権', label: '景行天皇（高羅行宮）', sub: '基肆山を「霧之国」と呼び、長岡神社へ甲鎧を奉納', group: 'court', tier: 0 },
+    { id: 'ky-urabe', role: '占卜職能者', label: '卜部殖坂（うらべのえさか）', sub: '甲鎧の発光を占い「此地の神が鎧を欲している」と解釈', group: 'local', tier: 1 },
+    { id: 'ky-god', role: '土地神・湧水', label: '酒殿泉の土地神（此地の神）', sub: '特定の神名は記されず、季節で濁り澄む泉と鎧奉納で祀られる', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'ky-emperor', to: 'ky-urabe', label: '発光現象の占いを命じる' },
+    { from: 'ky-urabe', to: 'ky-god', label: '神意（鎧の要求）を読み解く', style: 'dashed' },
+    { from: 'ky-emperor', to: 'ky-god', label: '甲鎧を奉納し鎮祀', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 長岡神社条の「其鎧貫緒、悉爛絶。但冑并甲板、今猶在也（緒は朽ちたが、冑と甲板は今もある）」という一文は、8世紀の風土記編纂当時、実際に古い鉄製・革製の武具（古墳時代〜飛鳥期の挂甲・短甲の類か）が神宝として社に伝えられていたことをうかがわせます。

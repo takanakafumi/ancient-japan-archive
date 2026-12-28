@@ -164,6 +164,24 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="速見郡後半：頸峰の鹿・田主と、田野の百姓・白鳥餅の対比関係図"
+  caption="約束を守り鹿を放免した宅田の田主（恵み）と、奢って餅を射た田野の百姓（没落）の対照構造です。"
+  nodes={[
+    { id: 'kt-tano', role: '農耕民（奢り）', label: '田野の百姓たち', sub: '豊かな田に奢り、餅を的にして射たため田が枯れ滅ぶ', group: 'conflict', tier: 0 },
+    { id: 'kt-bird', role: '穀霊・瑞祥の反転', label: '白鳥と化した餅', sub: '射られて白鳥となり南へ飛び去り、田の豊饒を奪う', group: 'spirit', tier: 1 },
+    { id: 'kt-owner', role: '農耕民（畏敬）', label: '宅田の田主（たぬし）', sub: '語る鹿に畏れを抱いて斬らず放免し、苗を守らせる', group: 'local', tier: 0 },
+    { id: 'kt-deer', role: '誓約する獣', label: '頸峰の鹿（くびみねのしか）', sub: '代々の子孫まで苗を食べぬと誓い、猪の害を免れさせる', group: 'spirit', tier: 1 },
+  ]}
+  edges={[
+    { from: 'kt-tano', to: 'kt-bird', label: '餅を射る→荒廃と没落', style: 'conflict' },
+    { from: 'kt-owner', to: 'kt-deer', label: '放免の恩→苗を守る誓約', style: 'dashed', bidirectional: true },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 「餅を的にして白鳥となり飛び去る」モチーフは、『山城国風土記』逸文の「伊奈利社（伏見稲荷大社）」（秦伊侶具が餅を的にすると白鳥となり山の峰に飛び去り、そこに稲が生えて伊奈利社となった）と極めて近い類話です。京都では神社の起源譚となる一方、豊後国田野では「百姓死絶・水田荒廃」という厳しい戒めの地名譚として結ばれています。

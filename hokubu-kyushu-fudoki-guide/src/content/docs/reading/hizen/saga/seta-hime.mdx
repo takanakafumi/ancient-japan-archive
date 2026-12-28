@@ -144,6 +144,25 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="世田姫（佐嘉川の石神）と海神・小魚・地域住民の関係図"
+  caption="川上の石神へ海のワニが小魚を率いて年ごとに遡上参詣し、人々が禁忌（捕食すれば死ぬ）として畏れた信仰構造です。"
+  nodes={[
+    { id: 'sh-seta', role: '川の石神', label: '世田姫（よたひめ）', sub: '佐嘉川上流に祀られる石神（後世の與止日女との同一視とは区別）', group: 'spirit', tier: 0 },
+    { id: 'sh-wani', role: '海神', label: '海神（鰐魚・わに）', sub: '毎年、有明海方面から流れに逆らって石神のもとへ参詣', group: 'migrant', tier: 1 },
+    { id: 'sh-fish', role: '随従する群れ', label: '海底の小魚（こざかな）', sub: '二、三日留まったのち海へ還る禁忌の存在', group: 'spirit', tier: 2 },
+    { id: 'sh-people', role: '佐嘉川の住民', label: '流域の人々（畏敬と禁忌）', sub: '魚を畏れれば災いなく、獲って食べれば死ぬと語り継ぐ', group: 'local', tier: 2 },
+  ]}
+  edges={[
+    { from: 'sh-wani', to: 'sh-seta', label: '毎歳、川を遡上し参詣', style: 'dashed' },
+    { from: 'sh-wani', to: 'sh-fish', label: '小魚の群れを率いる', style: 'dashed' },
+    { from: 'sh-people', to: 'sh-fish', label: '捕食の禁忌（畏敬）', style: 'conflict' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【後世伝承】** 文亀3年（1503年）の吉田兼倶『延喜式神名帳頭註』に引かれる逸文や與止日女神社の社伝では「與止姫神（別名：豊姫・淀姫）」と結び付けられますが、『肥前国風土記』現存本文にその名はありません。

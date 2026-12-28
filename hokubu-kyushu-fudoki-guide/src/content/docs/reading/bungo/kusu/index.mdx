@@ -109,6 +109,21 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="球珠郡の登場主体（洪樟樹と地域住民・後世の命名）"
+  caption="本条には特定の天皇・豪族は登場せず、村にそびえた巨大な樟（洪樟樹）そのものが郡名の由来とされます。"
+  nodes={[
+    { id: 'ks-tree', role: '土地の象徴', label: '洪樟樹（おおきなるくすのき）', sub: '昔、この村にあった巨大な樟樹。郡名「球珠」の直接の由来', group: 'spirit', tier: 0 },
+    { id: 'ks-village', role: '在地の村落', label: '球珠郡の住民・編纂時の伝承', sub: '特定の皇族巡幸に結び付けず、巨木の記憶だけで郡名を継承', group: 'local', tier: 1 },
+  ]}
+  edges={[
+    { from: 'ks-tree', to: 'ks-village', label: '「球珠郡」の名義として継承', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 肥前国の小城郡と同様に、球珠郡も郷・里・駅の数は記されつつ個別郷の本文が伝わっていません。現存『豊後国風土記』が抄略を経た伝本である可能性を示す箇所とされます。

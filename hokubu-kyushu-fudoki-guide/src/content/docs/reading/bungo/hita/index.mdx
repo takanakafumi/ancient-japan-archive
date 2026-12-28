@@ -167,6 +167,25 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="日田郡の景行天皇・久津媛・邑阿自（日下部君祖）・五馬媛の関係図"
+  caption="筑後から日田盆地へ入った景行天皇を迎える女神・久津媛、靫部の祖・邑阿自、五馬山の土蜘蛛・五馬媛の相関です。"
+  nodes={[
+    { id: 'ht-keiko', role: '王権', label: '景行天皇（生葉行宮より）', sub: '久津媛の出迎えを受け郡名を定め、石井・鏡坂・靫編を巡幸', group: 'court', tier: 0 },
+    { id: 'ht-hime', role: '日田の女神', label: '久津媛（ひさつひめ）', sub: '人の形に化して参迎し、国の消息を弁じ申す', group: 'spirit', tier: 1 },
+    { id: 'ht-oji', role: '日下部君の祖', label: '邑阿自（おほあじ）', sub: '靫編郷の祖系（肥前松浦と同祖系「日下部君」）', group: 'local', tier: 1 },
+    { id: 'ht-itsuma', role: '五馬山の土蜘蛛', label: '五馬媛（いつまひめ）', sub: '五馬山の名の由来。のちに678年の大地震と慍湯を併記', group: 'conflict', tier: 2 },
+  ]}
+  edges={[
+    { from: 'ht-hime', to: 'ht-keiko', label: '人の姿で参迎・奏上', style: 'dashed' },
+    { from: 'ht-keiko', to: 'ht-oji', label: '靫編郷・日下部君の定着' },
+    { from: 'ht-keiko', to: 'ht-itsuma', label: '五馬山周辺の地名由来', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 五馬山条の「天武天皇の戊寅年（678年）の大地震」は、『日本書紀』天武天皇7年12月条に見える「筑紫国で大地震があり、地が裂けて広さ二丈・長さ三千余丈におよんだ」という記録と年代・地域が一致する貴重な災害史料です。

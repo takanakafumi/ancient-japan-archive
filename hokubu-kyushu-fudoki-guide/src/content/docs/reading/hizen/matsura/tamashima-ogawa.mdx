@@ -130,6 +130,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="玉島小河の伝承に関わる気長足姫尊と地域男女の対比図"
+  caption="気長足姫尊（神功皇后）の釣り占いから、四月に「婦女だけがアユを釣れる」という松浦在地の習俗への連関です。"
+  nodes={[
+    { id: 'tm-queen', role: '王権（伝承層）', label: '気長足姫尊（神功皇后）', sub: '玉島小河で針と飯粒・裳の糸を用い年魚（アユ）を釣り「希見国」と発する', group: 'court', tier: 0 },
+    { id: 'tm-women', role: '地域の女性', label: '松浦の婦女（をみな）', sub: '四月になると針で年魚を釣ることができる在地の習俗の担い手', group: 'local', tier: 1 },
+    { id: 'tm-men', role: '地域の男性', label: '松浦の男夫（をとこ）', sub: '同じ針で釣っても一匹も釣れないと対比的に記録される', group: 'local', tier: 1 },
+  ]}
+  edges={[
+    { from: 'tm-queen', to: 'tm-women', label: '釣り占いの型を継承', style: 'dashed' },
+    { from: 'tm-women', to: 'tm-men', label: '釣果の対比（習俗）', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 「めづら（希見）」という音は、のちの「まつら（松浦）」へ音が転じたとするのが風土記の説明ですが、『魏志倭人伝』に見える「末盧（まつら）」との関係も含め、地名の本来の語源は風土記の由来説だけでは決まりません。
