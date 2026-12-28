@@ -1,0 +1,118 @@
+---
+title: 豊後国・速見郡（読む用：現代語訳・小説層）
+description: 『豊後国風土記』速見郡（はやみのこおり）の全7項（速津媛・赤湯泉・玖倍理湯井・柚富郷・柚富峰・頸峰・田野）と逸文補遺（『塵袋』自然之冰室）、小説層2編（創作）を辿れる入口ページです。
+draft: false
+type: index
+layer: reading
+county: hayami
+region: bungo
+sidebar:
+  label: 速見郡 入口
+  order: 0
+---
+
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<span class="archive-badge archive-badge--published">速見郡：全7項＋逸文補遺・小説層2編 公開中</span>
+
+『豊後国風土記』のなかでもとりわけ多彩な伝承と火山・温泉観察が凝縮されているのが、別府湾と由布岳を抱える<strong>速見郡（はやみのこおり）</strong>です。在地の女性首長・<strong>速津媛（はやつひめ）</strong>の奏上、現在の血の池地獄・鉄輪温泉に比定される<strong>赤湯泉（あかゆのいずみ）・玖倍理湯井（くべりゆのい）</strong>、夏も解けぬ氷室をもつ<strong>柚富峰（由布岳）</strong>に加え、命乞いをして苗を守ると誓った<strong>頸峰（くびのみね）の鹿</strong>、そして奢りから餅を的にして白鳥に逃げられ荒廃した<strong>田野（たの）</strong>まで、全7項を2ページに分けて収録しています。
+
+## 速見郡の読む用・小説層一覧
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">収録範囲</th>
+        <th scope="col">現代語訳層（読む用）</th>
+        <th scope="col">小説層（創作）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">前半：速津媛・赤湯泉・玖倍理湯井・柚富郷・柚富峰（＋逸文『塵袋』自然之冰室）</th>
+        <td><a href="/ancient-japan-archive/reading/bungo/hayami/hayatsuhime-and-hotsprings/">読む（全5項＋逸文補遺）</a></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row">後半：頸峰（鹿の誓い）・田野（白鳥になった餅）</th>
+        <td><a href="/ancient-japan-archive/reading/bungo/hayami/kubimine-and-tano/">読む（全2項）</a></td>
+        <td>
+          <a href="/ancient-japan-archive/fiction/bungo/hayami/tano-white-bird-ricecake/">『田野——白鳥になった餅』</a><br />
+          <a href="/ancient-japan-archive/fiction/bungo/hayami/kubimine-deer-vow/">『頸峰——苗を守った鹿の誓い』</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 速見郡の主な比定範囲（現代地図）
+
+<OsmLocationMap
+  id="map-bungo-hayami-hub"
+  title="速見郡（別府市・由布市湯布院〜庄内・飯田高原方面）の主な比定範囲"
+  caption="赤湯泉（血の池地獄）・玖倍理湯井（鉄輪温泉）から、柚富峰（由布岳）・柚富郷（湯布院）、頸峰・田野の候補地までを示します。"
+  center={[33.27, 131.38]}
+  zoom={10}
+  places={[
+    {
+      name: '赤湯泉（あかゆのいずみ）',
+      modern: '大分県別府市野田・血の池地獄周辺',
+      lat: 33.3274,
+      lng: 131.4782,
+      radiusMeters: 1500,
+      certainty: '確定',
+      note: '赤い泥が湧く「血の池地獄」に比定され、北側に竈門（かまど）の地名も残る。',
+    },
+    {
+      name: '玖倍理湯井（くべりゆのい）',
+      modern: '大分県別府市鉄輪温泉周辺',
+      lat: 33.3158,
+      lng: 131.4692,
+      radiusMeters: 1800,
+      certainty: '有力説',
+      note: '大声に驚いて湧き上がる「慍湯井（いかりゆのい）」。鉄輪の地獄群・間欠泉群と重なる。',
+    },
+    {
+      name: '柚富峰（ゆふのみね）',
+      modern: '大分県由布市・由布岳',
+      lat: 33.2808,
+      lng: 131.3926,
+      radiusMeters: 2500,
+      certainty: '確定',
+      note: '山頂の石室に夏も解けぬ氷があると記される。',
+    },
+    {
+      name: '柚富郷（ゆふのさと）',
+      modern: '大分県由布市湯布院町周辺',
+      lat: 33.2667,
+      lng: 131.3608,
+      radiusMeters: 3000,
+      certainty: '有力説',
+      note: '栲（こうぞ）の木が多く生え、木綿（ゆふ）を造った郷。',
+    },
+    {
+      name: '田野（たの／候補範囲）',
+      modern: '大分県九重町飯田高原〜由布市庄内方面',
+      lat: 33.175,
+      lng: 131.235,
+      radiusMeters: 4500,
+      certainty: '候補',
+      note: '「郡の西南の広大沃腴な野」として九重町田野（飯田高原）周辺が有力候補に挙げられる。',
+    },
+  ]}
+/>
+
+## 速見郡の構成図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『豊後国風土記』速見郡の構成（郷5・里13・駅2・烽1）"
+  caption="沿岸の首長伝承から、別府の温泉・由布岳の氷室・湯布院の木綿、そして内陸の鹿と白鳥餅の説話へと展開します。"
+  nodes={[
+    { id: 'h1', label: '速見郡（郷5・里13・駅2・烽1）', sub: '速津媛の奉迎と鼠磐窟・禰疑野の土蜘蛛五人の奏上', tone: 'primary' },
+    { id: 'h2', label: '火山・温泉・山岳帯（別府〜由布）', sub: '赤湯泉・玖倍理湯井・柚富郷・柚富峰（＋逸文『塵袋』自然之冰室）', tone: 'secondary' },
+    { id: 'h3', label: '農耕と戒めの説話（頸峰・田野）', sub: '苗を守ると誓った鹿（頸峰）／奢りの餅が白鳥となり荒廃（田野）', tone: 'accent' },
+  ]}
+/>

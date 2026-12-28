@@ -1,0 +1,184 @@
+---
+title: 豊後国・大分郡（碩田国・大分河・酒水）
+description: 『豊後国風土記』大分郡（おおきたのこおり）の全3項（景行天皇が「広大なるかな」と讃えた碩田国・大分河の年魚・痂癬を癒す酒水）を現代語訳・象徴解説・現代地図・階層図・原文対照で収録します。
+draft: false
+type: reading
+layer: reading
+county: oita
+region: bungo
+source_status: surviving_text
+source_ref: fudoki/bungo
+period:
+  - ancient
+tags:
+  - 読む用
+  - 大分郡
+  - 碩田国
+  - 大分河
+  - 酒水
+  - 豊後国府
+  - 景行天皇
+sources:
+  - bungo-fudoki
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/bungo/ama
+  - reading/bungo/hayami
+sidebar:
+  label: 大分郡（全3項）
+  order: 1
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/bungo"
+  readingSlug="reading/bungo/oita"
+  sourceLabel="豊後国 概要（原文層）"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<div class="reading-question">
+  <span class="reading-question__label">編集上の問い</span>
+  <p>現在の県名「大分（おおいた）」の原点となる大分郡（おおきたのこおり）は、豊後国内で最多の<strong>郷9・里25</strong>と、国内唯一の<strong>寺2（僧寺・尼寺＝国分寺・国分尼寺）</strong>を擁する政治・宗教の中枢でした。景行天皇が「広大なるかな、碩田国（おおきだのくに）と名付けよ」と嘆じた平地の広がりと、鮎の泳ぐ大分河・皮膚病を癒す酸味の湧水「酒水」が簡潔に記されます。</p>
+</div>
+
+<ArchiveFigure
+  src="/images/hizen/matsura-tamashima.webp"
+  alt="広い平野へ向かって流れる清流と山並み"
+  caption="久住方面から平野へ流れる大河をイメージした風景挿絵（既存河川挿絵を共用。特定の河川・場所を復元したものではありません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p><strong>【大分郡（おおきたのこおり）】</strong></p>
+  <p>郷（さと）が9か所（里25）、駅（うまや）が1か所、烽（とぶひ）が1か所、寺が2か所（一つは僧寺、一つは尼寺）ある。</p>
+  <p>むかし、纏向日代宮（まきむくのひしろのみや）の景行天皇（けいこうてんのう）が、豊前国（ぶぜんのくに）の京都行宮（みやこのかりみや）からこの郡へ行幸し、土地のかたちを遊覧して感嘆し、こう仰せになった。</p>
+  <blockquote class="reading-song">
+    「広大なことよ、この郡は。『碩田国（おおきだのくに／大きく広い田の国）』と名付けるのがよい」
+  </blockquote>
+  <p>（注記：碩田は「おおきだ」と読み、大分と同じである。）今「大分」と呼ぶのは、これがその由来である。</p>
+
+  <p><strong>【大分河（おおきだがわ）】</strong></p>
+  <p>郡の南にある。この川の源は、直入郡（なおりのこおり）の朽網之峰（くたみのみね／久住連山）から出て、東へ向かって流れ下り、この郡を通過して、ついに東の海（別府湾）へ注ぐ。そこで「大分川」と呼ぶ。（注記：年魚［あゆ］が多くいる。）</p>
+
+  <p><strong>【酒水（さかみず）】</strong></p>
+  <p>郡の西にある。この水の源は、郡の西にある柏野（かしわの）の岩の中から出て、南へ向かって流れ下る。その色は普通の水のようだが、味は少し酸味がある。これを用いると、痂癬（はたけ／皮膚のかさぶた・湿疹の類）を癒すことができる。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '景行天皇',
+      reading: 'けいこうてんのう',
+      symbol: 'crown',
+      symbolLabel: '広大な平野を「碩田国」と命名した行幸',
+      category: '記紀・伝承の人物',
+      note: '豊前国の京都行宮（現・福岡県行橋市・みやこ町方面に比定）から南下して大分平野を望んだという行程が描かれる。',
+    },
+    {
+      name: '僧寺・尼寺（国分二寺）',
+      reading: 'ほうしのてら・あまのてら',
+      symbol: 'tree',
+      symbolLabel: '豊後国府周辺に置かれた2か所の官寺',
+      category: '律令制度・宗教施設',
+      note: '豊後国総記にある「寺弐所（僧寺・尼寺）」が大分郡に集中していることは、同郡が国府所在地（古国府・国分）であった証左となる。',
+    },
+    {
+      name: '酒水の湧泉',
+      reading: 'さかみずのわきみず',
+      symbol: 'spring',
+      symbolLabel: '少し酸味があり痂癬（はたけ）を癒す鉱泉',
+      category: '自然・療養資源',
+      note: '火山帯に近接する大分郡西部の炭酸泉・酸性鉱泉の記憶を伝える実地観察の記録。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-bungo-oita"
+  title="大分郡（大分市中心部・古国府・大分川流域・野津原方面）の主な比定範囲"
+  caption="豊後国府・国分寺跡が位置する大分市古国府〜国分周辺、大分川流域、酒水の候補地とされる郡西（野津原・柏野方面）を示します。"
+  center={[33.2, 131.57]}
+  zoom={11}
+  places={[
+    {
+      name: '大分郡中枢（豊後国府・国分寺跡周辺）',
+      modern: '大分県大分市古国府・国分周辺',
+      lat: 33.222,
+      lng: 131.608,
+      radiusMeters: 3000,
+      certainty: '確定',
+      note: '豊後国分寺跡（史跡）や古国府の地名が残り、僧寺・尼寺の記載と合致する。',
+    },
+    {
+      name: '大分河（おおきだがわ）',
+      modern: '大分県・大分川（由布市〜大分市、別府湾へ流入）',
+      lat: 33.21,
+      lng: 131.585,
+      radiusMeters: 3500,
+      certainty: '確定',
+      note: '久住山系を水源とし、大分平野を貫流して別府湾（東海）に注ぐ一級河川。',
+    },
+    {
+      name: '酒水・柏野（候補地）',
+      modern: '大分県大分市野津原・由布市挾間〜庄内方面',
+      lat: 33.167,
+      lng: 131.533,
+      radiusMeters: 4000,
+      certainty: '候補',
+      note: '近世地誌『太宰管内志』などで野津原方面の川や鉱泉が候補とされるが、単一地点は確定していない。',
+    },
+  ]}
+/>
+
+## 土地の階層図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『豊後国風土記』大分郡の構成（郷9・里25・駅1・烽1・寺2）"
+  caption="豊後国最大の人口・行政規模と国分二寺を抱え、大河（大分河）と薬効ある湧水（酒水）が平野を潤す構造です。"
+  nodes={[
+    { id: 'o1', label: '大分郡（郷9・里25・駅1・烽1・寺2）', sub: '景行天皇の「碩田国（おおきだのくに）」命名・国府と国分二寺', tone: 'primary' },
+    { id: 'o2', label: '郡南：大分河（大分川）', sub: '直入郡朽網之峰から東流し別府湾へ・年魚（鮎）が豊富', tone: 'secondary' },
+    { id: 'o3', label: '郡西：酒水（柏野の岩中）', sub: '少し酸味があり、痂癬（皮膚病）を癒す湧水', tone: 'accent' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 冒頭に「寺弐所（一僧寺、一尼寺）」と記される点は、天平13年（741年）の国分寺建立の詔以降に書き加えられたか、あるいは成立時期そのものが天平後期以降に下る可能性を示す重要な手がかりとして、風土記成立論でたびたび論じられます。
+- **【研究知見】** 『日本書紀』景行天皇12年10月条でも「碩田国」の命名が語られますが、書紀では「地形広大亦麗」と記すのに対し、風土記では「広大哉、此郡也。宜名碩田国」と簡潔に収め、直後に大分河・酒水の地理情報を続けています。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（『豊後国風土記』大分郡全条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>大分郡。郷玖所（里二十五）、駅壱所、烽壱所、寺弐所（一僧寺、一尼寺）。昔者、纏向日代宮御宇天皇、従豊前国京都行宮、幸於此郡、遊覧地形、嘆曰、「広大哉、此郡也。宜名碩田国（碩田、謂大分）。」今謂大分、斯其縁也。</p>
+    <p>大分河（在郡南）。此河之源、出直入郡朽網之峰、指東下流、経過此郡、遂入東海。因曰大分川（年魚多在）。</p>
+    <p>酒水（在郡西）。此水之源、出郡西柏野之磐中、指南下流。其色如水、味小酸焉。用療痂癬（謂胖太氣）。</p>
+  </div>
+  <p><small>底本参照：冷泉家時雨亭文庫蔵『豊後国風土記』（永仁5年奥書本）、国書DB 書誌ID <code>100260191</code>、miko.org 翻刻（要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『豊後国風土記』大分郡全条（現存本文）
+- **比較史料**：『日本書紀』景行天皇12年条（碩田国の命名）
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。

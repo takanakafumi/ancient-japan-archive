@@ -1,0 +1,166 @@
+---
+title: 豊後国・国埼郡（国之埼・伊美郷）
+description: 『豊後国風土記』末尾を飾る国埼郡（くにさきのこおり）の全2項（周防国佐婆津から望んだ「国之埼」と、山谷深く険しい「国見村＝伊美郷」）を現代語訳・象徴解説・現代地図・階層図・原文対照で収録します。
+draft: false
+type: reading
+layer: reading
+county: kunisaki
+region: bungo
+source_status: surviving_text
+source_ref: fudoki/bungo
+period:
+  - ancient
+tags:
+  - 読む用
+  - 国埼郡
+  - 国東半島
+  - 伊美郷
+  - 国見村
+  - 景行天皇
+  - 周防国佐婆津
+sources:
+  - bungo-fudoki
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/bungo/hayami
+  - reading/bungo/sokki
+sidebar:
+  label: 国埼郡（全2項）
+  order: 1
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/bungo"
+  readingSlug="reading/bungo/kunisaki"
+  sourceLabel="豊後国 概要（原文層）"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<div class="reading-question">
+  <span class="reading-question__label">編集上の問い</span>
+  <p>『豊後国風土記』の最後を締めくくる国埼郡（くにさきのこおり）は、周防灘を隔てて山口県側（佐婆津）から望んだ<strong>「あれは国の埼（みさき）のようだ」</strong>という海上からのまなざしと、半島北端の<strong>「道遠く山谷深く、ようやく国を見ることができた」</strong>という伊美郷（国見村）の2条だけで構成されています。</p>
+</div>
+
+<ArchiveFigure
+  src="/images/top/northern-kyushu-landscape.webp"
+  alt="瀬戸内海・周防灘へ突き出す半島の遠景"
+  caption="海越しに半島の埼（みさき）を望むイメージ風景（既存広域風景挿絵を共用。特定の岬を復元したものではありません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p><strong>【国埼郡（くにさきのこおり）】</strong></p>
+  <p>郷（さと）が6か所（里16）ある。</p>
+  <p>むかし、纏向日代宮（まきむくのひしろのみや）の景行天皇（けいこうてんのう）の御船が、周防国（すおうのくに）の佐婆津（さばつ）を出発して海を渡ったとき、遥かにこの国を御覧になってこう仰せになった。</p>
+  <blockquote class="reading-song">
+    「あそこに見えているのは、どうやら国の埼（くにのさき／半島の突き出た岬）のようだ」
+  </blockquote>
+  <p>そこで「国埼郡」と呼ぶ。</p>
+
+  <p><strong>【伊美郷（いみのさと）】</strong></p>
+  <p>郡の北にある。同じ景行天皇がこの村にいらしたとき、こう仰せになった。</p>
+  <blockquote class="reading-song">
+    「この国は、道のりが遥かに遠く、山や谷が険しく深くて、行き来する人もまれだ。それでようやく国を見ることができたのだな」
+  </blockquote>
+  <p>そこで「国見村（くにみのむら）」と呼んだ。今「伊美郷（いみのさと）」と言うのは、それがなまったものである。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '景行天皇の御船',
+      reading: 'けいこうてんのうのみふね',
+      symbol: 'boat',
+      symbolLabel: '周防国佐婆津（防府方面）から渡海する船団',
+      category: '記紀・伝承の人物',
+      note: '速見郡条でも同じく周防国佐婆津からの渡海が語られており、周防灘を横断して国東半島・別府湾へ入る古代航路を反映する。',
+    },
+    {
+      name: '伊美郷の山谷と往還',
+      reading: 'いみのさとのさんこく',
+      symbol: 'stone',
+      symbolLabel: '両子山系が海に迫る険しい半島地形',
+      category: '地理・交通描写',
+      note: '放射状の谷が刻まれた国東半島北岸（旧・国見町伊美）の陸路の険しさと、海路との対比が端的に表れている。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-bungo-kunisaki"
+  title="国埼郡（大分県国東半島・国見町伊美周辺）の主な比定範囲"
+  caption="周防灘へ突き出す国東半島（国埼郡）と、半島北端の伊美郷（国東市国見町伊美）を示します。"
+  center={[33.62, 131.66]}
+  zoom={11}
+  places={[
+    {
+      name: '伊美郷（いみのさと／旧・国見村）',
+      modern: '大分県国東市国見町伊美周辺',
+      lat: 33.6833,
+      lng: 131.6,
+      radiusMeters: 3000,
+      certainty: '確定',
+      note: '伊美の地名および「国見」の町名がそのまま残り、周防灘に面する半島北岸の要地にあたる。',
+    },
+    {
+      name: '国埼郡中心部（国東半島）',
+      modern: '大分県国東市・豊後高田市周辺',
+      lat: 33.5633,
+      lng: 131.7322,
+      radiusMeters: 5000,
+      certainty: '有力説',
+      note: '両子山を中心に円形に海に突き出す地形は、周防灘（山口県防府・佐波川河口方面）から望むとまさに「国の埼」に見える。',
+    },
+  ]}
+/>
+
+## 土地の階層図
+
+<StructureDiagram
+  kind="route"
+  title="周防灘渡海から国東半島へ（『豊後国風土記』国埼郡の視線移動）"
+  caption="海上からの遠望（国之埼）と、半島北岸の険しい陸地への到着（国見村＝伊美郷）が対になっています。"
+  nodes={[
+    { id: 'k1', label: '周防国・佐婆津を出航', sub: '瀬戸内海西端・周防灘を南へ渡海', tone: 'primary' },
+    { id: 'k2', label: '海上からの遠望「国之埼」', sub: '国埼郡（郷6・里16）の郡名由来', tone: 'secondary' },
+    { id: 'k3', label: '郡北・伊美郷（国見村）', sub: '道遠く山谷深く、往還まれなる半島北岸', tone: 'accent' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 国埼郡には駅（うまや）や烽（とぶひ）の記載がありません。伊美郷条の「道路遙遠、山谷阻深、往還疏稀」という表現とも響き合い、官道の幹線から外れた半島地形の性格を伝えています。なお後代（奈良後期〜平安期）には宇佐八幡宮と結びついた六郷満山文化が花開きますが、風土記の段階ではその仏教文化はまだ記されていません。
+- **【研究知見】** 『和名類聚抄』には国埼郡に7郷（武蔵・来縄・国前・田染・阿岐・津守・伊美）が挙がりますが、津守郷は大分郡の誤入とされ、これを除くと風土記の「郷陸所（6か所）」と一致します。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（『豊後国風土記』国埼郡全条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>国埼郡。郷陸所（里一十六）。昔者、纏向日代宮御宇天皇御船、従周防国佐婆津発而度之、遙覧此国、敕曰、「彼所見者、若国之埼。」因曰国埼郡。</p>
+    <p>伊美郷（在郡北）。同天皇、在此村、敕曰、「此国、道路遙遠、山谷阻深、往還疏稀。乃得見国。」因曰国見村。今謂伊美郷、其訛也。</p>
+  </div>
+  <p><small>底本参照：冷泉家時雨亭文庫蔵『豊後国風土記』（永仁5年奥書本）、国書DB 書誌ID <code>100260191</code>、miko.org 翻刻（要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『豊後国風土記』国埼郡全条（現存本文）
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。
