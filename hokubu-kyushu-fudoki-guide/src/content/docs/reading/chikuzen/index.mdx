@@ -1,0 +1,143 @@
+---
+title: 筑前国 読む用（風土記逸文 全条一覧・引用元確認済）
+description: 『筑前国風土記』逸文および関連する『筑紫風土記』逸文を、引用元文献・引用文脈・甲類/乙類/存疑参考区分とともに収録した入口ページです。
+draft: false
+type: index
+layer: reading
+region: chikuzen
+sidebar:
+  label: 筑前国 読む用一覧
+  order: 0
+---
+
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<span class="archive-badge archive-badge--published">筑前国：完本なし・逸文全条（甲類・乙類・断片・参考存疑区分済）公開中</span>
+
+『筑前国風土記（ちくぜんのくにふどき）』は完本が失われており、鎌倉時代の『釈日本紀（しゃくにほんぎ）』や『万葉集註釈（まんようしゅうちゅうしゃく／仙覚抄）』、石清水八幡宮の記録類などに引用された<strong>逸文（いつぶん）</strong>として伝わります。
+
+筑前国の逸文は、行政単位に「郡」を用いる<strong>九州甲類</strong>（現存の肥前・豊後と同系統）と、「県」や漢詩文的修辞を用いる<strong>九州乙類</strong>（『筑紫風土記』とも総称）の両系統が並存し、同じ鎮懐石の伝承でも甲類『児饗野（こふの）』と乙類『子饗原・芋湄野（こふのはら・うみの）』を読み比べることができます。また、宗像大社の縁起類に引かれる「身形郡（西海道風土記）」など<strong>参考・存疑逸文</strong>は、確実な逸文とは明確に区分して掲載しています。
+
+## 筑前国逸文の収録一覧（引用元・系統区分つき）
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">地域・収録ページ</th>
+        <th scope="col">収録条文と系統区分</th>
+        <th scope="col">主な引用元文献</th>
+        <th scope="col">小説層（創作）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="/ancient-japan-archive/reading/chikuzen/kasuya-shika-kashii-umi/">糟屋郡・博多湾岸</a></th>
+        <td>資珂嶋［甲類］／瀰夫能泉［甲類］／哿襲宮［乙類・断片］／参考：うちあげはま［不明］</td>
+        <td>『釈日本紀』巻六・『八幡御託宣記』・『万葉集註釈』巻四</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="/ancient-japan-archive/reading/chikuzen/ito-itote-and-stones/">怡土郡（逸都県）</a></th>
+        <td>怡土郡（五十跡手）［甲類］／児饗野・児饗石［甲類］／子饗原・芋湄野［乙類・異伝比較］</td>
+        <td>『釈日本紀』巻十・巻十一</td>
+        <td><a href="/ancient-japan-archive/fiction/chikuzen/ito/itote-five-hundred-sakaki/">『引嶋の賢木——五十跡手の出迎え』</a></td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="/ancient-japan-archive/reading/chikuzen/oka-omiwa-munakata-others/">塢舸県・夜須・宗像・断片</a></th>
+        <td>塢舸水門・阿斛嶋・姿波嶋［乙類］／大三輪神社［甲類］／西海道節度使・藤原宇合［断片］／胸肩神躰［断片］＋存疑・参考：身形郡（宗像社記）・寄柏・長木綿短木綿</td>
+        <td>『万葉集註釈』巻一・二・五／『釈日本紀』巻七・十一・十二／『宗像社記』系</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 筑前国逸文の主な比定範囲（現代地図）
+
+<OsmLocationMap
+  id="map-chikuzen-hub"
+  title="『筑前国風土記』逸文の主な比定範囲（福岡県北西部）"
+  caption="西の糸島（怡土郡・児饗野）から、博多湾岸（志賀島・香椎宮・宇美）、内陸の筑前町（大三輪神社）、北の宗像・遠賀川河口〜洞海湾（塢舸水門）までを示します。"
+  center={[33.68, 130.45]}
+  zoom={9}
+  places={[
+    {
+      name: '怡土郡・児饗野（糸島市・二丈深江）',
+      modern: '福岡県糸島市前原〜二丈深江（鎮懐石八幡宮周辺）',
+      lat: 33.5099,
+      lng: 130.1344,
+      radiusMeters: 3500,
+      certainty: '確定',
+      note: '五十跡手の本拠・怡土郡と、鎮懐石伝承の地・深江子負原（鎮懐石八幡宮）。',
+    },
+    {
+      name: '資珂嶋（志賀島）',
+      modern: '福岡県福岡市東区志賀島',
+      lat: 33.6628,
+      lng: 130.3131,
+      radiusMeters: 2500,
+      certainty: '確定',
+      note: '海の中道（打昇浜）と砂州で連なる陸繋島。',
+    },
+    {
+      name: '哿襲宮（香椎宮）',
+      modern: '福岡県福岡市東区香椎',
+      lat: 33.6497,
+      lng: 130.4526,
+      radiusMeters: 2000,
+      certainty: '確定',
+      note: '筑紫国へ到る者がまず参拝する例であったと記される香椎宮。',
+    },
+    {
+      name: '瀰夫能泉・芋湄野（宇美）',
+      modern: '福岡県糟屋郡宇美町（宇美八幡宮周辺）',
+      lat: 33.5675,
+      lng: 130.5111,
+      radiusMeters: 2500,
+      certainty: '有力説',
+      note: '誉田天皇（応神天皇）降誕と産湯の泉の伝承地。',
+    },
+    {
+      name: '大三輪神社（大己貴神社）',
+      modern: '福岡県朝倉郡筑前町弥永（旧・夜須郡）',
+      lat: 33.4436,
+      lng: 130.5953,
+      radiusMeters: 2500,
+      certainty: '有力説',
+      note: '古くは大神（おおみわ）神社と呼ばれ、新羅出征の兵逃亡を鎮めた社に比定。',
+    },
+    {
+      name: '胸肩・身形郡（宗像大社）',
+      modern: '福岡県宗像市田島（辺津宮）〜大島・沖ノ島',
+      lat: 33.8312,
+      lng: 130.5142,
+      radiusMeters: 3500,
+      certainty: '確定',
+      note: '『釈日本紀』巻七の「胸肩神躰は玉」の断片および社記所引の三宮伝承に関わる。',
+    },
+    {
+      name: '塢舸水門・岫門（遠賀川河口〜洞海湾）',
+      modern: '福岡県遠賀郡芦屋町〜北九州市若松・洞海湾',
+      lat: 33.8939,
+      lng: 130.6639,
+      radiusMeters: 4500,
+      certainty: '有力説',
+      note: '遠賀川河口の港「岡の水門」と、洞海湾（くきのうみ）へ通じる水路。',
+    },
+  ]}
+/>
+
+## 筑前国逸文の系統と史料階層図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『筑前国風土記』逸文の系統と引用構造"
+  caption="完本がないため、中世注釈書・社記の引用文脈を通して「甲類」「乙類」「断片・参考存疑」を区別して読み解きます。"
+  nodes={[
+    { id: 'cz1', label: '九州甲類（筑前国風土記・郡表記）', sub: '資珂嶋・瀰夫能泉・怡土郡・児饗野・大三輪神社', tone: 'primary' },
+    { id: 'cz2', label: '九州乙類（筑紫風土記・県表記／漢文修辞）', sub: '哿襲宮・子饗原と芋湄野・塢舸県（水門と二島）', tone: 'secondary' },
+    { id: 'cz3', label: '断片・甲乙以外・存疑参考逸文', sub: '西海道節度使藤原宇合・胸肩神躰（玉）／参考：宗像社記「身形郡」・寄柏・長木綿短木綿', tone: 'accent' },
+  ]}
+/>
