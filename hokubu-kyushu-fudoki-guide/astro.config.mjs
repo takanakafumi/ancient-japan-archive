@@ -72,6 +72,14 @@ export default defineConfig({
               label: '小説層・創作（肥前国・松浦郡）',
               items: [{ autogenerate: { directory: 'fiction/hizen/matsura' } }],
             },
+            {
+              label: '現代語訳層（肥前国・佐嘉郡）',
+              items: [{ autogenerate: { directory: 'reading/hizen/saga' } }],
+            },
+            {
+              label: '小説層・創作（肥前国・佐嘉郡）',
+              items: [{ autogenerate: { directory: 'fiction/hizen/saga' } }],
+            },
           ],
         },
         {
