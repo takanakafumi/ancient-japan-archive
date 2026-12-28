@@ -65,6 +65,7 @@ export default defineConfig({
           label: '古事記（九州関係）',
           items: [
             { label: '古事記 案内（九州関係）', slug: 'kojiki' },
+            { label: '中巻・景行天皇段（倭建命・熊曾建）', slug: 'kojiki/keiko-01-yamatotakeru' },
             { label: '中巻・仲哀天皇段（神功皇后）', slug: 'kojiki/chuai-01-jingu' },
             { label: '下巻・継体天皇段（竺紫君石井）', slug: 'kojiki/keitai-01-iwai' },
           ],
@@ -73,6 +74,9 @@ export default defineConfig({
           label: '日本書紀（九州関係）',
           items: [
             { label: '日本書紀 案内（九州関係）', slug: 'nihon-shoki' },
+            { label: '巻第七・景行天皇12〜13年条（巡幸・土蜘蛛・熊襲）', slug: 'nihon-shoki/keiko-01-kyushu-early' },
+            { label: '巻第七・景行天皇17〜19年条（火国・御木巨樹・八女・的邑）', slug: 'nihon-shoki/keiko-02-kyushu-return' },
+            { label: '巻第七・景行天皇27〜28年条（日本武尊・川上梟帥）', slug: 'nihon-shoki/keiko-03-yamatotakeru' },
             { label: '巻第八・仲哀天皇紀（8年正月〜9年2月条）', slug: 'nihon-shoki/chuai-01-kyushu' },
             { label: '巻第九・神功皇后摂政前紀（9年2月〜12月条）', slug: 'nihon-shoki/jingu-01-expedition' },
             { label: '巻第十七・継体天皇21〜22年条（磐井の乱）', slug: 'nihon-shoki/keitai-01-iwai' },
@@ -86,6 +90,7 @@ export default defineConfig({
             { label: '2. 書き換えられた名乗り（五十跡手）', slug: 'fiction/crossover/itote-two-speeches' },
             { label: '3. 潮の引いた入江で（熊鰐）', slug: 'fiction/crossover/kumawani-water-gate' },
             { label: '4. 折られた石の腕（筑紫君磐井）', slug: 'fiction/crossover/iwai-unbroken-stone' },
+            { label: '5. 「土蜘蛛」と呼ぶ声（速津媛・景行巡幸）', slug: 'fiction/crossover/keiko-line-of-tsuchigumo' },
           ],
         },
         {
