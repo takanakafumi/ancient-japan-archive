@@ -1,0 +1,167 @@
+---
+title: 琴木岡（樟になった御琴）と宮処郷
+description: 『肥前国風土記』神埼郡の「琴木岡」「宮処郷」条。何もない平原に岡を築かせて宴を開き、地面に立てた御琴が巨大な樟の木へ姿を変えた不思議な伝承を現代語訳・地図・対立と転換の図・原文対照で収録します。
+draft: false
+type: reading
+layer: reading
+county: kanzaki
+region: hizen
+source_status: surviving_text
+source_ref: fudoki/hizen
+fiction_ref: fiction/hizen/kanzaki/kotoki-camphor-harp
+period:
+  - ancient
+tags:
+  - 読む用
+  - 神埼郡
+  - 琴木岡
+  - 宮処郷
+  - 樟
+  - 景行天皇
+sources:
+  - hizen-fudoki
+  - hizen-fudoki-saga-museum
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - fiction/hizen/kanzaki/kotoki-camphor-harp
+  - reading/hizen/kanzaki/mine-funaho-kamada
+sidebar:
+  label: 2. 琴木岡・宮処郷
+  order: 3
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/hizen"
+  readingSlug="reading/hizen/kanzaki/kotoki-and-miyako"
+  fictionSlug="fiction/hizen/kanzaki/kotoki-camphor-harp"
+  sourceLabel="肥前国 概要（原文層）"
+  readingLabel="現代語訳層（読む用）"
+  fictionLabel="小説層（創作）"
+/>
+
+<div class="reading-question">
+  <span class="reading-question__label">編集上の問い</span>
+  <p>「もとより岡のない平原」に、高さ二丈（約6m）・周囲五十丈（約150m）の岡を築かせ、宴のあとに立てた御琴が巨楠へ変わったと語られます。古墳の築造と巨木信仰が結びついたとも読める、印象的な短い伝承です。</p>
+</div>
+
+<ArchiveFigure
+  src="/images/hizen/saga-camphor.webp"
+  alt="霞む丘陵と穏やかな川辺に立つ巨楠の風景"
+  caption="平原の丘と巨楠をイメージした風景挿絵（肥前国の既存巨楠挿絵を共用。特定の場所・木を復元したものではありません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p><strong>【琴木岡（こときのおか）】</strong></p>
+  <p>高さ二丈（約6メートル）、周囲五十丈（約150メートル）。郡の南にある。</p>
+  <p>この土地は平らな原野で、もともと岡などなかった。大足彦天皇（おおたらしひこのすめらみこと／景行天皇）はこう仰せになった。</p>
+  <blockquote class="reading-song">
+    「この土地の地形には、どうしても岡がなければならない」
+  </blockquote>
+  <p>そこで家臣たちに命じ、この岡を築き造らせた。造り終えると岡に登って宴を開いて楽しみ、宴たけなわの興が尽きたあと、お使いになった御琴（みこと）を地面に立てられた。するとその琴が、たちまち一本の樟（くすのき／高さ五丈、周囲三丈）に姿を変えた。そこで「琴木岡」と呼ぶ。</p>
+
+  <p><strong>【宮処郷（みやこのさと）】</strong></p>
+  <p>郡の西南にある。同じ景行天皇が行幸したとき、この村に行宮（かりみや）を造りお迎えした。そこで「宮処郷」と呼ぶ。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '大足彦天皇（景行天皇）',
+      reading: 'おおたらしひこのすめらみこと',
+      symbol: 'harp',
+      symbolLabel: '宴のあとに地面へ立てた御琴',
+      category: '記紀・伝承の人物',
+      note: '平原の地形を見て築丘を命じ、宴の終わりに立てた琴が巨楠へ変じる奇跡の中心に置かれる。',
+    },
+    {
+      name: '群下（家臣・築造の人々）',
+      reading: 'まちぎみたち',
+      symbol: 'tree',
+      symbolLabel: '平原に築いた岡と高さ五丈の樟',
+      category: '築造を担った集団',
+      note: '勅命を受けて周囲五十丈もの岡を築いた人々。平野に立つ人工の墳丘（古墳など）の景観が伝承の背景にある可能性が議論される。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-kanzaki-kotoki"
+  title="琴木岡・宮処郷（神埼市南部〜西南）の比定候補"
+  caption="神埼郡南部の平原（神埼市神埼町〜千代田町方面）と西南部の参考範囲を示しています。琴木岡の実在地点は確定していません。"
+  center={[33.295, 130.365]}
+  zoom={12}
+  places={[
+    {
+      name: '琴木岡（比定候補）',
+      modern: '佐賀県神埼市南部（香椎神社付近ほか諸説）',
+      lat: 33.29,
+      lng: 130.375,
+      radiusMeters: 2200,
+      certainty: '候補',
+      note: '平野に築かれた「高二丈・周五十丈」の岡。古墳丘に由来する伝承とする説もあるが地点は確定ではない。',
+    },
+    {
+      name: '宮処郷（比定候補）',
+      modern: '佐賀県神埼市西南部〜佐賀市境付近',
+      lat: 33.295,
+      lng: 130.34,
+      radiusMeters: 2200,
+      certainty: '候補',
+      note: '郡西南の行宮伝承地。正確な郷域は確定していない。',
+    },
+  ]}
+/>
+
+## 対立と転換の図
+
+<StructureDiagram
+  kind="arc"
+  title="琴木岡の変容（平原 → 人工の岡 → 巨楠の聖地）"
+  caption="何もない平原が、築丘・宴・御琴の変容を経て象徴的な風景へ変わる流れを示します。"
+  nodes={[
+    { id: 'a1', label: '平原の景観', sub: 'もとより岡がない', tone: 'muted' },
+    { id: 'a2', label: '築丘の勅命', sub: '高二丈・周五十丈を築く', tone: 'secondary' },
+    { id: 'a3', label: '宴と御琴', sub: '宴の終わりに琴を豎てる', tone: 'primary' },
+    { id: 'a4', label: '巨楠への変化', sub: '高五丈・周三丈の樟へ', tone: 'accent' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 器の杖や琴が地面に根を下ろして大木になる「杖立て・琴立て伝説」は、『播磨国風土記』や各地の伝承にも類例があります。また、高さ二丈・周囲五十丈という具体的な寸法が記されている点は、実際に平野に存在した古墳や丘陵の計測印象に基づくものと考えられます。
+- **【独自考察・未確定】** 「琴木岡」に比定される候補地は神埼市周辺に複数語られますが、8世紀当時の岡や樟そのものを特定することはできません。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（神埼郡・琴木岡・宮処郷条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>琴木岡（高二丈、周五十丈。在郡南）。此地平原、元来無岡。大足彦天皇敕曰、「此地之形、必可有岡。」即令群下、起造此岡。造畢之時、登岡宴賞、興闌之後、豎其御琴、琴化為樟（高五丈、周三丈）。因曰琴木岡。</p>
+    <p>宮処郷（在郡西南）。同天皇、行幸之時、於此村奉造行宮。因曰宮処郷。</p>
+  </div>
+  <p><small>底本参照：寛政12年（1800）荒木田久老校刊本（国書DB 書誌ID <code>200017457</code>）、miko.org 翻刻および維基文庫「古風土記/肥前國風土記」（要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『肥前国風土記』神埼郡・琴木岡・宮処郷条（現存本文）
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。
+- **小説層への接続**：[『琴木岡——樟になった御琴』（創作）](/ancient-japan-archive/fiction/hizen/kanzaki/kotoki-camphor-harp/)
