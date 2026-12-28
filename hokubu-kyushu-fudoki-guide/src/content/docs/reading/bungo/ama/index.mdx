@@ -1,0 +1,179 @@
+---
+title: 豊後国・海部郡（白水郎・丹生郷・佐尉郷・穂門郷）
+description: 『豊後国風土記』海部郡（あまのこおり）の全4項（海辺の白水郎・朱沙の丹生郷・佐尉郷・最勝海藻の穂門郷）を現代語訳・象徴人物解説・現代地図・階層図・原文対照で収録します。
+draft: false
+type: reading
+layer: reading
+county: ama
+region: bungo
+source_status: surviving_text
+source_ref: fudoki/bungo
+period:
+  - ancient
+tags:
+  - 読む用
+  - 海部郡
+  - 白水郎
+  - 丹生郷
+  - 佐尉郷
+  - 穂門郷
+  - 最勝海藻
+  - 景行天皇
+sources:
+  - bungo-fudoki
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/bungo/ono
+  - reading/bungo/oita
+sidebar:
+  label: 海部郡（全4項）
+  order: 1
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/bungo"
+  readingSlug="reading/bungo/ama"
+  sourceLabel="豊後国 概要（原文層）"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<div class="reading-question">
+  <span class="reading-question__label">編集上の問い</span>
+  <p>豊後水道に面した海部郡（あまのこおり）は、冒頭で<strong>「この郡の百姓はみな海辺の白水郎（あま）である」</strong>と海民の土地であることを明言します。海底の長美な海藻（最勝海藻＝ほつめ）だけでなく、山の砂から朱沙（に＝辰砂・水銀朱）を採る丹生郷の記録も並び、海と鉱物資源が結びついた沿岸社会の姿が浮かびます。</p>
+</div>
+
+<ArchiveFigure
+  src="/images/reading/matsura-chika-islands.webp"
+  alt="多島海と澄んだ潮の沿岸風景"
+  caption="豊後水道沿岸と島の海をイメージした風景挿絵（既存多島海挿絵を共用。特定の海岸・島を復元したものではありません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p><strong>【海部郡（あまのこおり）】</strong></p>
+  <p>郷（さと）が4か所（里12）、駅（うまや）が1か所、烽（とぶひ）が2か所ある。</p>
+  <p>この郡の百姓（おおみたから／民）は、みな海辺の白水郎（あま／海民・漁民）である。そこで「海部郡」と呼ぶ。</p>
+
+  <p><strong>【丹生郷（にゅうのさと）】</strong></p>
+  <p>郡の西にある。むかしの人が、この山の砂を取って朱沙（に／辰砂・赤い鉱物顔料）を採るのに誤った（底本「詄」は「採」や「取」の誤写とする説もある）。そこで「丹生郷」と呼ぶ。</p>
+
+  <p><strong>【佐尉郷（さいのさと）】</strong></p>
+  <p>郡の東にある。この郷の旧名は「酒井（さかい）」であった。今「佐尉郷」と言うのは、それがなまったものである。</p>
+
+  <p><strong>【穂門郷（ほとのさと）】</strong></p>
+  <p>郡の南にある。むかし、纏向日代宮（まきむくのひしろのみや）の景行天皇（けいこうてんのう）の御船がこの瀬戸（門）に停泊したとき、海底に海藻（め）が多く生えていて、長く美しかった。すぐさま天皇はこう仰せになった。</p>
+  <blockquote class="reading-song">
+    「最勝海藻（ほつめ／最も優れた海藻）を取ってまいれ」
+  </blockquote>
+  <p>そしてそのまま天皇のお食事（御／みおし）として献上させられた。そこで「最勝海藻門（ほつめのと）」と呼んだ。今「穂門（ほと）」と言うのは、それがなまったものである。</p>
+</div>
+
+## 登場人物・集団の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '海辺の白水郎（海部）',
+      reading: 'うみべたのあま',
+      symbol: 'wave',
+      symbolLabel: '豊後水道の潮と海藻を生きる海民',
+      category: '地域集団・生業',
+      note: '『肥前国風土記』値嘉嶋の白水郎と同様、漁労・潜水・航海に長けた古代の海民集団を指す。',
+    },
+    {
+      name: '丹生郷のむかしの人々',
+      reading: 'にゅうのさとのひとびと',
+      symbol: 'stone',
+      symbolLabel: '山の砂に含まれる朱沙（辰砂）',
+      category: '地域集団・資源採取',
+      note: '「丹生（にう・にゅう）」は全国的に水銀朱（辰砂）や赤土の産地と結びつく古代地名として注目される。',
+    },
+    {
+      name: '景行天皇',
+      reading: 'けいこうてんのう',
+      symbol: 'boat',
+      symbolLabel: '穂門の瀬戸へ停泊した御船',
+      category: '記紀・伝承の人物',
+      note: '速見郡条にも「海部郡の宮浦に泊した」と見え、豊後水道沿岸が瀬戸内海航路の玄関口であったことを示す。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-bungo-ama"
+  title="海部郡（大分市東部・臼杵・津久見・佐伯方面）の主な比定範囲"
+  caption="丹生郷・佐尉郷（大分市坂ノ市・丹生・小佐井周辺）と、穂門郷（津久見湾沖の保戸島周辺）を示します。"
+  center={[33.17, 131.89]}
+  zoom={10}
+  places={[
+    {
+      name: '丹生郷・佐尉郷（方面）',
+      modern: '大分県大分市東部（丹生・坂ノ市・小佐井周辺）',
+      lat: 33.245,
+      lng: 131.78,
+      radiusMeters: 3500,
+      certainty: '有力説',
+      note: '現在も大分市東部に「丹生」「小佐井」の地名が残り、近隣には前方後円墳の亀塚古墳（海部の首長墓と目される）も所在する。',
+    },
+    {
+      name: '穂門郷（ほとのさと）',
+      modern: '大分県津久見市保戸島・四浦半島周辺',
+      lat: 33.1054,
+      lng: 132.0101,
+      radiusMeters: 3000,
+      certainty: '有力説',
+      note: '津久見湾口の保戸島（ほとじま）に地名が継承されているとする見方が有力。',
+    },
+  ]}
+/>
+
+## 土地の階層図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『豊後国風土記』海部郡の構成（郷4・里12・駅1・烽2）"
+  caption="海民（白水郎）の生業を基盤に、山の朱沙・内陸の酒井・海峡の海藻という3つの郷伝承が配置されます。"
+  nodes={[
+    { id: 'a1', label: '海部郡（郷4・里12・駅1・烽2）', sub: '郡民みな海辺の白水郎（あま）', tone: 'primary' },
+    { id: 'a2', label: '郡西・郡東：丹生郷・佐尉郷', sub: '山の朱沙（辰砂）伝承／旧名「酒井」からの転訛', tone: 'secondary' },
+    { id: 'a3', label: '郡南：穂門郷（最勝海藻門）', sub: '景行天皇の御船停泊と、海底の長美な最勝海藻（ほつめ）', tone: 'accent' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 丹生郷条の「詄（あやまつ）」という文字は意味が通りにくく、近世以来「採」「取」「淘（よなぐ＝選り分ける）」などの誤写とみる校訂案が議論されてきました。一方、そのまま「朱沙と誤認した（あるいは朱沙を混ぜた）」と読む説もあり、底本の字面と意味解釈のあいだに幅があります。
+- **【研究知見】** 海部郡の古代の範囲は現在の大分市東部（佐賀関・坂ノ市）から臼杵市・津久見市・佐伯市に至る広大な沿岸域を含み、2か所の烽（とぶひ）が置かれていたことからも、瀬戸内海・豊後水道の海上防衛・通信上の要地であったことがうかがえます。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（『豊後国風土記』海部郡全条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>海部郡。郷肆所（里一十二）、駅壱所、烽弐所。此郡百姓、並海辺白水郎也。因曰海部郡。</p>
+    <p>丹生郷（在郡西）。昔時之人、取此山沙、詄朱沙。因曰丹生郷。</p>
+    <p>佐尉郷（在郡東）。此郷旧名酒井。今謂佐尉郷者、訛也。</p>
+    <p>穂門郷（在郡南）。昔者、纏向日代宮御宇天皇、御船泊於此門、海底多生海藻而長美。即敕曰、「取最勝海藻（謂保都米）。」便令以進御。因曰最勝海藻門。今謂穂門者、訛也。</p>
+  </div>
+  <p><small>底本参照：冷泉家時雨亭文庫蔵『豊後国風土記』（永仁5年奥書本）、国書DB 書誌ID <code>100260191</code>、miko.org 翻刻（要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『豊後国風土記』海部郡全条（現存本文）
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。
