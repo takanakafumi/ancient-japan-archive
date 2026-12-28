@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const ARTICLE_TYPES = new Set([
+const SUMMARY_TYPES = new Set([
   'fudoki',
   'historical',
   'worship',
@@ -15,61 +15,65 @@ const ARTICLE_TYPES = new Set([
 const allDocs = await getCollection('docs');
 const allSources = await getCollection('sources');
 
-const articles = allDocs.filter(
-  (entry) => entry.data.type !== undefined && ARTICLE_TYPES.has(entry.data.type)
-);
+const publishedDocs = allDocs.filter((entry) => entry.data.draft !== true);
 
 const regions = [
   {
     key: 'hizen',
     label: '肥前国',
-    status: '本文現存（省略・脱落・伝本差に留意）',
+    status: '本文現存',
   },
   {
     key: 'bungo',
     label: '豊後国',
-    status: '本文現存（省略・脱落・伝本差に留意）',
+    status: '本文現存',
   },
   {
     key: 'chikuzen',
     label: '筑前国',
-    status: '完本なし・逸文が伝存',
+    status: '逸文伝存',
   },
   {
     key: 'chikugo',
     label: '筑後国',
-    status: '完本なし・逸文が伝存',
+    status: '逸文伝存',
   },
   {
     key: 'buzen',
     label: '豊前国',
-    status: '完本なし・逸文が伝存',
+    status: '逸文伝存',
   },
 ] as const;
 
 const rows = regions.map((r) => {
-  const regionArticles = articles.filter((e) => e.data.region === r.key);
-  const published = regionArticles.filter((e) => e.data.draft !== true).length;
-  const draft = regionArticles.filter((e) => e.data.draft === true).length;
+  const regionDocs = publishedDocs.filter((e) => e.data.region === r.key);
+  const summary = regionDocs.filter(
+    (e) => e.data.type !== undefined && SUMMARY_TYPES.has(e.data.type)
+  ).length;
+  const reading = regionDocs.filter((e) => e.data.type === 'reading').length;
+  const fiction = regionDocs.filter((e) => e.data.type === 'fiction').length;
+  const total = summary + reading + fiction;
   const verifiedSources = allSources.filter(
-    (s) =>
-      s.data.verification.status === 'verified' &&
-      s.id.includes(r.key)
+    (s) => s.data.verification.status === 'verified' && s.id.includes(r.key)
   ).length;
-  const totalRegionSources = allSources.filter((s) =>
-    s.id.includes(r.key)
-  ).length;
+  const totalRegionSources = allSources.filter((s) => s.id.includes(r.key)).length;
   return {
     ...r,
-    published,
-    draft,
+    summary,
+    reading,
+    fiction,
+    total,
     verifiedSources,
     totalRegionSources,
   };
 });
 
-const totalPublished = articles.filter((e) => e.data.draft !== true).length;
-const totalDraft = articles.filter((e) => e.data.draft === true).length;
+const totalSummary = publishedDocs.filter(
+  (e) => e.data.type !== undefined && SUMMARY_TYPES.has(e.data.type)
+).length;
+const totalReading = publishedDocs.filter((e) => e.data.type === 'reading').length;
+const totalFiction = publishedDocs.filter((e) => e.data.type === 'fiction').length;
+const totalAll = totalSummary + totalReading + totalFiction;
 const totalVerifiedSources = allSources.filter(
   (s) => s.data.verification.status === 'verified'
 ).length;
@@ -79,35 +83,61 @@ const totalVerifiedSources = allSources.filter(
   <table class="archive-status-table">
     <thead>
       <tr>
-        <th scope="col">国名</th>
-        <th scope="col">史料の残存状況</th>
-        <th scope="col">公開記事</th>
-        <th scope="col">執筆中（非公開）</th>
-        <th scope="col">確認済出典（国別登録）</th>
+        <th scope="col">国名（残存状況）</th>
+        <th scope="col">原文層（要約）</th>
+        <th scope="col">現代語訳層（読む用）</th>
+        <th scope="col">小説層（創作）</th>
+        <th scope="col">公開合計</th>
+        <th scope="col">確認済出典</th>
       </tr>
     </thead>
     <tbody>
       {rows.map((row) => (
         <tr>
           <th scope="row">
-            {row.published > 0 ? (
-              <a href={`${base}/fudoki/${row.key}/`}>{row.label}</a>
+            {row.total > 0 ? (
+              <a href={`${base}/${row.summary > 0 ? 'fudoki' : 'reading'}/${row.key}/`}>
+                {row.label}
+              </a>
             ) : (
               row.label
             )}
+            <span class="archive-status-sub">（{row.status}）</span>
           </th>
-          <td>{row.status}</td>
           <td>
             <span
               class:list={[
                 'archive-badge',
-                row.published > 0 ? 'archive-badge--published' : 'archive-badge--pending',
+                row.summary > 0 ? 'archive-badge--published' : 'archive-badge--pending',
               ]}
             >
-              {row.published}件
+              {row.summary}件
             </span>
           </td>
-          <td>{row.draft}件</td>
+          <td>
+            {row.reading > 0 ? (
+              <a
+                class="archive-badge archive-badge--published"
+                href={`${base}/reading/${row.key}/`}
+                style="text-decoration:none;"
+              >
+                {row.reading}件 →
+              </a>
+            ) : (
+              <span class="archive-badge archive-badge--pending">0件</span>
+            )}
+          </td>
+          <td>
+            <span
+              class:list={[
+                'archive-badge',
+                row.fiction > 0 ? 'archive-badge--fiction' : 'archive-badge--pending',
+              ]}
+            >
+              {row.fiction}件
+            </span>
+          </td>
+          <td><strong>{row.total}件</strong></td>
           <td>
             {row.verifiedSources} / {row.totalRegionSources}件
           </td>
@@ -116,10 +146,15 @@ const totalVerifiedSources = allSources.filter(
     </tbody>
     <tfoot>
       <tr>
-        <th scope="row">合計（関連資料含む）</th>
-        <td>五か国・比較史料・公的資料</td>
-        <td><strong>{totalPublished}件</strong></td>
-        <td>{totalDraft}件</td>
+        <th scope="row">合計（五か国・関連資料含む）</th>
+        <td><strong>{totalSummary}件</strong></td>
+        <td>
+          <strong>
+            <a href={`${base}/reading/`}>{totalReading}件</a>
+          </strong>
+        </td>
+        <td><strong>{totalFiction}件</strong></td>
+        <td><strong>{totalAll}件</strong></td>
         <td>
           <strong>
             <a href={`${base}/sources/`}>

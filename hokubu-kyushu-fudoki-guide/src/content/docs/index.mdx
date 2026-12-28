@@ -5,19 +5,23 @@ template: splash
 type: index
 hero:
   title: 北部九州 古代風土記案内
-  tagline: 風土記本文・逸文を入口として、筑前・筑後・豊前・豊後・肥前の古代地域社会を史料の根拠とあわせて読み解くデジタル地域史アーカイブです。
+  tagline: 風土記本文・逸文を入口として、筑前・筑後・豊前・豊後・肥前の古代地域社会を「原文層・現代語訳層・小説層」の三層で読み解くデジタル地域史アーカイブです。
   actions:
+    - text: 読む用（現代語訳・小説）へ
+      link: ./reading/
+      icon: open-book
     - text: 風土記と史料の読み方
       link: ./introduction/how-to-read-fudoki/
       icon: right-arrow
-    - text: 史料・参考文献台帳を見る
+      variant: secondary
+    - text: 史料・参考文献台帳
       link: ./sources/
-      icon: open-book
       variant: minimal
 ---
 
 import CategoryCards from '../../components/CategoryCards.astro';
 import ArchiveStatusSummary from '../../components/ArchiveStatusSummary.astro';
+import ReadingEntryCards from '../../components/ReadingEntryCards.astro';
 import ArchiveFigure from '../../components/ArchiveFigure.astro';
 
 <ArchiveFigure
@@ -33,11 +37,17 @@ import ArchiveFigure from '../../components/ArchiveFigure.astro';
 
 ## 現在の公開状況
 
-ビルド時点で公開されている記事数と確認済み出典数です。記事が0件のカテゴリは「準備中（記事0件）」と表示し、誤って空ページへ遷移しないようにしています。
+ビルド時点で公開されている記事数（<strong>原文層・要約記事</strong>／<strong>現代語訳層・読む用</strong>／<strong>小説層・創作</strong>）と確認済み出典数です。未着手の国・カテゴリは「準備中」と表示し、空ページへ誤って遷移しないようにしています。
 
 <ArchiveStatusSummary />
 
-## 五か国から探す
+## 読む用（現代語訳層）・小説層から読む
+
+風土記の原文に忠実な<strong>現代語訳層</strong>（初出読み仮名・象徴による人物解説・現代地図・構造図・原文対照つき）と、話として立つ条だけを重ねた<strong>小説層（創作）</strong>の入口です。完本のある肥前国・豊後国から順に、五か国全域へ展開しています（[読む用 総合案内を見る](./reading/)）。
+
+<ReadingEntryCards />
+
+## 五か国から探す（原文層・アーカイブ概要）
 
 対象地域は筑前・筑後・豊前・豊後・肥前の五か国です。国によって風土記の残存状況が異なるため、現存本文と逸文を区別して扱います。
 
@@ -56,6 +66,7 @@ import ArchiveFigure from '../../components/ArchiveFigure.astro';
 
 ## はじめにお読みください
 
+- [読む用（現代語訳・小説）総合案内](./reading/)：三層構成の読み方と五か国の展開状況
 - [風土記と史料の読み方](./introduction/how-to-read-fudoki/)：4つの情報区分（史料記述・研究知見・後世伝承・独自考察・未確定）の見方
 - [編集方針・史料取扱規程](./introduction/editorial-policy/)：史料批判の原則、著作権方針、AI利用規程
 - [史料・参考文献台帳](./sources/)：調査中・確認済みの出典一覧

@@ -18,7 +18,13 @@ export interface CharacterItem {
     | 'tree'
     | 'clay'
     | 'stone'
-    | 'fish';
+    | 'fish'
+    | 'flame'
+    | 'loom'
+    | 'armor'
+    | 'spring'
+    | 'bird'
+    | 'harp';
   symbolLabel: string;
   category: string;
   note: string;
@@ -47,6 +53,12 @@ const iconPaths: Record<CharacterItem['symbol'], string> = {
   clay: '<circle cx="9" cy="7.5" r="2" /><path d="M6.5 19v-5.5a2.5 2.5 0 0 1 5 0V19" /><path d="M14 19v-4h5v4M17 15v-3.5l2-1.5" /><path d="M5 19h15" />',
   stone: '<path d="M4 18l3-9 5-4 6 3 2 10H4z" /><path d="M8 13l3-2 3 2" />',
   fish: '<path d="M4 12c3.5-4.5 9-4.5 13 0-4 4.5-9.5 4.5-13 0z" /><path d="M17 12l4-3v6l-4-3z" /><circle cx="8.5" cy="11.5" r="0.8" />',
+  flame: '<path d="M12 3c2.5 3 5 5.5 5 9.5a5 5 0 0 1-10 0c0-2.2 1-4.2 2.5-5.8-.2 1.6.5 2.6 1.5 3.1.2-2.5.4-4.7 1-6.8z" />',
+  loom: '<path d="M4 19h16M6 19V6h12v13M9 6v13M12 6v13M15 6v13M4 11h16" />',
+  armor: '<path d="M12 3l6 3v5c0 4.5-2.6 8-6 10-3.4-2-6-5.5-6-10V6l6-3z" /><path d="M9 10h6M9 14h6" />',
+  spring: '<circle cx="12" cy="15" r="5" /><path d="M12 4v6M9.5 7.5L12 5l2.5 2.5M6 19h12" />',
+  bird: '<path d="M4 15c3-5 7-7 12-7l4 2-3 2c-1 4-5 6-10 6H4l2-3z" /><circle cx="15.5" cy="10" r="0.8" />',
+  harp: '<path d="M6 20V5c4 0 8 2 12 6v9H6z" /><path d="M10 6v14M13 8v12M16 10v10" />',
 };
 ---
 

@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const allDocs = await getCollection('docs');
+const publishedDocs = allDocs.filter((e) => e.data.draft !== true);
+
+const regionDefs = [
+  {
+    key: 'hizen',
+    title: '肥前国（本文現存）',
+    desc: '総記と全11郡の現代語訳・象徴人物解説・OSM地図・構造図・原文対照と小説層を郡単位で順次展開中。',
+  },
+  {
+    key: 'bungo',
+    title: '豊後国（本文現存）',
+    desc: '総記と全8郡（日田・球珠・直入・大野・海部・大分・速見・国埼）を肥前国に続いて順次展開予定。',
+  },
+  {
+    key: 'chikuzen',
+    title: '筑前国（逸文）',
+    desc: '『釈日本紀』『万葉集註釈』等に伝わる逸文を、引用元・引用文脈を確認のうえ収録予定。',
+  },
+  {
+    key: 'chikugo',
+    title: '筑後国（逸文）',
+    desc: '磐井の墓や国名由来など、引用元文献を確認した逸文を三層構成で展開予定。',
+  },
+  {
+    key: 'buzen',
+    title: '豊前国（逸文）',
+    desc: '田河郡鹿春郷（香春岳）をはじめ、引用元・異伝を確認した逸文を展開予定。',
+  },
+] as const;
+
+const regionCards = regionDefs.map((def) => {
+  const readingCount = publishedDocs.filter(
+    (e) => e.data.type === 'reading' && e.data.region === def.key
+  ).length;
+  const fictionCount = publishedDocs.filter(
+    (e) => e.data.type === 'fiction' && e.data.region === def.key
+  ).length;
+  const hasHub = publishedDocs.some((e) => e.id === `reading/${def.key}`);
+  return {
+    ...def,
+    readingCount,
+    fictionCount,
+    href: `${base}/reading/${def.key}/`,
+    active: hasHub && readingCount > 0,
+  };
+});
+
+const countyLabels: Record<string, string> = {
+  matsura: '肥前国・松浦郡',
+  saga: '肥前国・佐嘉郡',
+  kii: '肥前国・基肆郡',
+  yabu: '肥前国・養父郡',
+  mine: '肥前国・三根郡',
+  kanzaki: '肥前国・神埼郡',
+  ogi: '肥前国・小城郡',
+  kishima: '肥前国・杵島郡',
+  fujitsu: '肥前国・藤津郡',
+  sonogi: '肥前国・彼杵郡',
+  takaku: '肥前国・高来郡',
+};
+
+const fictionDocs = publishedDocs
+  .filter((e) => e.data.type === 'fiction')
+  .sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<div class="archive-grid">
+  {regionCards.map((card) =>
+    card.active ? (
+      <a class="archive-card" href={card.href}>
+        <div class="archive-card__head">
+          <p class="archive-card__title">{card.title}</p>
+          <span class="archive-badge archive-badge--published">
+            現代語訳 {card.readingCount}件・小説 {card.fictionCount}件
+          </span>
+        </div>
+        <p class="archive-card__desc">{card.desc}</p>
+      </a>
+    ) : (
+      <div class="archive-card archive-card--empty" aria-disabled="true">
+        <div class="archive-card__head">
+          <p class="archive-card__title">{card.title}</p>
+          <span class="archive-badge archive-badge--pending">準備中（順次執筆）</span>
+        </div>
+        <p class="archive-card__desc">{card.desc}</p>
+      </div>
+    )
+  )}
+</div>
+
+{fictionDocs.length > 0 && (
+  <div class="reading-fiction-shelf">
+    <h3>小説層（創作）ピックアップ（{fictionDocs.length}編公開中）</h3>
+    <p class="archive-card__meta" style="margin-bottom:0.75rem;">
+      話として立つ条だけを選んで情景・心理を補った創作読み物です。各ページから素材の現代語訳・原文へ戻れます。
+    </p>
+    <div class="archive-grid">
+      {fictionDocs.map((entry) => (
+        <a class="archive-card archive-card--compact" href={`${base}/${entry.id}/`}>
+          <div class="archive-card__head">
+            <p class="archive-card__title">
+              {entry.data.title.replace(/（小説層・創作）$/, '')}
+            </p>
+            <span class="archive-badge archive-badge--fiction">創作</span>
+          </div>
+          {entry.data.county && (
+            <p class="archive-card__meta">
+              {countyLabels[entry.data.county] ?? entry.data.county}
+            </p>
+          )}
+          {entry.data.description && (
+            <p class="archive-card__desc">{entry.data.description}</p>
+          )}
+        </a>
+      ))}
+    </div>
+  </div>
+)}

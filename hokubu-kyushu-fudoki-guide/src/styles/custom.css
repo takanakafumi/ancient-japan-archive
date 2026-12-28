@@ -901,6 +901,24 @@ a.layer-tab:focus-visible {
   margin-block: 1rem 1.4rem;
 }
 
+.archive-status-sub {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--sl-color-gray-2);
+  margin-inline-start: 0.25rem;
+}
+
+.reading-fiction-shelf {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--archive-border-muted);
+}
+
+.reading-fiction-shelf h3 {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+}
+
 @media (max-width: 520px) {
   .osm-map {
     height: 290px;
