@@ -162,6 +162,24 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
   ]}
 />
 
+<StructureDiagram
+  kind="org"
+  title="田河郡鹿春郷・鏡山をめぐる神・王権・在地社会・引用文献の関係図"
+  caption="新羅から渡来した鹿春神、神功皇后の鏡山祭祀、香春三岳の資源基盤、そして中世文献による逸文伝存の構図です。"
+  nodes={[
+    { id: 'kw-queen', role: '王権（伝承層）', label: '気長足姫尊（神功皇后）', sub: '田河郡鏡山で天神地祇を祀り、御鏡が石に化す伝承', group: 'court', tier: 0 },
+    { id: 'kw-god', role: '渡来神', label: '新羅国の神（鹿春神）', sub: '新羅より自ら渡来し、清河原村に鎮座', group: 'migrant', tier: 1 },
+    { id: 'kw-local', role: '在地・鉱物資源', label: '鹿春郷の民・香春三岳の銅と清流', sub: '年魚の棲む清流と三峰の銅・黄楊・龍骨を擁する地域社会', group: 'local', tier: 1 },
+    { id: 'kw-text', role: '中世引用文献', label: '『八幡宇佐宮御託宣集』・『万葉集註釈』', sub: '宇佐八幡信仰と歌学注釈の文脈で豊前逸文2条を後世へ伝存', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'kw-queen', to: 'kw-local', label: '鏡山での祭祀・地名起源', style: 'dashed' },
+    { from: 'kw-god', to: 'kw-local', label: '渡来定住・三峰の銅と守護', style: 'dashed', bidirectional: true },
+    { from: 'kw-god', to: 'kw-text', label: '宇佐縁起の文脈で引用', style: 'dashed' },
+    { from: 'kw-local', to: 'kw-text', label: '第二峯／第三峯の異同を記録', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 引用元間の異同（第二峯の銅 vs 第三峯の銅）および考古学・鉱山調査の知見（古代の採銅・長登銅山木簡との関係）や後世伝承（最澄の渡唐祈願・宇佐放生会神鏡）との区別については、[原文層「田河郡鹿春郷と香春岳」](/ancient-japan-archive/fudoki/buzen/kawara-go-and-mountain/)に詳述しています。

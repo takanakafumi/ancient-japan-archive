@@ -4,10 +4,10 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 61,
+    "articleCount": 62,
     "readingCount": 36,
     "fictionCount": 11,
-    "themeAndSourceCount": 14,
+    "themeAndSourceCount": 15,
     "placeCount": 99,
     "sourceCount": 16,
     "verifiedSourceCount": 16
@@ -586,6 +586,42 @@
         "chikuzen-fudoki-fragments",
         "chikugo-fudoki-fragments",
         "buzen-fudoki-fragments",
+        "fudoki-iwanami-1958",
+        "fudoki-shogakukan-1997"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null
+    },
+    {
+      "slug": "people/character-and-organization-map",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/people/character-and-organization-map/",
+      "title": "北部九州五か国 登場人物・氏族・組織の関係図",
+      "description": "肥前・豊後・筑前・筑後・豊前の風土記に登場する王権・中央氏族・県主・女酋・祝・土蜘蛛・海人・渡来勢力の組織構造と人物相関を3つの関係図で一望する。",
+      "type": "historical",
+      "layer": "source",
+      "region": "cross-regional",
+      "county": null,
+      "source_status": "multiple_sources",
+      "tags": [
+        "人物・氏族",
+        "人物関係図",
+        "組織図",
+        "王権",
+        "県主",
+        "女酋",
+        "土蜘蛛",
+        "海人",
+        "渡来系"
+      ],
+      "sources": [
+        "hizen-fudoki",
+        "bungo-fudoki",
+        "chikuzen-fudoki-fragments",
+        "chikugo-fudoki-fragments",
+        "buzen-fudoki-fragments",
+        "nihon-shoki",
+        "kojiki",
         "fudoki-iwanami-1958",
         "fudoki-shogakukan-1997"
       ],

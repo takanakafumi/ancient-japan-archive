@@ -186,6 +186,25 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+<StructureDiagram
+  kind="org"
+  title="値嘉嶋をめぐる王権・阿曇氏・海民首長・遣唐使の関係図"
+  caption="景行巡幸の使者である阿曇連百足と値嘉嶋の海民首長（大耳・垂耳）、さらに奈良時代の遣唐使航路までの組織的連関を示します。"
+  nodes={[
+    { id: 'ck-emperor', role: '王権', label: '景行天皇', sub: '志式島から海煙を望み、貢納を受け入れて「近島」と命名', group: 'court', tier: 0 },
+    { id: 'ck-azumi', role: '海人統括氏族', label: '阿曇連百足（あずみのむらじももたり）', sub: '勅命で西海を探索し、大耳・垂耳を捕縛・奏上', group: 'court', tier: 0 },
+    { id: 'ck-chiefs', role: '土蜘蛛・海民首長', label: '大耳・垂耳（おおみみ・たりみみ）', sub: '木の皮で鮑の見本を削り献上し、赦免と継続貢納を得る', group: 'migrant', tier: 1 },
+    { id: 'ck-ama', role: '離島の海民', label: '値嘉嶋の白水郎（あま）', sub: '騎射を好み隼人に似る容貌と独自言語をもつ海民集団', group: 'migrant', tier: 2 },
+    { id: 'ck-kentoshi', role: '奈良時代の外交使節', label: '遣唐使船団（相子田停・美彌良久埼）', sub: '値嘉嶋の港で風を待ち大陸へ渡海する律令国家の使節', group: 'court', tier: 2 },
+  ]}
+  edges={[
+    { from: 'ck-emperor', to: 'ck-azumi', label: '西海の島々を探索命令' },
+    { from: 'ck-azumi', to: 'ck-chiefs', label: '捕縛→鮑見本の献上で和解', bidirectional: true },
+    { from: 'ck-chiefs', to: 'ck-ama', label: '島の海産物貢納を統率' },
+    { from: 'ck-ama', to: 'ck-kentoshi', label: '西海航路・停泊地の基盤', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【史料記述】** 本条の前半は「景行天皇の時代」の物語ですが、後半には「遣唐使がこの港から渡海する」という奈良時代当時の現実の航路がそのまま記述されています。

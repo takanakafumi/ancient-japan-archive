@@ -158,6 +158,24 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
   ]}
 />
 
+<StructureDiagram
+  kind="org"
+  title="筑紫君磐井・継体朝官軍・上妻県在地社会の関係図"
+  caption="『筑後国風土記』逸文が伝える王権官軍と筑紫大豪族の対峙、別区（衙頭）に象徴される地域統治、および上妻県の記憶を示します。"
+  nodes={[
+    { id: 'iw-court', role: 'ヤマト王権（継体朝）', label: '雄大迹天皇（継体）の官軍', sub: '磐井を追討し、行方を見失った怒りから墓の石人・石馬を破壊', group: 'court', tier: 0 },
+    { id: 'iw-iwai', role: '筑紫の大豪族', label: '筑紫君磐井（いわい）', sub: '皇風に服さず生前に壮大な墓を造営。豊前国上膳県の南山で終焉', group: 'conflict', tier: 1 },
+    { id: 'iw-gatou', role: '地域裁判・統治象徴', label: '別区「衙頭（政所）」の石造物群', sub: '解部（裁判官）・偸人・石猪4頭など在地支配の秩序を石像化', group: 'local', tier: 2 },
+    { id: 'iw-local', role: '上妻県の古老・住民', label: '上妻県の在地社会（古老の伝承）', sub: '石造物破壊と地域の篤疾を結びつけて記憶・口承', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'iw-court', to: 'iw-iwai', label: '追討軍発向・単身敗走', style: 'conflict', bidirectional: true },
+    { from: 'iw-iwai', to: 'iw-gatou', label: '生前に墓と政庁像を造営' },
+    { from: 'iw-court', to: 'iw-gatou', label: '石人の手・石馬の頭を破壊', style: 'conflict' },
+    { from: 'iw-gatou', to: 'iw-local', label: '破壊の記憶と祟り・鎮魂伝承', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 岩戸山古墳の考古学的調査（森貞次郎ら）により、東北角の「別区」と石人・石馬・石盾・石靱などの石製品群が実在することが立証されています。詳細な史跡指定情報や『日本書紀』継体21年条との相違点は、[原文層「筑紫君磐井の墓（上妻県）」](/ancient-japan-archive/fudoki/chikugo/iwai-no-haka/)をご参照ください。

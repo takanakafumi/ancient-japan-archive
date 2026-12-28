@@ -120,3 +120,29 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
     { id: 'west', label: '有明海西岸〜半島（杵島・藤津・彼杵・高来）', sub: '歌垣の山・温泉・真珠の入江・島原半島', tone: 'accent' },
   ]}
 />
+
+## 肥前国の登場人物・組織関係図
+
+<StructureDiagram
+  kind="org"
+  title="『肥前国風土記』主要な登場人物・氏族・勢力の関係図"
+  caption="巡幸する王権・遣使、在地の県主・女酋・祭祀者、海民・渡来工人・抗戦土蜘蛛、および荒ぶる神の相関（全五か国版は「登場人物・氏族・組織の関係図」を参照）"
+  nodes={[
+    { id: 'hz-court', role: '王権・皇族', label: '景行天皇・日本武尊・来目皇子', sub: '肥前各地の巡幸・命名・新羅征討軍の編成', group: 'court', tier: 0 },
+    { id: 'hz-envoys', role: '遣使・将軍', label: '健緒組・阿曇連百足・大伴狭手彦', sub: '肥君の祖／値嘉嶋の巡察／任那・新羅派遣', group: 'court', tier: 0 },
+    { id: 'hz-local', role: '県主・在地祭祀', label: '大荒田・珂是古・速来津姫', sub: '佐嘉県主祖／宗像郡の祭祀者／彼杵の案内女酋', group: 'local', tier: 1 },
+    { id: 'hz-women', role: '賢女・松浦の女', label: '大山田女・狭山田女／弟日姫子', sub: '土人形馬形の進言者／狭手彦を見送る褶振峯の主人公', group: 'local', tier: 1 },
+    { id: 'hz-migrant', role: '海民・渡来工人', label: '大耳・垂耳（値嘉嶋）／忍海漢人（三根）', sub: '木の皮の鮑見本を献上／兵器製造の渡来集団', group: 'migrant', tier: 2 },
+    { id: 'hz-rebel', role: '抗戦土蜘蛛', label: '浮穴沫媛・小城／杵島／藤津の土蜘蛛', sub: '皇命に逆らい堡に拠って討伐された在地勢力', group: 'conflict', tier: 2 },
+    { id: 'hz-god', role: '荒神・石神', label: '佐嘉川荒神・世田姫・姫社織女神', sub: '往来の災厄から祭祀によって和ぎへ転じた神々', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'hz-court', to: 'hz-envoys', label: '巡察・派遣を命じる' },
+    { from: 'hz-local', to: 'hz-court', label: '土地・玉の所在を奏上' },
+    { from: 'hz-court', to: 'hz-rebel', label: '堡・拠点を討伐', style: 'conflict' },
+    { from: 'hz-envoys', to: 'hz-migrant', label: '値嘉嶋探索・鮑貢納' },
+    { from: 'hz-envoys', to: 'hz-women', label: '狭手彦と弟日姫子の離別', style: 'dashed', bidirectional: true },
+    { from: 'hz-local', to: 'hz-god', label: '卜占・幡と社で鎮祭', style: 'dashed' },
+    { from: 'hz-women', to: 'hz-god', label: '下田の土で人形馬形', style: 'dashed' },
+  ]}
+/>

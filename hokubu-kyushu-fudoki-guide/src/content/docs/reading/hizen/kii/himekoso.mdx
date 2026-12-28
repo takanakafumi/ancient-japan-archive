@@ -133,23 +133,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
-## 人物関係図
+## 人物・組織の関係図
 
 <StructureDiagram
-  kind="relations"
-  title="姫社郷の荒神鎮祭と織女神の発見"
-  caption="占いで宗像の珂是古が指名され、風を飛ぶ幡と夢の織機を経て荒神が織女神として祀られる流れを示します。"
+  kind="org"
+  title="姫社郷の荒神鎮祭・宗像氏圏と織女神の関係図"
+  caption="筑前国宗像郡の珂是古が占いで指名され、御原郡から山道川辺へ至る幡と夢の織機を経て荒神が姫社として祀られる関係です。"
   nodes={[
-    { id: 'arami', label: '山道川西の荒神', sub: '往来の人の半ばを殺害', tone: 'muted' },
-    { id: 'kazeko', label: '珂是古（宗像郡）', sub: '占いで祭祀者に指名', tone: 'primary' },
-    { id: 'banner', label: '風を飛ぶ幡', sub: '御原郡→山道川辺へ着地', tone: 'secondary' },
-    { id: 'orihime', label: '織女神（夢の織機）', sub: '臥機・絡垛が舞い正体顕現', tone: 'accent' },
+    { id: 'kazeko', role: '宗像郡の祭祀者', label: '珂是古（かぜこ）', sub: '筑前国宗像郡の人。占いで祭祀者に指名され社を建てる', group: 'local', tier: 0 },
+    { id: 'banner', role: '神意の媒体', label: '風を飛ぶ幡（はた）', sub: '御原郡姫社から飛び、山道川辺に着地して祭場を示す', group: 'migrant', tier: 1 },
+    { id: 'orihime', role: '顕現した神', label: '織女神（夢の臥機・絡桛）', sub: '夢の中で機織り具が自ら舞い、神の正体を顕す', group: 'spirit', tier: 1 },
+    { id: 'arami', role: '街道の荒神', label: '山道川西の荒ぶる神', sub: '往来者の過半を殺していたが、姫社創建により鎮まる', group: 'conflict', tier: 2 },
   ]}
   edges={[
-    { from: 'arami', to: 'kazeko', label: '祭祀を要求（占い）' },
     { from: 'kazeko', to: 'banner', label: '祈り風へ放つ' },
-    { from: 'banner', to: 'orihime', label: '鎮座地を示す' },
-    { from: 'orihime', to: 'arami', label: '社を建て鎮まる' },
+    { from: 'kazeko', to: 'orihime', label: '夢告を受け社を建立', style: 'dashed' },
+    { from: 'banner', to: 'orihime', label: '鎮座地を指し示す', style: 'dashed' },
+    { from: 'orihime', to: 'arami', label: '同一神格の和ぎへ転換', style: 'dashed' },
   ]}
 />
 

@@ -141,3 +141,26 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
     { id: 'cz3', label: '断片・甲乙以外・存疑参考逸文', sub: '西海道節度使藤原宇合・胸肩神躰（玉）／参考：宗像社記「身形郡」・寄柏・長木綿短木綿', tone: 'accent' },
   ]}
 />
+
+## 筑前国の登場人物・組織関係図
+
+<StructureDiagram
+  kind="org"
+  title="『筑前国風土記』逸文 主要登場人物・氏族・神々の関係図"
+  caption="仲哀天皇・神功皇后の筑紫来航、怡土県主の祖・五十跡手と日桙系譜、博多湾の海人、宗像・大三輪の神々、奈良時代の西海道節度使の相関"
+  nodes={[
+    { id: 'cz-court', role: '王権（伝承層）', label: '仲哀天皇・神功皇后', sub: '哿襲宮・塢舸水門・児饗野（鎮懐石）の物語主体', group: 'court', tier: 0 },
+    { id: 'cz-umakai', role: '律令官人（奈良）', label: '藤原宇合（西海道節度使）', sub: '天平年間の九州防衛・軍制整備（『万葉集』・逸文断片）', group: 'court', tier: 0 },
+    { id: 'cz-itote', role: '怡土県主の祖', label: '五十跡手（いとて）', sub: '引嶋で榊に八尺瓊・白銅鏡・十握剣を掛け参迎', group: 'local', tier: 1 },
+    { id: 'cz-ama', role: '博多湾の海人', label: '資珂嶋（志賀島）の白水郎', sub: '博多湾口の航海・漁撈・塩焼きを担う海民集団', group: 'migrant', tier: 1 },
+    { id: 'cz-hiboko', role: '渡来始祖伝承', label: '高麗国意呂山の日桙', sub: '五十跡手が自ら「苗裔（子孫）」と名乗る渡来始祖', group: 'migrant', tier: 2 },
+    { id: 'cz-gods', role: '海上・遠征神', label: '胸肩三女神・大三輪神', sub: '宗像の神躰（玉）の降臨／新羅出兵時の祈願対象', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'cz-itote', to: 'cz-court', label: '引嶋で三種宝物を献上・帰順' },
+    { from: 'cz-hiboko', to: 'cz-itote', label: '苗裔（渡来系譜）の伝承', style: 'dashed' },
+    { from: 'cz-court', to: 'cz-ama', label: '資珂嶋・博多湾航路の案内' },
+    { from: 'cz-court', to: 'cz-gods', label: '出兵祈願・鎮懐石の霊威', style: 'dashed' },
+    { from: 'cz-umakai', to: 'cz-ama', label: '8世紀西海道防衛の管轄圏', style: 'dashed' },
+  ]}
+/>

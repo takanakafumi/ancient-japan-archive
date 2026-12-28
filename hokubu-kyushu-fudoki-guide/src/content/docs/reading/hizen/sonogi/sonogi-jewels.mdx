@@ -153,22 +153,24 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
-## 人物関係図
+## 人物・組織の関係図
 
 <StructureDiagram
-  kind="relations"
-  title="三色の美玉をめぐる追跡と献上の構図"
-  caption="速来津姫の証言から健津三間・篦簗へと連鎖し、最終的に神代直が三色の玉を献上する流れを示します。"
+  kind="org"
+  title="彼杵郡「具足玉国」をめぐる王権使者と在地首長らの関係図"
+  caption="速来津姫の証言から使者・神代直による追跡、健津三間・篦簗からの三色の美玉献上へ至る構図です。"
   nodes={[
-    { id: 'hime', label: '速来津姫（速来村）', sub: '弟の美玉の存在を告げる', tone: 'secondary' },
-    { id: 'naoshi', label: '神代直（天皇の使者）', sub: '追跡・捕縛し三玉を献上', tone: 'primary' },
-    { id: 'mima', label: '健津三間（健村の里）', sub: '木蓮子玉と白珠を献上', tone: 'accent' },
-    { id: 'noyana', label: '篦簗（川岸の村）', sub: '秘蔵の美玉を献上', tone: 'muted' },
+    { id: 'emperor', role: '王権', label: '景行天皇', sub: '三色の美玉を嘉賞し「具足玉国」と命名', group: 'court', tier: 0 },
+    { id: 'naoshi', role: '天皇の使者', label: '神代直（くましろのあたい）', sub: '速来村へ遣わされ、健津三間・篦簗を追跡して玉を収受', group: 'court', tier: 0 },
+    { id: 'hime', role: '速来村の女酋', label: '速来津姫（はやきつひめ）', sub: '弟・健津三間の秘蔵する美玉の存在を証言', group: 'local', tier: 1 },
+    { id: 'mima', role: '健村の首長', label: '健津三間（たけつみま）', sub: '落石岑で捕縛され、木蓮子玉と白珠を献上し篦簗を告げる', group: 'conflict', tier: 2 },
+    { id: 'noyana', role: '川岸村の首長', label: '篦簗（のやな）', sub: '秘蔵していた美玉を献上して赦免を得る', group: 'local', tier: 2 },
   ]}
   edges={[
+    { from: 'emperor', to: 'naoshi', label: '美玉探索を派遣' },
     { from: 'hime', to: 'naoshi', label: '弟の玉を証言' },
-    { from: 'naoshi', to: 'mima', label: '落石岑で捕縛' },
-    { from: 'mima', to: 'noyana', label: 'さらなる玉を密告' },
+    { from: 'naoshi', to: 'mima', label: '落石岑で追跡・捕縛', style: 'conflict' },
+    { from: 'mima', to: 'noyana', label: '第三の玉を密告', style: 'dashed' },
     { from: 'noyana', to: 'naoshi', label: '美玉を献上' },
   ]}
 />
