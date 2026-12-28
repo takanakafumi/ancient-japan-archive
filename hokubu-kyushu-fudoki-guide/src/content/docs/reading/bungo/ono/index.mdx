@@ -137,6 +137,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="大野郡：抗戦土蜘蛛の討伐と、歓待する土蜘蛛（二面性の関係図）"
+  caption="同じ大野郡の中で、海石榴市・血田で激しく討たれた鼠石窟の土蜘蛛と、狩りで天皇をもてなした小竹鹿奥・小竹鹿臣が対照的に描かれます。"
+  nodes={[
+    { id: 'on-keiko', role: '王権', label: '景行天皇（討伐軍）', sub: '椿の椎で土蜘蛛を討伐したのち、網磯野で狩りの歓待を受ける', group: 'court', tier: 0 },
+    { id: 'on-nezumi', role: '抗戦土蜘蛛', label: '鼠石窟の土蜘蛛（青・白ら）', sub: '海石榴市・血田で皇軍と激戦の末に討たれた勢力', group: 'conflict', tier: 1 },
+    { id: 'on-sasa', role: '帰順・奉仕の土蜘蛛', label: '小竹鹿奥・小竹鹿臣', sub: '同じ土蜘蛛と呼ばれながら、天皇の食事のため狩りを行い歓待', group: 'local', tier: 1 },
+  ]}
+  edges={[
+    { from: 'on-keiko', to: 'on-nezumi', label: '海石榴の椎で激戦・討伐', style: 'conflict' },
+    { from: 'on-sasa', to: 'on-keiko', label: '網磯野で狩猟・歓待奉仕' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 「海石榴市・血田」は、『日本書紀』景行天皇12年10月条の「海石榴樹を採りて椎を作り、兵となして鼠石窟の土蜘蛛を討つ」という記事と直接重なります。一方、直後の「網磯野」では土蜘蛛が天皇のために狩りを奉仕しており、同じ郡の中で「抗う土蜘蛛」と「仕える土蜘蛛」が並んでいます。

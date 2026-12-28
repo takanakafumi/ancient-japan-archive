@@ -147,6 +147,24 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="豊後国総記「豊国」をめぐる景行天皇・菟名手・白鳥の瑞祥関係図"
+  caption="豊国治定のために下向した豊国直の祖・菟名手と、餅・芋草へ変じた白鳥の瑞祥、および分国（豊前・豊後）の関係です。"
+  nodes={[
+    { id: 'bs-keiko', role: '王権', label: '大足彦天皇（景行）', sub: '菟名手を派遣し、瑞祥の報告を受け「豊国」と命名・賜姓', group: 'court', tier: 0 },
+    { id: 'bs-unate', role: '豊国直らの祖', label: '菟名手（うなて）', sub: '中臣村で朝に飛来した白鳥の奇瑞を見届け、都へ奏上', group: 'local', tier: 1 },
+    { id: 'bs-bird', role: '豊饒の瑞祥', label: '白鳥→餅→数千株の芋草', sub: '冬も枯れず繁茂する芋草が「豊国」の由来となる', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'bs-keiko', to: 'bs-unate', label: '豊国の治定を命じ派遣' },
+    { from: 'bs-unate', to: 'bs-bird', label: '仲津郡中臣村で目撃・奏上', style: 'dashed' },
+    { from: 'bs-bird', to: 'bs-keiko', label: '「豊国」「豊国直」を賜う', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 『肥前国風土記』総記が「旧・肥後国（熊本県側）」を舞台に火国の由来を語るのと同様に、『豊後国風土記』総記も「旧・豊前国（福岡県側）」を舞台に豊国の由来を語っています。両風土記が分国前の広域国（火国・豊国）の記憶を共有していたことが分かります。

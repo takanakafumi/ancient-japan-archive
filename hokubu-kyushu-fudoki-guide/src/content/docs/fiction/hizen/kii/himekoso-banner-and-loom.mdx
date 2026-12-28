@@ -29,6 +29,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -56,6 +57,26 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="姫社——珂是古・宗像の海風・織女神・荒ぶる神の関係図"
+  caption="物語を読む前の背景整理（『肥前国風土記』基肆郡「姫社郷」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-kazeko', role: '宗像郡の祭祀者', label: '珂是古（かぜこ）', sub: '占いで指名され、白い幡を風に放ち姫社を建てる', group: 'local', tier: 0 },
+    { id: 'f-banner', role: '神意の媒体', label: '風を飛ぶ幡（はた）', sub: '御原郡の杜から山道川辺の田村へ舞い戻る', group: 'migrant', tier: 1 },
+    { id: 'f-orihime', role: '夢に顕れた神', label: '織女神（臥機・絡桛）', sub: '夢の中で機織り具が自ら舞い、正体を顕す', group: 'spirit', tier: 1 },
+    { id: 'f-arami', role: '山道川西の荒神', label: '旅人の半ばを奪った荒ぶる神', sub: '社を建てて祀ることで和ぎ、災いが止む', group: 'conflict', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-kazeko', to: 'f-banner', label: '祈りを込めて放つ' },
+    { from: 'f-kazeko', to: 'f-orihime', label: '夢告を受け社を建立', style: 'dashed' },
+    { from: 'f-banner', to: 'f-orihime', label: '鎮座地を指し示す', style: 'dashed' },
+    { from: 'f-orihime', to: 'f-arami', label: '鎮祭により和ぐ', style: 'dashed' },
+  ]}
 />
 
 <article class="fiction-prose">

@@ -144,6 +144,24 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="琴木岡・宮処郷をめぐる天皇・群下・聖樹の関係図"
+  caption="平原の地形を見て築丘を命じた景行天皇、周囲五十丈の岡を築いた群下（家臣・民）、そして樟へと変じた御琴の相関です。"
+  nodes={[
+    { id: 'km-emperor', role: '王権', label: '大足彦天皇（景行）', sub: '築丘を命じ、宴のあとに地面へ御琴を立てる', group: 'court', tier: 0 },
+    { id: 'km-retainers', role: '随従・築造集団', label: '群下（まちぎみたち・築造の民）', sub: '勅命を受け平原に周囲五十丈の人工の岡を築く', group: 'local', tier: 1 },
+    { id: 'km-camphor', role: '奇瑞・聖樹', label: '樟と化した御琴（琴木岡）', sub: '地面に立てた琴が高さ五丈の巨楠へと変じ聖地となる', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'km-emperor', to: 'km-retainers', label: '築丘を命令・宴を催す' },
+    { from: 'km-emperor', to: 'km-camphor', label: '立てた御琴が巨楠へ変容', style: 'dashed' },
+    { from: 'km-retainers', to: 'km-camphor', label: '岡と聖樹の記憶を継承', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 器の杖や琴が地面に根を下ろして大木になる「杖立て・琴立て伝説」は、『播磨国風土記』や各地の伝承にも類例があります。また、高さ二丈・周囲五十丈という具体的な寸法が記されている点は、実際に平野に存在した古墳や丘陵の計測印象に基づくものと考えられます。

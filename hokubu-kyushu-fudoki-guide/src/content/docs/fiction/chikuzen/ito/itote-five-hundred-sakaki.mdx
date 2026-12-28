@@ -30,6 +30,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -57,6 +58,23 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="引嶋の賢木——仲哀天皇・五十跡手・日桙始祖伝承の関係図"
+  caption="物語を読む前の背景整理（『筑前国風土記』逸文「怡土郡・五十跡手」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-chuai', role: '王権（仲哀朝）', label: '足仲彦天皇（仲哀天皇）', sub: '球磨・噌唹討伐のため筑紫へ来航。「恪勤国」と称賛', group: 'court', tier: 0 },
+    { id: 'f-itote', role: '怡土県主の祖', label: '五十跡手（いとて）', sub: '引嶋で榊に八尺瓊・白銅鏡・十握剣を掛け参迎・奏上', group: 'local', tier: 1 },
+    { id: 'f-hiboko', role: '渡来系の始祖', label: '高麗国意呂山の日桙', sub: '五十跡手が自ら「苗裔（子孫）」と名乗った始祖伝承', group: 'migrant', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-itote', to: 'f-chuai', label: '引嶋で三種宝物を献上' },
+    { from: 'f-hiboko', to: 'f-itote', label: '日桙の苗裔（系譜）', style: 'dashed' },
+  ]}
 />
 
 <article class="fiction-prose">

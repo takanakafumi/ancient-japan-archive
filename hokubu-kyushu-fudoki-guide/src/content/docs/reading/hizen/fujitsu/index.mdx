@@ -165,6 +165,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="藤津郡をめぐる王権（日本武尊・景行）・紀直祖・土蜘蛛三兄弟の関係図"
+  caption="郡名由来の日本武尊と、土蜘蛛三兄弟（大白・中白・少白）を追いつめて叩頭（降伏）させた紀直の祖・穉日子の相関です。"
+  nodes={[
+    { id: 'fj-court', role: '王権', label: '日本武尊・景行天皇', sub: '大藤に御船を繋いだ郡名由来と、能美郷への討伐命', group: 'court', tier: 0 },
+    { id: 'fj-waka', role: '紀直らの祖', label: '穉日子（わかひこ）', sub: '景行天皇の陪従として堡を攻め、三兄弟を降伏へ導く', group: 'local', tier: 1 },
+    { id: 'fj-brothers', role: '能美郷の土蜘蛛', label: '大白・中白・少白（三兄弟）', sub: '堡に拠ったが叩頭（のみ）して更生を乞い、助命された三兄弟', group: 'conflict', tier: 2 },
+  ]}
+  edges={[
+    { from: 'fj-court', to: 'fj-waka', label: '陪従として派遣' },
+    { from: 'fj-waka', to: 'fj-brothers', label: '追いつめ降伏（叩頭）', style: 'conflict', bidirectional: true },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 有明海は日本最大の干満差を持つ内海であり、塩田川条の「潮満つるとき、逆流して勢いはなはだ高し（潮高満川）」という記述は、感潮河川としての有明海沿岸の自然現象を的確に捉えています。

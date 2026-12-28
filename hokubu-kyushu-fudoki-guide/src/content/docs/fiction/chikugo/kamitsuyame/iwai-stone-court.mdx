@@ -32,6 +32,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -59,6 +60,26 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="上妻の石人——筑紫君磐井・継体朝官軍・衙頭石造物群の関係図"
+  caption="物語を読む前の背景整理（『筑後国風土記』逸文「磐井の墓」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-kangun', role: '継体朝の官軍', label: '雄大迹天皇の追討軍', sub: '磐井を追って行方を見失い、怒りのあまり石人・石馬を破壊', group: 'court', tier: 0 },
+    { id: 'f-iwai', role: '筑紫の大豪族', label: '筑紫君磐井（いわい）', sub: '生前に壮大な墓と衙頭を造営。豊前国上膳県の山で終焉', group: 'conflict', tier: 1 },
+    { id: 'f-gatou', role: '政庁を模した別区', label: '衙頭（解部・偸人・石猪・石馬）', sub: '在地首長の裁きと秩序を阿蘇石に刻み込んだ別区空間', group: 'local', tier: 2 },
+    { id: 'f-old', role: '上妻県の古老', label: '土地の住民（篤疾の記憶）', sub: '破壊された石造物を畏れ、鎮魂の記憶を語り継ぐ', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-kangun', to: 'f-iwai', label: '追討・単身敗走', style: 'conflict', bidirectional: true },
+    { from: 'f-iwai', to: 'f-gatou', label: '生前に造営・配置' },
+    { from: 'f-kangun', to: 'f-gatou', label: '石人の手・石馬の頭を破壊', style: 'conflict' },
+    { from: 'f-gatou', to: 'f-old', label: '祟りと鎮魂の口承', style: 'dashed' },
+  ]}
 />
 
 <article class="fiction-prose">

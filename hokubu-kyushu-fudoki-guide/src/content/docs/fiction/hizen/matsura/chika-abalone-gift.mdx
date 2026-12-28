@@ -30,6 +30,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -57,6 +58,25 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="値嘉嶋——景行天皇・阿曇連百足・大耳／垂耳・白水郎の関係図"
+  caption="物語を読む前の背景整理（『肥前国風土記』松浦郡「値嘉嶋」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-emperor', role: '王権', label: '景行天皇（志式島）', sub: '西海の煙を望み、鮑の貢納を受けて赦免・命名する', group: 'court', tier: 0 },
+    { id: 'f-azumi', role: '海人統括氏族', label: '阿曇連百足（あずみのむらじ）', sub: '西海を探索し、大耳・垂耳を捕縛・奏上する使者', group: 'court', tier: 0 },
+    { id: 'f-chiefs', role: '値嘉嶋の首長', label: '大耳・垂耳（土蜘蛛）', sub: '木の皮で鮑の見本を削り差し出し、島の命と交易を守る', group: 'migrant', tier: 1 },
+    { id: 'f-ama', role: '離島の海民', label: '値嘉嶋の白水郎（あま）', sub: '鮑・螺・海藻を採取し、のちの遣唐使航路も支える', group: 'migrant', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-emperor', to: 'f-azumi', label: '西海探索の勅命' },
+    { from: 'f-azumi', to: 'f-chiefs', label: '捕縛→鮑見本で和解', bidirectional: true },
+    { from: 'f-chiefs', to: 'f-ama', label: '島の海産物貢納を統率' },
+  ]}
 />
 
 <article class="fiction-prose">

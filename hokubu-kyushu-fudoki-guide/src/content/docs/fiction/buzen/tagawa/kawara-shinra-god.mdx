@@ -32,6 +32,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -59,6 +60,23 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="香春三岳——新羅国神（鹿春神）・清河原・香春三岳の資源関係図"
+  caption="物語を読む前の背景整理（『豊前国風土記』逸文「田河郡・鹿春郷」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-god', role: '渡来神', label: '新羅国の神（鹿春神）', sub: '自ら海を渡り、清らかな河原に鎮座した神', group: 'migrant', tier: 0 },
+    { id: 'f-village', role: '在地の村と人々', label: '清河原村（鹿春郷の民）', sub: '年魚の棲む清流とともに暮らし、渡来の神を崇める', group: 'local', tier: 1 },
+    { id: 'f-peaks', role: '鉱物・薬物資源', label: '香春三岳（銅・黄楊・龍骨）', sub: '山頂の沼と採銅資源が地域社会・渡来神と結びつく', group: 'spirit', tier: 1 },
+  ]}
+  edges={[
+    { from: 'f-god', to: 'f-village', label: '河原に住み鹿春神となる', style: 'dashed' },
+    { from: 'f-peaks', to: 'f-village', label: '銅・黄楊・清流の恵み', style: 'dashed', bidirectional: true },
+  ]}
 />
 
 <article class="fiction-prose">

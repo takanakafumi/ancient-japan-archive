@@ -146,6 +146,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="神埼郡前半（三根郷・船帆郷・蒲田郷）の王権と水辺の民の関係図"
+  caption="川湊へ御船で入った景行天皇、帆を連ねて集う諸氏人、および四つの沈石（いかり石）を信仰した土地の女性たちの関係です。"
+  nodes={[
+    { id: 'kf-keiko', role: '王権', label: '景行天皇（御船の巡幸）', sub: '三根川の川湊から入り、船帆・蒲田の地名由来に連なる', group: 'court', tier: 0 },
+    { id: 'kf-clans', role: '水辺の諸集団', label: '諸氏人（船を連ねる民）', sub: '川津へ帆を並べて集い、天皇の巡幸を迎えた人々', group: 'local', tier: 1 },
+    { id: 'kf-women', role: '在地の信仰', label: '土地の女性たち（子宝・雨乞い）', sub: '四顆の沈石のうち、子宝祈願・雨乞いの石を信仰', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'kf-clans', to: 'kf-keiko', label: '帆を並べ川湊で参迎' },
+    { from: 'kf-keiko', to: 'kf-women', label: '残された沈石が信仰対象へ', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 船帆郷条に記された「高さ八尺・径五尺（約2.4m×1.5m）」もの石は、実際の船の碇ではなく、もともと水辺にあった自然の巨石や古墳石材の類に、子宝祈願・雨乞いの民間信仰と天皇巡幸伝承が結びついたものと考えられます。

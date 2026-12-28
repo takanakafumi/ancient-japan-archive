@@ -194,6 +194,26 @@ import StructureDiagram from '../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="肥前国総記「火の国」をめぐる王権・肥君・土蜘蛛・分国の関係図"
+  caption="景行天皇の勅命を受けた肥君の祖・健緒組による土蜘蛛討伐と、八代白髪山の不知火・分国（肥前・肥後）までの相関です。"
+  nodes={[
+    { id: 'hs-emperor', role: '王権', label: '大足彦天皇（景行）', sub: '健緒組へ討伐を命じ、火光の奏上を受け「火国」と命名', group: 'court', tier: 0 },
+    { id: 'hs-takeo', role: '肥君らの祖', label: '健緒組（たけおくみ）', sub: '勅命を受け賊を討滅。白髪山で闇夜の火光を見て都へ奏上', group: 'local', tier: 1 },
+    { id: 'hs-rebels', role: '益城郡の土蜘蛛', label: '打猴・頸猴（うちざる・くびざる）', sub: '肥後国益城郡の朝来名峰に拠った二人の首長（刃を濡らさず滅びたと記す）', group: 'conflict', tier: 2 },
+    { id: 'hs-fire', role: '霊異・分国起源', label: '白髪山の火光（不知火）', sub: '空から降り燃えた主のない火。「火国」→肥前・肥後の分国へ連なる', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'hs-emperor', to: 'hs-takeo', label: '勅命で西征・討伐を派遣' },
+    { from: 'hs-takeo', to: 'hs-rebels', label: '朝来名峰で討滅', style: 'conflict' },
+    { from: 'hs-takeo', to: 'hs-fire', label: '夜空の火光を目撃・奏上', style: 'dashed' },
+    { from: 'hs-fire', to: 'hs-emperor', label: '「火国」と命名', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 後半の景行天皇と火光の伝承は、『日本書紀』景行天皇18年5月条の「不知火（しらぬひ）」の起源譚とよく似た構成を持っています。一方、前半の「肥君（火君）の祖・健緒組」の伝承は、肥国を治めた在地豪族・火君氏族の始祖伝承が『肥前国風土記』冒頭に取り込まれたものとして注目されます。

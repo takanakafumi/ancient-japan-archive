@@ -160,6 +160,23 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="大分郡の景行天皇・律令国府（僧寺・尼寺）・自然資源の関係図"
+  caption="豊前方面から南下した景行天皇の「碩田国」命名と、奈良時代の豊後国府所在地としての国分二寺（僧寺・尼寺）の重なりです。"
+  nodes={[
+    { id: 'oi-keiko', role: '王権（伝承層）', label: '景行天皇（京都行宮より南下）', sub: '広大な大分平野を望み「碩田国（おおきたのくに）」と命名', group: 'court', tier: 0 },
+    { id: 'oi-kokufu', role: '律令行政・仏教施設', label: '僧寺・尼寺（豊後国分二寺）', sub: '総記の「寺弐所」が大分郡に置かれ、国府の中核を成す', group: 'court', tier: 1 },
+    { id: 'oi-nature', role: '自然・湧泉', label: '大分河・酒水の湧泉', sub: '平野を潤す大河と、酒に似た味・香りの酸性鉱泉', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'oi-keiko', to: 'oi-kokufu', label: '伝承の中心→律令国府へ継承', style: 'dashed' },
+    { from: 'oi-kokufu', to: 'oi-nature', label: '平野と水資源の基盤', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 冒頭に「寺弐所（一僧寺、一尼寺）」と記される点は、天平13年（741年）の国分寺建立の詔以降に書き加えられたか、あるいは成立時期そのものが天平後期以降に下る可能性を示す重要な手がかりとして、風土記成立論でたびたび論じられます。

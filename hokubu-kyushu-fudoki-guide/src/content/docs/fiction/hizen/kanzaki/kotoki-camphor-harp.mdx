@@ -28,6 +28,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -55,6 +56,24 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="琴木岡——景行天皇・群下・樟となった御琴の関係図"
+  caption="物語を読む前の背景整理（『肥前国風土記』神埼郡「琴木岡」条に基づく関係構造）"
+  nodes={[
+    { id: 'f-emperor', role: '王権', label: '景行天皇（大足彦天皇）', sub: '平原の築丘を命じ、宴のあとに地面へ御琴を立てる', group: 'court', tier: 0 },
+    { id: 'f-people', role: '随従・築造の人々', label: '群下・岡を築いた民', sub: '勅命を受け、周囲五十丈の人工の岡を築き上げる', group: 'local', tier: 1 },
+    { id: 'f-tree', role: '奇瑞・聖樹', label: '巨楠へと変じた御琴', sub: '地面に立てた琴が高さ五丈の樟となり「琴木岡」の由来となる', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'f-emperor', to: 'f-people', label: '築丘を命じる・宴を催す' },
+    { from: 'f-emperor', to: 'f-tree', label: '立てた御琴が樟へ変容', style: 'dashed' },
+    { from: 'f-people', to: 'f-tree', label: '聖樹の記憶を継承', style: 'dashed' },
+  ]}
 />
 
 <article class="fiction-prose">

@@ -31,6 +31,7 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
   active="fiction"
@@ -58,6 +59,25 @@ import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 登場人物・勢力の関係図（背景整理）
+
+<StructureDiagram
+  kind="org"
+  title="賢女——大荒田・大山田女／狭山田女・荒ぶる神の関係図"
+  caption="物語を読む前の背景整理（『肥前国風土記』佐嘉郡条「賢女郡」伝承に基づく関係構造）"
+  nodes={[
+    { id: 'f-ooarata', role: '県主の祖', label: '大荒田（おおあらた）', sub: '占いでも鎮まぬ荒神に対処し、二女の進言を実行する', group: 'local', tier: 0 },
+    { id: 'f-women', role: '土蜘蛛・賢女', label: '大山田女・狭山田女', sub: '下田村の土で人形・馬形を作り祀る儀礼を教える二女', group: 'migrant', tier: 0 },
+    { id: 'f-clay', role: '祭祀の供物', label: '下田村の土製人形・馬形', sub: '大荒田が成形して神前へ供える身代わりの祭具', group: 'local', tier: 1 },
+    { id: 'f-arami', role: '佐嘉川の荒神', label: '川上の荒ぶる神', sub: '往来の人の半ばを殺していたが、土製品により和ぐ', group: 'spirit', tier: 1 },
+  ]}
+  edges={[
+    { from: 'f-women', to: 'f-ooarata', label: '儀礼の知恵を進言', style: 'dashed' },
+    { from: 'f-ooarata', to: 'f-clay', label: '下田の土で製作' },
+    { from: 'f-clay', to: 'f-arami', label: '奉納により神が応和', style: 'dashed' },
+  ]}
 />
 
 <article class="fiction-prose">

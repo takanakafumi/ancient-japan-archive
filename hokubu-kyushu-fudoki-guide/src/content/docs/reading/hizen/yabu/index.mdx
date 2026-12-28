@@ -159,6 +159,25 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="養父郡の4伝承に登場する王権・在地の民・鳥屋奉仕の関係図"
+  caption="景行天皇と産婦・御犬の対面、築後川渡河の船材調達、および応神朝の鳥屋（朝廷貢納）の相関です。"
+  nodes={[
+    { id: 'yb-keiko', role: '王権（景行朝）', label: '景行天皇と御犬', sub: '巡幸中に吠えた御犬が産婦を見て止み「犬声止国」と命名', group: 'court', tier: 0 },
+    { id: 'yb-ojin', role: '王権（応神朝）', label: '誉田天皇（応神天皇）', sub: '鳥樔郷に鳥屋を造らせ、多様な鳥を飼い朝廷へ貢納', group: 'court', tier: 0 },
+    { id: 'yb-woman', role: '養父の民', label: '郡の百姓とひとりの産婦', sub: '御犬を鎮めた産婦、および渡河・鳥飼いを担う在地の人々', group: 'local', tier: 1 },
+    { id: 'yb-river', role: '交通・資源基盤', label: '御井川（筑後川）の渡し・生葉山', sub: '船材・梶材を調達し人畜を漕ぎ渡した交通の要衝', group: 'migrant', tier: 2 },
+  ]}
+  edges={[
+    { from: 'yb-keiko', to: 'yb-woman', label: '巡幸を参迎・御犬が鎮まる', style: 'dashed' },
+    { from: 'yb-ojin', to: 'yb-woman', label: '鳥屋を設置し鳥を貢納' },
+    { from: 'yb-keiko', to: 'yb-river', label: '船を造り渡河を整備' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 「鳥樔（とす）」の地名は現在の「鳥栖市」へそのまま受け継がれています。また、曰理郷条で「生葉山を船山、高羅山を梶山とする」とあるのは、古代の筑後川流域が肥前・筑後の国境を越えた一体的な水上交通圏だったことを示しています。

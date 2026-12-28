@@ -119,6 +119,21 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="小城郡の土蜘蛛の堡と日本武尊の制圧関係図"
+  caption="個人名のない「小城村の土蜘蛛」が防御施設「堡（おき）」を築き、巡幸する日本武尊に制圧された構図です。"
+  nodes={[
+    { id: 'og-takeru', role: '王権（皇族）', label: '日本武尊（やまとたける）', sub: '佐嘉郡に続いて小城郡を巡幸し、堡に拠る土蜘蛛を制圧', group: 'court', tier: 0 },
+    { id: 'og-rebel', role: '在地・抗戦集団', label: '小城村の土蜘蛛', sub: '「堡（おき）」という砦に身を隠して抗戦（郡名由来）', group: 'conflict', tier: 1 },
+  ]}
+  edges={[
+    { from: 'og-takeru', to: 'og-rebel', label: '巡幸の際に堡を制圧', style: 'conflict' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 小城郡は「郷七所・里二十」と規模が記されているにもかかわらず、個別郷の伝承が一条も残っていません。これは『肥前国風土記』の現存写本が「抄本（抜粋・省略を経た伝本）」である可能性を考える上で重要な手がかりとされます。

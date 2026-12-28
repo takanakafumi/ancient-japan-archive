@@ -182,6 +182,27 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="松浦郡西北（賀周里・逢鹿駅・登望駅・大家島）の登場人物と勢力の関係図"
+  caption="景行朝の陪従・大屋田子による海松橿媛・大身の討伐、大家島に住み着いた白水郎、そして気長足姫尊の渡海行程の相関です。"
+  nodes={[
+    { id: 'ks-court', role: '王権（景行・神功）', label: '景行天皇・気長足姫尊', sub: '賀周里・大家島の平定命と、逢鹿駅・登望駅の渡海行幸', group: 'court', tier: 0 },
+    { id: 'ks-oyatako', role: '日下部君の祖', label: '大屋田子（おほやたこ）', sub: '景行天皇の陪従。弟日姫子と同じ「日下部君等の祖」と注記', group: 'court', tier: 0 },
+    { id: 'ks-mirukashi', role: '賀周里の土蜘蛛', label: '海松橿媛（みるかしひめ）', sub: '霞を立てて抵抗し、のちに討伐された女の土蜘蛛', group: 'conflict', tier: 1 },
+    { id: 'ks-omi', role: '大家島の土蜘蛛', label: '大身（おほみ）', sub: '南の洞窟のある島に拠り、討たれた後に海人が入植', group: 'conflict', tier: 1 },
+    { id: 'ks-ama', role: '沿岸の海民', label: '大家島の白水郎（あま）', sub: '大身討伐の後に家を造り定住。鮑・サザエ等の海産物を産する', group: 'migrant', tier: 2 },
+  ]}
+  edges={[
+    { from: 'ks-court', to: 'ks-oyatako', label: '討伐を指揮・随従' },
+    { from: 'ks-oyatako', to: 'ks-mirukashi', label: '賀周里で討伐', style: 'conflict' },
+    { from: 'ks-oyatako', to: 'ks-omi', label: '大家島を制圧', style: 'conflict' },
+    { from: 'ks-omi', to: 'ks-ama', label: '討伐後に海人が定住', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 賀周里の討伐者「大屋田子」と、鏡渡・褶振峯条の「弟日姫子」はいずれも「日下部君（くさかべのきみ）等の祖」と注記されており、この地域の伝承保持に日下部君氏族が深く関わった可能性が論じられます。

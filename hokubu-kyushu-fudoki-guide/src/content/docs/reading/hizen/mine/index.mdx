@@ -154,6 +154,25 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   ]}
 />
 
+## 人物・組織の関係図
+
+<StructureDiagram
+  kind="org"
+  title="三根郡の立郡・軍神祭祀・渡来工人集団の関係図"
+  caption="推古朝の来目皇子による新羅遠征準備（物部若宮部・忍海漢人）と、海部直鳥による神埼郡からの分郡の相関です。"
+  nodes={[
+    { id: 'mn-kume', role: '王権（推古朝将軍）', label: '来目皇子（くめのみこ）', sub: '新羅征討のため筑紫へ下り、祭祀と兵器製造を差配', group: 'court', tier: 0 },
+    { id: 'mn-tori', role: '在地豪族', label: '海部直鳥（あまのあたいとり）', sub: '神埼郡からの分割立郡を願い出て「三根郡」を創設', group: 'local', tier: 1 },
+    { id: 'mn-mononobe', role: '祭祀・軍事氏族', label: '物部若宮部（経津主神祭祀）', sub: '来目皇子の命で物部経津主神を祀り軍事を守護', group: 'spirit', tier: 2 },
+    { id: 'mn-ayabito', role: '渡来系技術集団', label: '忍海漢人（おしぬみのあやひと）', sub: '兵器を鍛造するためこの地に置かれた金属加工の工人', group: 'migrant', tier: 2 },
+  ]}
+  edges={[
+    { from: 'mn-kume', to: 'mn-mononobe', label: '経津主神の祭祀を命じる', style: 'dashed' },
+    { from: 'mn-kume', to: 'mn-ayabito', label: '兵器鍛造のため配置' },
+    { from: 'mn-tori', to: 'mn-mononobe', label: '三根郡内へ郷として統合', style: 'dashed' },
+  ]}
+/>
+
 ## 差異・残る問い
 
 - **【研究知見】** 『日本書紀』推古天皇10年（602年）条では来目皇子が二万五千の軍を率いて筑紫・嶋郡に屯し、船舶と軍糧を集めたと記されます。三根郡の物部郷・漢部郷条は、その遠征準備が筑後川北岸の肥前東部にも及んでいたことを伝える貴重な地域史料です。
