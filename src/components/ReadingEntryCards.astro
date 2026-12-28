@@ -114,24 +114,31 @@ const fictionDocs = publishedDocs
       話として立つ条だけを選んで情景・心理を補った創作読み物です。各ページから素材の現代語訳・原文へ戻れます。
     </p>
     <div class="archive-grid">
-      {fictionDocs.map((entry) => (
-        <a class="archive-card archive-card--compact" href={`${base}/${entry.id}/`}>
-          <div class="archive-card__head">
-            <p class="archive-card__title">
-              {entry.data.title.replace(/（小説層・創作）$/, '')}
-            </p>
-            <span class="archive-badge archive-badge--fiction">創作</span>
-          </div>
-          {entry.data.county && (
-            <p class="archive-card__meta">
-              {countyLabels[entry.data.county] ?? entry.data.county}
-            </p>
-          )}
-          {entry.data.description && (
-            <p class="archive-card__desc">{entry.data.description}</p>
-          )}
-        </a>
-      ))}
+      {fictionDocs.map((entry) => {
+        const isCrossover = entry.id.startsWith('fiction/crossover/');
+        return (
+          <a class="archive-card archive-card--compact" href={`${base}/${entry.id}/`}>
+            <div class="archive-card__head">
+              <p class="archive-card__title">
+                {entry.data.title.replace(/（小説層・創作）$/, '')}
+              </p>
+              <span class="archive-badge archive-badge--fiction">
+                {isCrossover ? 'クロスオーバー創作' : '創作'}
+              </span>
+            </div>
+            {(entry.data.county || isCrossover) && (
+              <p class="archive-card__meta">
+                {isCrossover
+                  ? '3書横断（風土記・古事記・日本書紀）'
+                  : (countyLabels[entry.data.county!] ?? entry.data.county)}
+              </p>
+            )}
+            {entry.data.description && (
+              <p class="archive-card__desc">{entry.data.description}</p>
+            )}
+          </a>
+        );
+      })}
     </div>
   </div>
 )}

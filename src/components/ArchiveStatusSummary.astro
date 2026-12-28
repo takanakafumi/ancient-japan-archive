@@ -189,7 +189,17 @@ const totalVerifiedSources = allSources.filter(
             <span class="archive-badge archive-badge--pending">{crossReading}件</span>
           </td>
           <td>
-            <span class="archive-badge archive-badge--pending">{crossFiction}件</span>
+            {crossFiction > 0 ? (
+              <a
+                class="archive-badge archive-badge--fiction"
+                href={`${base}/fiction/crossover/`}
+                style="text-decoration:none;"
+              >
+                {crossFiction}件 →
+              </a>
+            ) : (
+              <span class="archive-badge archive-badge--pending">{crossFiction}件</span>
+            )}
           </td>
           <td><strong>{crossTotal}件</strong></td>
           <td>複数史料横断</td>
