@@ -1,0 +1,129 @@
+---
+title: 豊後国・球珠郡（洪樟樹の由来）
+description: 『豊後国風土記』球珠郡（くすのこおり）の現存全文（1条：巨大な樟樹にちなむ郡名由来）を、原文の長さに沿って現代語訳・地図・階層図・原文対照で収録します。
+draft: false
+type: reading
+layer: reading
+county: kusu
+region: bungo
+source_status: surviving_text
+source_ref: fudoki/bungo
+period:
+  - ancient
+tags:
+  - 読む用
+  - 球珠郡
+  - 樟樹
+  - 玖珠町
+sources:
+  - bungo-fudoki
+  - fudoki-iwanami-1958
+  - fudoki-shogakukan-1997
+related:
+  - reading/bungo/hita
+  - reading/bungo/naori
+sidebar:
+  label: 球珠郡（全1条）
+  order: 1
+---
+
+import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
+import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="fudoki/bungo"
+  readingSlug="reading/bungo/kusu"
+  sourceLabel="豊後国 概要（原文層）"
+  readingLabel="現代語訳層（読む用）"
+/>
+
+<p>球珠郡（くすのこおり）は、現存する『豊後国風土記』の中で最も短い郡条で、巨大な樟（くすのき）にちなむ一文のみが伝わっています。原文の長さに忠実に収録します（小説層は設けません）。</p>
+
+<ArchiveFigure
+  src="/images/hizen/saga-camphor.webp"
+  alt="霞む丘陵と穏やかな川辺に立つ巨楠の風景"
+  caption="巨楠と高原盆地の風土をイメージした風景挿絵（既存巨楠挿絵を共用。特定の場所・木を復元したものではありません）。"
+  width={1200}
+  height={675}
+  aiGenerated={true}
+  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+/>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p>球珠郡（くすのこおり）。郷（さと）が3か所（里9）、駅（うまや）が1か所ある。</p>
+  <p>むかし、この村に巨大な樟（くすのき／洪樟樹）があった。そこで「球珠郡」と呼ぶ。</p>
+</div>
+
+## 象徴の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '洪樟樹（巨大な樟）',
+      reading: 'おおきなるくすのき',
+      symbol: 'tree',
+      symbolLabel: '郡名の由来となった一本の巨楠',
+      category: '自然物・伝承の象徴',
+      note: '特定の人物や天皇は登場せず、「洪樟樹があった」とのみ簡潔に記される。肥前国佐嘉郡の巨楠伝承と同じく、九州の巨木信仰を伝える。',
+    },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-bungo-kusu"
+  title="球珠郡（大分県玖珠郡玖珠町・九重町周辺）の比定範囲"
+  caption="日田盆地と九重連山の間に位置する現在の玖珠町・九重町一帯が古代球珠郡に相当します。"
+  center={[33.283, 131.152]}
+  zoom={11}
+  places={[
+    {
+      name: '球珠郡域（くすのこおり）',
+      modern: '大分県玖珠郡玖珠町・九重町周辺',
+      lat: 33.2831,
+      lng: 131.1516,
+      radiusMeters: 4500,
+      certainty: '確定',
+      note: '現在の「玖珠（くす）郡」へそのまま郡名が受け継がれている。',
+    },
+  ]}
+/>
+
+## 土地の階層図
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『豊後国風土記』球珠郡の構成（郷3・里9・駅1）"
+  caption="3郷・9里・1駅の規模が記されますが、現存本文には郡名由来の1条のみが伝わります。"
+  nodes={[
+    { id: 'ku1', label: '豊後国・西部高原', sub: '日田郡（西）と直入郡（南東）を結ぶ盆地', tone: 'primary' },
+    { id: 'ku2', label: '球珠郡（郷3・里9・駅1）', sub: '「洪樟樹」にちなむ郡名由来のみ現存', tone: 'secondary' },
+    { id: 'ku3', label: '残存状況への留意', sub: '『和名抄』に3郷名が見えるが風土記各郷条は伝わらない', tone: 'muted' },
+  ]}
+/>
+
+## 差異・残る問い
+
+- **【研究知見】** 肥前国の小城郡と同様に、球珠郡も郷・里・駅の数は記されつつ個別郷の本文が伝わっていません。現存『豊後国風土記』が抄略を経た伝本である可能性を示す箇所とされます。
+
+## 原文（対照）
+
+<details open>
+  <summary>漢文原文を開く・閉じる（『豊後国風土記』球珠郡全条）</summary>
+  <div class="reading-original" lang="zh-Hant">
+    <p>球珠郡。郷参所（里九）、駅壱所。昔者、此村有洪樟樹。因曰球珠郡。</p>
+  </div>
+  <p><small>底本参照：冷泉家時雨亭文庫蔵『豊後国風土記』（永仁5年奥書本）、国書DB 書誌ID <code>100260191</code>、miko.org 翻刻（要実本確認）。</small></p>
+</details>
+
+## 出典・残存状況
+
+- **対象史料**：『豊後国風土記』球珠郡全条（現存本文）
+- **校訂本（個別ページ番号は要実本確認）**：秋本吉郎校注『風土記』（日本古典文学大系2、岩波書店、1958年）、植垣節也校注・訳『風土記』（新編日本古典文学全集5、小学館、1997年）。
