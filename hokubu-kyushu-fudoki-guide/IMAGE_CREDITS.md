@@ -16,3 +16,6 @@
 | ファイルパス | 掲載ページ | 種別 | 生成ツール／作成元 | 作成日 | サイズ・形式 | プロンプト概要・作成方針 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `public/images/top/northern-kyushu-landscape.webp` | トップページ（`index.mdx`） | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約91KB） | 霞む山稜、静かな川と入江、苔むした川石と遠景の松。和紙調・墨絵/淡彩版画スタイル。人物・文字・後世建築・現代要素なし。 |
+| `public/images/hizen/saga-camphor.webp` | 肥前国：佐嘉郡の地名起源 | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約100KB） | 霞む丘陵と穏やかな川辺に立つ巨楠のシルエット。和紙調・墨絵/淡彩版画。人物・文字・鳥居・現代要素なし。 |
+| `public/images/hizen/seta-hime-stone.webp` | 肥前国：世田姫と佐嘉川の石神 | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約132KB） | 澄んだ川辺の苔むした自然石と上流へ集まる小魚の影。和紙調・墨絵/淡彩版画。しめ縄・鳥居・人物・文字なし。 |
+| `public/images/hizen/matsura-tamashima.webp` | 肥前国：松浦郡の伝承 | AI生成イメージ挿絵（非復元図） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約85KB） | 川石のある清らかな渓流から静かな入江と霞む海岸峯を望む風景。和紙調・墨絵/淡彩版画。人物・舟・文字なし。 |
