@@ -1,0 +1,118 @@
+---
+title: 肥前国・基肆郡 読む用（三層構成）
+description: 『肥前国風土記』基肆郡（きのこおり）の全条（基肆山・長岡神社・酒殿泉・姫社郷）を、現代語訳層・地図・構造図・原文対照・小説層（創作）で読める入口ページです。
+type: index
+layer: reading
+county: kii
+region: hizen
+sidebar:
+  label: 基肆郡 入口
+  order: 1
+---
+
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../../../components/StructureDiagram.astro';
+
+<span class="archive-badge archive-badge--published">肥前国・基肆郡（きのこおり）</span>
+
+『肥前国風土記』で最初に登場する<strong>基肆郡（きのこおり）</strong>は、現在の佐賀県基山町・鳥栖市北部にあたり、筑前・筑後との国境をなす交通と防衛（古代山城・基肄城）の要衝でした。全4条を2ページの現代語訳層と、織女神の伝承を題材にした1編の小説層（創作）で読み比べられます。
+
+## 基肆郡 全条の一覧・読み比べ
+
+<div class="archive-table-wrap">
+  <table class="archive-status-table">
+    <thead>
+      <tr>
+        <th scope="col">条・まとまり</th>
+        <th scope="col">現代語訳層（読む用）</th>
+        <th scope="col">小説層（創作）</th>
+        <th scope="col">構造図の型</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">基肆山「霧之国」・長岡神社・酒殿泉</th>
+        <td><a href="/ancient-japan-archive/reading/hizen/kii/kii-yama-and-sakadono/">読む（忠実訳＋原文対照）</a></td>
+        <td>—（短い由来・奇瑞条のため未作成）</td>
+        <td>土地の階層図</td>
+      </tr>
+      <tr>
+        <th scope="row">姫社郷（珂是古と風を飛ぶ幡・織女神）</th>
+        <td><a href="/ancient-japan-archive/reading/hizen/kii/himekoso/">読む（忠実訳＋原文対照）</a></td>
+        <td><a href="/ancient-japan-archive/fiction/hizen/kii/himekoso-banner-and-loom/">『姫社——風を飛ぶ幡と織機の夢』</a></td>
+        <td>人物関係図</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 基肆郡の空間構成（地図）
+
+<OsmLocationMap
+  id="map-kii-overview"
+  title="肥前国・基肆郡と筑後国境の主な比定範囲"
+  caption="基山（基肆山・基肄城）、鳥栖市北東部の姫古曽神社・酒井周辺、および伝承に登場する筑後国側の高良山（高羅行宮）・小郡市大崎（御原郡姫社の杜）を重ねた参考図です。"
+  center={[33.385, 130.535]}
+  zoom={11}
+  places={[
+    {
+      name: '基肆山（きのやま）',
+      modern: '佐賀県基山町・基山（標高404m／基肄城跡）',
+      lat: 33.4427,
+      lng: 130.5102,
+      radiusMeters: 1500,
+      certainty: '確定',
+      note: '天智4年（665年）築造の古代山城・基肄城が置かれ、本文冒頭の「城壱所」に相当するとみられる。',
+    },
+    {
+      name: '姫社郷（ひめこそのさと）',
+      modern: '佐賀県鳥栖市姫方町・姫古曽神社周辺',
+      lat: 33.3862,
+      lng: 130.5334,
+      radiusMeters: 1500,
+      certainty: '有力説',
+      note: '鳥栖市姫方町の姫古曽神社周辺が山道川（山下川等）の流域候補として挙げられる。',
+    },
+    {
+      name: '御原郡・姫社の杜（参考：筑後側）',
+      modern: '福岡県小郡市大崎・媛社神社（七夕神社）周辺',
+      lat: 33.3895,
+      lng: 130.5632,
+      radiusMeters: 1200,
+      certainty: '有力説',
+      note: '珂是古が放った幡が最初に落ちたと記される筑後国御原郡の「姫社之社」の比定地。',
+    },
+    {
+      name: '酒殿泉・長岡神社（方面）',
+      modern: '佐賀県鳥栖市酒井西町〜飯田町周辺',
+      lat: 33.3709,
+      lng: 130.5318,
+      radiusMeters: 1600,
+      certainty: '候補',
+      note: '旧「酒井」地名や鳥栖市飯田町の伝承地（永世神社・重田池付近）が候補とされる。',
+    },
+    {
+      name: '高羅行宮（参考：筑後国御井郡）',
+      modern: '福岡県久留米市御井町・高良山周辺',
+      lat: 33.3016,
+      lng: 130.5659,
+      radiusMeters: 2000,
+      certainty: '有力説',
+      note: '景行天皇が霧に覆われた基肆山を望んだとされる行宮の比定地。',
+    },
+  ]}
+/>
+
+## 郡の構成（土地の階層図）
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『肥前国風土記』基肆郡の構成（郷6・里17・駅1・城1）"
+  caption="北の基山（山城）から南の筑後川（御井大川）へ向けて、霧・泉と鎧・織女神の伝承が並びます。"
+  nodes={[
+    { id: 'hizen', label: '肥前国（東の国境）', sub: '筑前・筑後と接する交通の要衝', tone: 'primary' },
+    { id: 'kii', label: '基肆郡（きのこおり）', sub: '郷6・里17・駅1（小路）・城1（基肄城か）', tone: 'primary' },
+    { id: 'east', label: '基肆山・長岡神社・酒殿泉', sub: '霧之国の命名、光る御鎧の奉納、味が変わる泉', tone: 'secondary' },
+    { id: 'himekoso', label: '姫社郷（山道川流域）', sub: '宗像郡の珂是古・風を飛ぶ幡・織女神の鎮祭', tone: 'accent' },
+  ]}
+/>

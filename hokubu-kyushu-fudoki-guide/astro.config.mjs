@@ -72,6 +72,16 @@ export default defineConfig({
                 { label: '肥前国 読む用一覧', slug: 'reading/hizen' },
                 { label: '総記：火の国の由来', slug: 'reading/hizen/sokki' },
                 {
+                  label: '基肆郡（現代語訳）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'reading/hizen/kii' } }],
+                },
+                {
+                  label: '基肆郡（小説層・創作）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'fiction/hizen/kii' } }],
+                },
+                {
                   label: '佐嘉郡（現代語訳）',
                   collapsed: true,
                   items: [{ autogenerate: { directory: 'reading/hizen/saga' } }],
