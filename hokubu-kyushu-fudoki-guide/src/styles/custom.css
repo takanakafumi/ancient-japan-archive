@@ -678,6 +678,13 @@ a.layer-tab:focus-visible {
   background: var(--archive-surface-muted);
 }
 
+.leaflet-container img,
+.osm-map img {
+  margin: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
 .osm-map__fallback {
   padding: 1rem;
   color: var(--sl-color-gray-2);

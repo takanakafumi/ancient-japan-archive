@@ -24,9 +24,9 @@ const { id, title, caption, center, zoom, places } = Astro.props;
 const payload = JSON.stringify({ id, center, zoom, places });
 ---
 
-<figure class="osm-map-figure">
+<figure class="osm-map-figure not-content">
   <div
-    class="osm-map"
+    class="osm-map not-content"
     id={id}
     data-osm-map={payload}
     role="region"
