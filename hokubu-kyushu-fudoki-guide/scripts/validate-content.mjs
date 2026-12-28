@@ -17,11 +17,19 @@ const ARTICLE_TYPES = new Set([
   'geography',
   'site',
   'essay',
+  'reading',
+  'fiction',
 ]);
 
 const REQUIRED_HEADINGS = [
   '## 概要',
   '## 史料に書かれていること',
+  '## 出典・残存状況',
+];
+
+const REQUIRED_READING_HEADINGS = [
+  '## 現代語訳',
+  '## 原文（対照）',
   '## 出典・残存状況',
 ];
 
@@ -182,10 +190,35 @@ for (const doc of docs) {
     if (/^# /m.test(doc.body)) {
       errors.push(`${doc.relPath}: 本文内に H1（# ）が含まれています（Frontmatter title と重複します）`);
     }
-    for (const heading of REQUIRED_HEADINGS) {
+    const required =
+      doc.data.type === 'reading'
+        ? REQUIRED_READING_HEADINGS
+        : doc.data.type === 'fiction'
+          ? []
+          : REQUIRED_HEADINGS;
+    for (const heading of required) {
       const pattern = new RegExp(`^${heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm');
       if (!pattern.test(doc.body)) {
         errors.push(`${doc.relPath}: 公開記事に必須セクション '${heading}' がありません`);
+      }
+    }
+    if (doc.data.type === 'reading') {
+      if (doc.body.includes('/images/fiction/')) {
+        errors.push(
+          `${doc.relPath}: 現代語訳層（type: reading）で小説層専用画像（/images/fiction/）は参照できません`
+        );
+      }
+    }
+    if (doc.data.type === 'fiction') {
+      if (!doc.data.reading_ref || !publishedSlugs.has(String(doc.data.reading_ref).replace(/^\/+|\/+$/g, ''))) {
+        errors.push(
+          `${doc.relPath}: 小説層（type: fiction）は公開中の reading_ref を指定する必要があります`
+        );
+      }
+      if (!doc.body.includes('創作')) {
+        errors.push(
+          `${doc.relPath}: 小説層（type: fiction）には「創作」である旨の明示が必要です`
+        );
       }
     }
   }

@@ -1,0 +1,65 @@
+---
+interface Props {
+  active: 'source' | 'reading' | 'fiction';
+  sourceSlug?: string;
+  readingSlug?: string;
+  fictionSlug?: string;
+  sourceLabel?: string;
+  readingLabel?: string;
+  fictionLabel?: string;
+}
+
+const {
+  active,
+  sourceSlug,
+  readingSlug,
+  fictionSlug,
+  sourceLabel = '原文層・資料',
+  readingLabel = '現代語訳層（読む用）',
+  fictionLabel = '小説層（創作）',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const toHref = (slug?: string) => {
+  if (!slug) return undefined;
+  const clean = slug.replace(/^\/+|\/+$/g, '');
+  return `${base}/${clean}/`;
+};
+
+const tabs = [
+  { key: 'source' as const, label: sourceLabel, href: toHref(sourceSlug), sub: '史料・出典・要約' },
+  { key: 'reading' as const, label: readingLabel, href: toHref(readingSlug), sub: '忠実訳・原文対照・地図・図解' },
+  { key: 'fiction' as const, label: fictionLabel, href: toHref(fictionSlug), sub: '創作読み物・人物挿絵' },
+];
+---
+
+<nav class="layer-switcher" aria-label="三層の切り替え">
+  <span class="layer-switcher__eyebrow">読み比べの層</span>
+  <div class="layer-switcher__grid">
+    {tabs.map((tab) => {
+      const isCurrent = tab.key === active;
+      if (isCurrent) {
+        return (
+          <span class:list={['layer-tab', 'layer-tab--active', `layer-tab--${tab.key}`]} aria-current="page">
+            <strong>{tab.label}</strong>
+            <small>{tab.sub}・表示中</small>
+          </span>
+        );
+      }
+      if (tab.href) {
+        return (
+          <a class:list={['layer-tab', `layer-tab--${tab.key}`]} href={tab.href}>
+            <strong>{tab.label}</strong>
+            <small>{tab.sub}</small>
+          </a>
+        );
+      }
+      return (
+        <span class="layer-tab layer-tab--disabled" aria-disabled="true">
+          <strong>{tab.label}</strong>
+          <small>{tab.key === 'fiction' ? 'この条は小説層なし' : '未接続'}</small>
+        </span>
+      );
+    })}
+  </div>
+</nav>

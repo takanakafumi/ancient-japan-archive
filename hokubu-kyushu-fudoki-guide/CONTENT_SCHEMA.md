@@ -23,13 +23,17 @@ Astro + Starlight の標準構成に合わせ、コンテンツは `src/content/
 - `geography`：地理・地名・交通（海上交通・河川を含む）
 - `site`：古墳・遺跡・神社等の場所
 - `essay`：複数記事・史料を横断する考察
+- `reading`：読む用・現代語訳層（忠実な現代語訳・原文対照・読み仮名・象徴人物解説・地図・構造図）
+- `fiction`：読む用・小説層（創作明示・素材の条への `reading_ref` 必須・人物イメージ挿絵は本層のみ許可）
 
 ### 非記事ページ（トップ・導入・一覧）
 
-- `index`：トップページ、国別入口ページ、テーマ別入口ページ
+- `index`：トップページ、国別入口ページ、テーマ別入口ページ、郡別読む用入口ページ
 - `guide`：サイト案内、風土記の読み方、編集方針などの解説ページ
 
 Starlight の `index.mdx` 等のスプラッシュ／一覧ページでは、`type` を `index` または `guide`（あるいは未指定）とし、記事ページ用の必須項目（`region` / `source_status`）を強制しない。
+
+読む用・三層構成では、任意の補助フィールドとして `layer`（`source` / `reading` / `fiction`）・`county`・`source_ref`・`reading_ref`（`type: fiction` では必須）・`fiction_ref` を利用できる。
 
 ## 3. 地域コード（`region`）
 
