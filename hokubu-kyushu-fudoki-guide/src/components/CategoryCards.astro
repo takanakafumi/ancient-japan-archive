@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  mode: 'regions' | 'themes';
+}
+
+const { mode } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const ARTICLE_TYPES = new Set([
+  'fudoki',
+  'historical',
+  'worship',
+  'geography',
+  'site',
+  'essay',
+]);
+
+const allDocs = await getCollection('docs');
+const publishedArticles = allDocs.filter(
+  (entry) => entry.data.draft !== true && entry.data.type !== undefined && ARTICLE_TYPES.has(entry.data.type)
+);
+
+const regionDefs = [
+  {
+    key: 'hizen',
+    title: '肥前国',
+    href: `${base}/fudoki/hizen/`,
+    meta: '風土記本文が現存（省略・脱落・伝本差に留意）',
+    desc: '佐嘉郡・松浦地域など、現存本文の校訂・底本を確認のうえ収録します。',
+  },
+  {
+    key: 'bungo',
+    title: '豊後国',
+    href: `${base}/fudoki/bungo/`,
+    meta: '風土記本文が現存（省略・脱落・伝本差に留意）',
+    desc: '現存本文の底本・校訂本を確認しながら順次整備します。',
+  },
+  {
+    key: 'chikuzen',
+    title: '筑前国',
+    href: `${base}/fudoki/chikuzen/`,
+    meta: '完本なし・逸文が伝存',
+    desc: '他文献に引用された逸文の引用元・文脈を確認して収録します。',
+  },
+  {
+    key: 'chikugo',
+    title: '筑後国',
+    href: `${base}/fudoki/chikugo/`,
+    meta: '完本なし・逸文が伝存',
+    desc: '逸文の引用元文献・異同を確認し、記紀や考古知見と分けて整理します。',
+  },
+  {
+    key: 'buzen',
+    title: '豊前国',
+    href: `${base}/fudoki/buzen/`,
+    meta: '完本なし・逸文が伝存',
+    desc: '逸文の所在・引用元・本文を確実に確認できたものから収録します。',
+  },
+] as const;
+
+const themeDefs = [
+  {
+    key: 'historical',
+    title: '人物・氏族',
+    href: `${base}/people/`,
+    desc: '古代の地域勢力・人物・氏族に関する記述と研究知見。',
+  },
+  {
+    key: 'worship',
+    title: '神と祭祀',
+    href: `${base}/worship/`,
+    desc: '史料に見える神名・祭祀と、後世の神社縁起との区別。',
+  },
+  {
+    key: 'geography',
+    title: '地理・地名・交通',
+    href: `${base}/geography/`,
+    desc: '地名起源伝承、河川・海上交通、所在地比定の確度。',
+  },
+  {
+    key: 'site',
+    title: '古墳・遺跡・神社',
+    href: `${base}/sites/`,
+    desc: '発掘調査報告書や公的資料に基づく現地・遺跡の知見。',
+  },
+  {
+    key: 'essay',
+    title: '横断考察',
+    href: `${base}/essays/`,
+    desc: '複数地域・複数史料を比較する横断的な論考。',
+  },
+] as const;
+
+const items =
+  mode === 'regions'
+    ? regionDefs.map((def) => ({
+        ...def,
+        count: publishedArticles.filter((e) => e.data.region === def.key).length,
+      }))
+    : themeDefs.map((def) => ({
+        ...def,
+        meta: undefined,
+        count: publishedArticles.filter((e) => e.data.type === def.key).length,
+      }));
+---
+
+<div class="archive-grid">
+  {items.map((item) => {
+    const hasPublished = item.count > 0;
+    return hasPublished ? (
+      <a class="archive-card" href={item.href}>
+        <div class="archive-card__head">
+          <p class="archive-card__title">{item.title}</p>
+          <span class="archive-badge archive-badge--published">公開記事 {item.count}件</span>
+        </div>
+        {item.meta && <p class="archive-card__meta">{item.meta}</p>}
+        <p class="archive-card__desc">{item.desc}</p>
+      </a>
+    ) : (
+      <div class="archive-card archive-card--empty" aria-disabled="true">
+        <div class="archive-card__head">
+          <p class="archive-card__title">{item.title}</p>
+          <span class="archive-badge archive-badge--pending">準備中（記事0件）</span>
+        </div>
+        {item.meta && <p class="archive-card__meta">{item.meta}</p>}
+        <p class="archive-card__desc">{item.desc}</p>
+      </div>
+    );
+  })}
+</div>
