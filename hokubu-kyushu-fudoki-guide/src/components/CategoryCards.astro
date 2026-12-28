@@ -8,7 +8,7 @@ interface Props {
 const { mode } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const ARTICLE_TYPES = new Set([
+const SUMMARY_TYPES = new Set([
   'fudoki',
   'historical',
   'worship',
@@ -18,8 +18,9 @@ const ARTICLE_TYPES = new Set([
 ]);
 
 const allDocs = await getCollection('docs');
-const publishedArticles = allDocs.filter(
-  (entry) => entry.data.draft !== true && entry.data.type !== undefined && ARTICLE_TYPES.has(entry.data.type)
+const publishedDocs = allDocs.filter((entry) => entry.data.draft !== true);
+const publishedSummary = publishedDocs.filter(
+  (entry) => entry.data.type !== undefined && SUMMARY_TYPES.has(entry.data.type)
 );
 
 const regionDefs = [
@@ -28,14 +29,14 @@ const regionDefs = [
     title: '肥前国',
     href: `${base}/fudoki/hizen/`,
     meta: '風土記本文が現存（省略・脱落・伝本差に留意）',
-    desc: '佐嘉郡・松浦地域など、現存本文の校訂・底本を確認のうえ収録します。',
+    desc: '総記・松浦郡・佐嘉郡ほか全11郡を、現存本文の底本・校訂本を確認のうえ収録します。',
   },
   {
     key: 'bungo',
     title: '豊後国',
     href: `${base}/fudoki/bungo/`,
     meta: '風土記本文が現存（省略・脱落・伝本差に留意）',
-    desc: '現存本文の底本・校訂本を確認しながら順次整備します。',
+    desc: '現存本文の底本・校訂本を確認しながら全8郡を順次整備します。',
   },
   {
     key: 'chikuzen',
@@ -95,15 +96,37 @@ const themeDefs = [
 
 const items =
   mode === 'regions'
-    ? regionDefs.map((def) => ({
-        ...def,
-        count: publishedArticles.filter((e) => e.data.region === def.key).length,
-      }))
-    : themeDefs.map((def) => ({
-        ...def,
-        meta: undefined,
-        count: publishedArticles.filter((e) => e.data.type === def.key).length,
-      }));
+    ? regionDefs.map((def) => {
+        const summary = publishedSummary.filter((e) => e.data.region === def.key).length;
+        const reading = publishedDocs.filter(
+          (e) => e.data.type === 'reading' && e.data.region === def.key
+        ).length;
+        const fiction = publishedDocs.filter(
+          (e) => e.data.type === 'fiction' && e.data.region === def.key
+        ).length;
+        const total = summary + reading + fiction;
+        const breakdown =
+          reading > 0 || fiction > 0
+            ? `（要約${summary}・現代語訳${reading}・小説${fiction}）`
+            : '';
+        return {
+          ...def,
+          href: summary > 0 ? def.href : `${base}/reading/${def.key}/`,
+          count: total,
+          badgeText: total > 0 ? `公開 ${total}件` : '準備中（記事0件）',
+          breakdown,
+        };
+      })
+    : themeDefs.map((def) => {
+        const count = publishedSummary.filter((e) => e.data.type === def.key).length;
+        return {
+          ...def,
+          meta: undefined,
+          count,
+          badgeText: count > 0 ? `公開記事 ${count}件` : '準備中（記事0件）',
+          breakdown: '',
+        };
+      });
 ---
 
 <div class="archive-grid">
@@ -113,16 +136,21 @@ const items =
       <a class="archive-card" href={item.href}>
         <div class="archive-card__head">
           <p class="archive-card__title">{item.title}</p>
-          <span class="archive-badge archive-badge--published">公開記事 {item.count}件</span>
+          <span class="archive-badge archive-badge--published">{item.badgeText}</span>
         </div>
-        {item.meta && <p class="archive-card__meta">{item.meta}</p>}
+        {item.meta && (
+          <p class="archive-card__meta">
+            {item.meta}
+            {item.breakdown && ` ${item.breakdown}`}
+          </p>
+        )}
         <p class="archive-card__desc">{item.desc}</p>
       </a>
     ) : (
       <div class="archive-card archive-card--empty" aria-disabled="true">
         <div class="archive-card__head">
           <p class="archive-card__title">{item.title}</p>
-          <span class="archive-badge archive-badge--pending">準備中（記事0件）</span>
+          <span class="archive-badge archive-badge--pending">{item.badgeText}</span>
         </div>
         {item.meta && <p class="archive-card__meta">{item.meta}</p>}
         <p class="archive-card__desc">{item.desc}</p>

@@ -62,23 +62,36 @@ export default defineConfig({
           ],
         },
         {
-          label: '読む用（三層試作）',
+          label: '読む用（現代語訳・小説）',
           items: [
+            { label: '読む用 総合案内（五か国）', slug: 'reading' },
             {
-              label: '現代語訳層（肥前国・松浦郡）',
-              items: [{ autogenerate: { directory: 'reading/hizen/matsura' } }],
-            },
-            {
-              label: '小説層・創作（肥前国・松浦郡）',
-              items: [{ autogenerate: { directory: 'fiction/hizen/matsura' } }],
-            },
-            {
-              label: '現代語訳層（肥前国・佐嘉郡）',
-              items: [{ autogenerate: { directory: 'reading/hizen/saga' } }],
-            },
-            {
-              label: '小説層・創作（肥前国・佐嘉郡）',
-              items: [{ autogenerate: { directory: 'fiction/hizen/saga' } }],
+              label: '肥前国（本文現存）',
+              collapsed: false,
+              items: [
+                { label: '肥前国 読む用一覧', slug: 'reading/hizen' },
+                { label: '総記：火の国の由来', slug: 'reading/hizen/sokki' },
+                {
+                  label: '佐嘉郡（現代語訳）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'reading/hizen/saga' } }],
+                },
+                {
+                  label: '佐嘉郡（小説層・創作）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'fiction/hizen/saga' } }],
+                },
+                {
+                  label: '松浦郡（現代語訳）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'reading/hizen/matsura' } }],
+                },
+                {
+                  label: '松浦郡（小説層・創作）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'fiction/hizen/matsura' } }],
+                },
+              ],
             },
           ],
         },
