@@ -19,11 +19,16 @@ const fudokiSummary = publishedDocs.filter(
   (e) => e.data.type !== undefined && SUMMARY_TYPES.has(e.data.type)
 ).length;
 const fudokiReading = publishedDocs.filter((e) => e.data.type === 'reading').length;
-const fudokiFiction = publishedDocs.filter((e) => e.data.type === 'fiction').length;
+const fudokiFiction = publishedDocs.filter(
+  (e) => e.data.type === 'fiction' && !e.id.startsWith('fiction/crossover/')
+).length;
 const kojikiCount = publishedDocs.filter((e) => e.data.type === 'kojiki').length;
 const nihonShokiCount = publishedDocs.filter((e) => e.data.type === 'nihon-shoki').length;
 
 const fudokiTotal = fudokiSummary + fudokiReading + fudokiFiction;
+const crossoverCount = publishedDocs.filter(
+  (e) => e.data.type === 'fiction' && e.id.startsWith('fiction/crossover/')
+).length;
 const books = [
   {
     title: '『風土記』（北部九州五か国）',
@@ -66,4 +71,10 @@ const books = [
 </div>
 <p class="archive-card__meta" style="margin-top:0.5rem;">
   ※『風土記』『古事記』『日本書紀』は成立事情・視点が異なります。記述が異なる場合も、いずれか一方を「正しい話」とせず3書を並列に保持します。
+  {crossoverCount > 0 && (
+    <>
+      {' '}
+      3書を横断する創作読み物：<a href={`${base}/fiction/crossover/`}>クロスオーバー小説（{crossoverCount}編公開中）</a>。
+    </>
+  )}
 </p>

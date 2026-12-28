@@ -77,6 +77,13 @@ export default defineConfig({
           ],
         },
         {
+          label: 'クロスオーバー小説（創作）',
+          items: [
+            { label: 'クロスオーバー小説 案内', slug: 'fiction/crossover' },
+            { label: '1. 魚は約束を覚えている（神功皇后）', slug: 'fiction/crossover/jingu-fish-remembers' },
+          ],
+        },
+        {
           label: '読む用（現代語訳・小説）',
           items: [
             { label: '読む用 総合案内（五か国）', slug: 'reading' },
