@@ -11,9 +11,36 @@ edition:
   volume: 1冊（請求記号 Y1392-001）
   isbn_or_identifier: "DOI:10.20730/200017457"
 
+collation_editions:
+  - title: 国宝『肥前国風土記』（猪熊本・平安時代末期写本）
+    editor_or_translator: 個人蔵（香川県猪熊家所蔵／香川県立ミュージアム寄託）
+    publisher: ""
+    publication_year: 平安時代末期
+    volume: 1帖（縦23.7cm×横15.9cm、一頁8行・一行18字、奥書「校合了」）
+    isbn_or_identifier: "国宝（書跡・典籍）"
+    url: "https://saga-museum.jp/museum/report/museum-diary/2020/10/003457.html"
+    notes: "肥前国風土記の最善古写本。本文照合の基準写本として位置づけ、WEB原文転載にはPD刊本（寛政12年・荒木田久老校刊本）を併用。東かがわ市公式文化財一覧・文化遺産DB（播磨国風土記解説内言及）で確認。"
+  - title: 豊後国風土記 肥前国風土記
+    editor_or_translator: 矢嶋泉・沖森卓也・佐藤信 著・編
+    publisher: 山川出版社
+    publication_year: "2008-01-31"
+    volume: A5判・112頁
+    isbn_or_identifier: "ISBN:978-4-634-59393-0"
+    url: "https://onlineshop.yamakawa.co.jp/product/59393"
+    notes: "猪熊本を尊重した現代校訂本文・訓読（照合・異同確認専用、転載不可。個別ページ番号は実本確認後に記事側へ記入）。"
+
 digital_references:
   - label: 国文学研究資料館 国書データベース「肥前国風土記」（書誌ID 200017457）
     url: "https://kokusho.nijl.ac.jp/biblio/200017457"
+    accessed_date: "2026-12-28"
+  - label: 東かがわ市公式「東かがわ市の文化財一覧（指定・登録）」（国宝・肥前国風土記）
+    url: "https://www.higashikagawa.jp/soshikikarasagasu/shogaigakushuka/gyomuannai/8/1/1085.html"
+    accessed_date: "2026-12-28"
+  - label: 佐賀県立博物館「国宝『肥前国風土記』」（猪熊本・香川県立ミュージアム寄託解説）
+    url: "https://saga-museum.jp/museum/report/museum-diary/2020/10/003457.html"
+    accessed_date: "2026-12-28"
+  - label: 文化遺産データベース「播磨国風土記」（香川県猪熊家所蔵『肥前国風土記』言及）
+    url: "https://online.bunka.go.jp/db/heritages/detail/148848"
     accessed_date: "2026-12-28"
   - label: 維基文庫「古風土記/肥前國風土記」（漢文翻刻参照）
     url: "https://zh.wikisource.org/wiki/%E5%8F%A4%E9%A2%A8%E5%9C%9F%E8%A8%98/%E8%82%A5%E5%89%8D%E5%9C%8B%E9%A2%A8%E5%9C%9F%E8%A8%98"
@@ -22,7 +49,7 @@ digital_references:
 usage:
   text_reproduction: allowed
   translation_reproduction: not_allowed
-  notes: "国書データベース掲載画像は「制限なく自由に利活用いただけます」と明記。現代語訳は既存訳を転載せず独自要約とする。"
+  notes: "最善古写本は国宝『肥前国風土記』（猪熊本・平安時代末期写本）。Web上の原文電子化参照にはパブリックドメインの寛政12年（1800）荒木田久老校刊本（国書DB画像「制限なく自由に利活用いただけます」）を用い、現代校訂本（山川出版社2008年・岩波1958年・小学館1997年）は異同確認専用とする。現代語訳は既存訳を転載せず独自訳とする。"
 
 verification:
   status: verified

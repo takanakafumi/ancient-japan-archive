@@ -12,8 +12,8 @@
     "fictionCount": 12,
     "themeAndSourceCount": 15,
     "placeCount": 123,
-    "sourceCount": 16,
-    "verifiedSourceCount": 16
+    "sourceCount": 17,
+    "verifiedSourceCount": 17
   },
   "articles": [
     {
@@ -4300,6 +4300,26 @@
       ]
     },
     {
+      "id": "fudoki-yamakawa-2008",
+      "title": "豊後国風土記・肥前国風土記（沖森卓也・佐藤信・矢嶋泉 著・編）",
+      "source_type": "research",
+      "preservation": "not_applicable",
+      "work_period": "2008年",
+      "verification_status": "verified",
+      "digital_references": [
+        {
+          "label": "山川出版社オンラインショップ『豊後国風土記 肥前国風土記』",
+          "url": "https://onlineshop.yamakawa.co.jp/product/59393",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "山川出版社オンラインショップ『風土記』（合冊版・旧4冊の刊行経緯記載）",
+          "url": "https://onlineshop.yamakawa.co.jp/product/59084",
+          "accessed_date": "2026-12-28"
+        }
+      ]
+    },
+    {
       "id": "hizen-fudoki-saga-museum",
       "title": "佐賀県立博物館「国宝『肥前国風土記』の展示は18日（日）まで」",
       "source_type": "official",
@@ -4325,6 +4345,21 @@
         {
           "label": "国文学研究資料館 国書データベース「肥前国風土記」（書誌ID 200017457）",
           "url": "https://kokusho.nijl.ac.jp/biblio/200017457",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "東かがわ市公式「東かがわ市の文化財一覧（指定・登録）」（国宝・肥前国風土記）",
+          "url": "https://www.higashikagawa.jp/soshikikarasagasu/shogaigakushuka/gyomuannai/8/1/1085.html",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "佐賀県立博物館「国宝『肥前国風土記』」（猪熊本・香川県立ミュージアム寄託解説）",
+          "url": "https://saga-museum.jp/museum/report/museum-diary/2020/10/003457.html",
+          "accessed_date": "2026-12-28"
+        },
+        {
+          "label": "文化遺産データベース「播磨国風土記」（香川県猪熊家所蔵『肥前国風土記』言及）",
+          "url": "https://online.bunka.go.jp/db/heritages/detail/148848",
           "accessed_date": "2026-12-28"
         },
         {
