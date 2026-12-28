@@ -1,41 +1,178 @@
 ---
 import { getCollection } from 'astro:content';
+import { normalizeDocSlug } from '../utils/archive';
 
 interface Props {
   related?: string[];
+  sourceRefs?: string[];
+  currentSlug?: string;
+  enableBacklinks?: boolean;
 }
 
-const { related = [] } = Astro.props;
+const {
+  related = [],
+  sourceRefs = [],
+  currentSlug = '',
+  enableBacklinks = false,
+} = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const normalizedSlugs = [...new Set(related.map((s) => s.replace(/^\/+|\/+$/g, '')).filter(Boolean))];
-const allDocs = normalizedSlugs.length > 0 ? await getCollection('docs') : [];
+const normalizeList = (list: string[]) => [
+  ...new Set(list.map((s) => normalizeDocSlug(String(s))).filter(Boolean)),
+];
+
+const normalizedSourceRefs = normalizeList(sourceRefs);
+const normalizedRelated = normalizeList(related);
+const normalizedCurrent = currentSlug ? normalizeDocSlug(currentSlug) : '';
+
+const needsDocs =
+  normalizedSourceRefs.length > 0 ||
+  normalizedRelated.length > 0 ||
+  (enableBacklinks && Boolean(normalizedCurrent));
+
+const allDocs = needsDocs ? await getCollection('docs') : [];
+const publishedDocs = allDocs.filter((entry) => entry.data.draft !== true);
 const docMap = new Map(
-  allDocs
-    .filter((entry) => entry.data.draft !== true)
-    .map((entry) => {
-      const slug = entry.id === 'index' ? '' : entry.id.replace(/\/index$/, '');
-      return [slug, entry];
-    })
+  publishedDocs.map((entry) => [normalizeDocSlug(entry.id), entry])
 );
 
-const items = normalizedSlugs
-  .map((slug) => ({ slug, entry: docMap.get(slug) }))
-  .filter((item): item is { slug: string; entry: NonNullable<typeof item.entry> } => Boolean(item.entry));
+const typeBadgeInfo = (type?: string): { label: string; className: string } | null => {
+  switch (type) {
+    case 'kojiki':
+      return { label: '古事記', className: 'archive-badge--kiki' };
+    case 'nihon-shoki':
+      return { label: '日本書紀', className: 'archive-badge--kiki' };
+    case 'reading':
+      return { label: '風土記・現代語訳', className: 'archive-badge--published' };
+    case 'fiction':
+      return { label: '小説層（創作）', className: 'archive-badge--fiction' };
+    case 'fudoki':
+      return { label: '風土記・原文層', className: '' };
+    case 'essay':
+      return { label: '横断考察', className: '' };
+    default:
+      return null;
+  }
+};
+
+const pickItems = (slugs: string[]) =>
+  slugs
+    .map((slug) => ({ slug, entry: docMap.get(slug) }))
+    .filter(
+      (item): item is { slug: string; entry: NonNullable<typeof item.entry> } =>
+        Boolean(item.entry)
+    );
+
+const sourceRefItems = pickItems(normalizedSourceRefs);
+const sourceRefSlugSet = new Set(sourceRefItems.map((i) => i.slug));
+const relatedItems = pickItems(normalizedRelated).filter(
+  (i) => !sourceRefSlugSet.has(i.slug)
+);
+const forwardSlugSet = new Set([
+  ...sourceRefSlugSet,
+  ...relatedItems.map((i) => i.slug),
+  normalizedCurrent,
+]);
+
+const backlinkItems =
+  enableBacklinks && normalizedCurrent
+    ? publishedDocs
+        .map((entry) => ({ slug: normalizeDocSlug(entry.id), entry }))
+        .filter(({ slug, entry }) => {
+          if (!slug || forwardSlugSet.has(slug)) return false;
+          const refsRelated = (entry.data.related ?? []).map((s) => normalizeDocSlug(s));
+          const refsSourceRefs = (entry.data.source_refs ?? []).map((s) =>
+            normalizeDocSlug(s)
+          );
+          const refsReadingRef = entry.data.reading_ref
+            ? normalizeDocSlug(entry.data.reading_ref)
+            : '';
+          return (
+            refsRelated.includes(normalizedCurrent) ||
+            refsSourceRefs.includes(normalizedCurrent) ||
+            refsReadingRef === normalizedCurrent
+          );
+        })
+        .sort((a, b) => a.slug.localeCompare(b.slug))
+    : [];
 ---
 
-{items.length > 0 && (
+{sourceRefItems.length > 0 && (
+  <section class="archive-article-meta" aria-labelledby="source-refs-heading">
+    <h2 id="source-refs-heading" class="archive-article-meta__heading">
+      この小説の典拠（基盤層：風土記・古事記・日本書紀）
+    </h2>
+    <ul class="archive-article-meta__list archive-article-meta__list--grid">
+      {sourceRefItems.map(({ slug, entry }) => {
+        const href = slug ? `${base}/${slug}/` : `${base}/`;
+        const badge = typeBadgeInfo(entry.data.type);
+        return (
+          <li>
+            <a class="archive-card archive-card--compact" href={href}>
+              <div class="archive-card__head">
+                <p class="archive-card__title">{entry.data.title}</p>
+                {badge && (
+                  <span class:list={['archive-badge', badge.className]}>{badge.label}</span>
+                )}
+              </div>
+              {entry.data.description && (
+                <p class="archive-card__desc">{entry.data.description}</p>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+{relatedItems.length > 0 && (
   <section class="archive-article-meta" aria-labelledby="related-articles-heading">
     <h2 id="related-articles-heading" class="archive-article-meta__heading">
       関連記事・案内
     </h2>
     <ul class="archive-article-meta__list archive-article-meta__list--grid">
-      {items.map(({ slug, entry }) => {
+      {relatedItems.map(({ slug, entry }) => {
         const href = slug ? `${base}/${slug}/` : `${base}/`;
+        const badge = typeBadgeInfo(entry.data.type);
         return (
           <li>
             <a class="archive-card archive-card--compact" href={href}>
-              <p class="archive-card__title">{entry.data.title}</p>
+              <div class="archive-card__head">
+                <p class="archive-card__title">{entry.data.title}</p>
+                {badge && (
+                  <span class:list={['archive-badge', badge.className]}>{badge.label}</span>
+                )}
+              </div>
+              {entry.data.description && (
+                <p class="archive-card__desc">{entry.data.description}</p>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+{backlinkItems.length > 0 && (
+  <section class="archive-article-meta" aria-labelledby="backlinks-heading">
+    <h2 id="backlinks-heading" class="archive-article-meta__heading">
+      他書・関連段・小説からの参照（自動接続）
+    </h2>
+    <ul class="archive-article-meta__list archive-article-meta__list--grid">
+      {backlinkItems.map(({ slug, entry }) => {
+        const href = slug ? `${base}/${slug}/` : `${base}/`;
+        const badge = typeBadgeInfo(entry.data.type);
+        return (
+          <li>
+            <a class="archive-card archive-card--compact" href={href}>
+              <div class="archive-card__head">
+                <p class="archive-card__title">{entry.data.title}</p>
+                {badge && (
+                  <span class:list={['archive-badge', badge.className]}>{badge.label}</span>
+                )}
+              </div>
               {entry.data.description && (
                 <p class="archive-card__desc">{entry.data.description}</p>
               )}

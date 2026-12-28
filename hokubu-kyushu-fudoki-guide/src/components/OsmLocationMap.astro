@@ -18,9 +18,18 @@ interface Props {
   center: [number, number];
   zoom: number;
   places: MapPlace[];
+  nameColumnLabel?: string;
 }
 
-const { id, title, caption, center, zoom, places } = Astro.props;
+const {
+  id,
+  title,
+  caption,
+  center,
+  zoom,
+  places,
+  nameColumnLabel = '風土記の地名',
+} = Astro.props;
 const payload = JSON.stringify({ id, center, zoom, places });
 ---
 
@@ -46,7 +55,7 @@ const payload = JSON.stringify({ id, center, zoom, places });
   <table class="archive-status-table osm-table">
     <thead>
       <tr>
-        <th scope="col">風土記の地名</th>
+        <th scope="col">{nameColumnLabel}</th>
         <th scope="col">現代の比定地</th>
         <th scope="col">確度</th>
         <th scope="col">補足</th>

@@ -19,6 +19,8 @@ const ARTICLE_TYPES = new Set([
   'essay',
   'reading',
   'fiction',
+  'kojiki',
+  'nihon-shoki',
 ]);
 
 function walkFiles(dir, extensions) {
@@ -127,30 +129,53 @@ for (const file of walkFiles(docsDir, ['.md', '.mdx']).sort()) {
     title: data.title ?? '',
     description: data.description ?? '',
     type: data.type,
-    layer: data.layer ?? (data.type === 'reading' || data.type === 'fiction' ? data.type : 'source'),
+    layer:
+      data.layer ??
+      (data.type === 'fiction'
+        ? 'fiction'
+        : data.type === 'reading' || data.type === 'kojiki' || data.type === 'nihon-shoki'
+          ? 'reading'
+          : 'source'),
     region: data.region ?? null,
     county: data.county ?? null,
     source_status: data.source_status ?? null,
+    locator: data.locator ?? null,
+    variants: Array.isArray(data.variants) ? data.variants : [],
+    edition_pages: typeof data.edition_pages === 'string' ? data.edition_pages : null,
     tags: Array.isArray(data.tags) ? data.tags : [],
     sources: Array.isArray(data.sources) ? data.sources : [],
     source_ref: data.source_ref ?? null,
     reading_ref: data.reading_ref ?? null,
     fiction_ref: data.fiction_ref ?? null,
+    source_refs: Array.isArray(data.source_refs) ? data.source_refs : [],
   };
   articles.push(article);
   places.push(...extractPlacesFromMdx(body, article));
 }
 
+const fudokiReadingCount = articles.filter((a) => a.type === 'reading').length;
+const kojikiCount = articles.filter((a) => a.type === 'kojiki').length;
+const nihonShokiCount = articles.filter((a) => a.type === 'nihon-shoki').length;
+
 const payload = {
-  schemaVersion: '1.0.0',
+  schemaVersion: '1.1.0',
   archiveTitle: '北部九州 古代風土記案内',
   siteUrl: SITE_ORIGIN,
   licenseNote: 'メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。',
   summary: {
     articleCount: articles.length,
-    readingCount: articles.filter((a) => a.type === 'reading').length,
+    fudokiReadingCount,
+    kojikiCount,
+    nihonShokiCount,
+    readingCount: fudokiReadingCount + kojikiCount + nihonShokiCount,
     fictionCount: articles.filter((a) => a.type === 'fiction').length,
-    themeAndSourceCount: articles.filter((a) => a.type !== 'reading' && a.type !== 'fiction').length,
+    themeAndSourceCount: articles.filter(
+      (a) =>
+        a.type !== 'reading' &&
+        a.type !== 'fiction' &&
+        a.type !== 'kojiki' &&
+        a.type !== 'nihon-shoki'
+    ).length,
     placeCount: places.length,
     sourceCount: sources.length,
     verifiedSourceCount: sources.filter((s) => s.verification_status === 'verified').length,

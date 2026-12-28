@@ -24,27 +24,32 @@ Astro + Starlight の標準構成に合わせ、コンテンツは `src/content/
 - `site`：古墳・遺跡・神社等の場所
 - `essay`：複数記事・史料を横断する考察
 - `reading`：読む用・現代語訳層（忠実な現代語訳・原文対照・読み仮名・象徴人物解説・地図・構造図）
-- `fiction`：読む用・小説層（創作明示・素材の条への `reading_ref` 必須・人物イメージ挿絵は本層のみ許可）
+- `fiction`：読む用・小説層（創作明示・素材の条への `reading_ref` またはクロスオーバー時の `source_refs` 必須・人物イメージ挿絵は本層のみ許可）
+- `kojiki`：『古事記』（九州関係段）の読む用・原文対照記事（`locator` / `variants` / `edition_pages` 必須）
+- `nihon-shoki`：『日本書紀』（九州関係条）の読む用・原文対照記事（`一書`・`一云` 等の異伝分離表示、`locator` / `variants` / `edition_pages` 必須）
 
 ### 非記事ページ（トップ・導入・一覧）
 
-- `index`：トップページ、国別入口ページ、テーマ別入口ページ、郡別読む用入口ページ
+- `index`：トップページ、国別入口ページ、テーマ別入口ページ、郡別読む用入口ページ、`kojiki/`・`nihon-shoki/` 案内ページ
 - `guide`：サイト案内、風土記の読み方、編集方針などの解説ページ
 
 Starlight の `index.mdx` 等のスプラッシュ／一覧ページでは、`type` を `index` または `guide`（あるいは未指定）とし、記事ページ用の必須項目（`region` / `source_status`）を強制しない。
 
-読む用・三層構成では、任意の補助フィールドとして `layer`（`source` / `reading` / `fiction`）・`county`・`source_ref`・`reading_ref`（`type: fiction` では必須）・`fiction_ref` を利用できる。
+読む用・三層構成および3書並列構成では、補助フィールドとして `layer`（`source` / `reading` / `fiction`）・`county`・`source_ref`・`reading_ref`・`fiction_ref`・`source_refs`（複数書物を横断する小説層が基盤層の各条・段へ戻るための参照配列）・`locator`・`variants`・`edition_pages` を利用できる。
 
 ## 3. 地域コード（`region`）
 
-`region` は以下のいずれか。
+`region` は単一値または配列（複数地域指定可）で以下のコードを使用する。既存の単一値指定と後方互換。
 
 - `chikuzen`
 - `chikugo`
 - `buzen`
 - `bungo`
 - `hizen`
-- `cross-regional`：複数地域を横断する記事
+- `cross-regional`：五か国を横断する記事
+- `kyushu-wide`：九州広域に関わる記紀の段・条
+- `outside-5-provinces`：北部九州五か国外（穴門・日向・新羅・大和など）を含む記事
+- `unknown`：所在地が特定不能な場合
 
 ディレクトリ名・ID・URLスラッグもこの綴りに統一する。`chikzen` のような誤記を使用しない。
 
@@ -99,12 +104,15 @@ related:
 ### 必須（記事ページ）
 
 - `title`（Starlight 標準）
-- `type`（記事種別6種のいずれか）
-- `region`
+- `type`（記事種別10種のいずれか）
+- `region`（単一値または1件以上の配列）
 - `source_status`
-- 本文の `## 概要`
-- 本文の `## 史料に書かれていること`
-- 本文の `## 出典・残存状況`
+- `kojiki` / `nihon-shoki` では追加で `locator`（非空文字列）・`variants`（配列、該当なしは `[]`）・`edition_pages`（文字列、実本未確認時は `""`）が必須
+- `fiction` では `reading_ref` または `source_refs`（1件以上）が必須
+- 本文の必須セクション：
+  - `reading` / `kojiki` / `nihon-shoki`：`## 現代語訳` / `## 原文（対照）` / `## 出典・残存状況`
+  - `fiction`：必須固定見出しなし（ただし本文中に「創作」の明示が必須）
+  - その他（`fudoki` / `historical` / `worship` / `geography` / `site` / `essay`）：`## 概要` / `## 史料に書かれていること` / `## 出典・残存状況`
 
 ### 任意（記事ページ）
 
@@ -113,7 +121,8 @@ related:
 - `period`
 - `tags`
 - `sources`（出典台帳 `src/data/sources/` のID参照）
-- `related`
+- `related`（順方向の相互参照。相手側ページにはビルド時に「他書・関連段・小説からの参照（自動接続）」として逆リンクを自動生成するため、既存記事の手動二重管理は不要）
+- `source_refs`（クロスオーバー小説等から複数の基盤記事へ直接戻るための参照配列）
 
 非記事ページ（`type: index` / `type: guide` または未指定）では、Starlight 標準の `title` のみ必須とし、`region` / `source_status` および上記本文3セクションを強制しない。
 

@@ -19,6 +19,8 @@ const ARTICLE_TYPES = new Set([
   'essay',
   'reading',
   'fiction',
+  'kojiki',
+  'nihon-shoki',
 ]);
 
 const REQUIRED_HEADINGS = [
@@ -186,33 +188,65 @@ for (const doc of docs) {
     }
   }
 
+  if (Array.isArray(doc.data.source_refs)) {
+    for (const refSlug of doc.data.source_refs) {
+      const normalized = String(refSlug).replace(/^\/+|\/+$/g, '');
+      if (!publishedSlugs.has(normalized)) {
+        errors.push(
+          `${doc.relPath}: source_refs に存在しない、または非公開（draft）のスラッグ '${refSlug}' が指定されています`
+        );
+      }
+    }
+  }
+
   if (!isDraft && isArticle) {
     if (/^# /m.test(doc.body)) {
       errors.push(`${doc.relPath}: 本文内に H1（# ）が含まれています（Frontmatter title と重複します）`);
     }
-    const required =
-      doc.data.type === 'reading'
-        ? REQUIRED_READING_HEADINGS
-        : doc.data.type === 'fiction'
-          ? []
-          : REQUIRED_HEADINGS;
+    const isReadingLike =
+      doc.data.type === 'reading' ||
+      doc.data.type === 'kojiki' ||
+      doc.data.type === 'nihon-shoki';
+    const required = isReadingLike
+      ? REQUIRED_READING_HEADINGS
+      : doc.data.type === 'fiction'
+        ? []
+        : REQUIRED_HEADINGS;
     for (const heading of required) {
       const pattern = new RegExp(`^${heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm');
       if (!pattern.test(doc.body)) {
         errors.push(`${doc.relPath}: 公開記事に必須セクション '${heading}' がありません`);
       }
     }
-    if (doc.data.type === 'reading') {
+    if (isReadingLike) {
       if (doc.body.includes('/images/fiction/')) {
         errors.push(
-          `${doc.relPath}: 現代語訳層（type: reading）で小説層専用画像（/images/fiction/）は参照できません`
+          `${doc.relPath}: 現代語訳・記紀記事（type: ${doc.data.type}）で小説層専用画像（/images/fiction/）は参照できません`
         );
       }
     }
+    if (doc.data.type === 'kojiki' || doc.data.type === 'nihon-shoki') {
+      if (typeof doc.data.locator !== 'string' || !doc.data.locator.trim()) {
+        errors.push(`${doc.relPath}: 記紀記事（type: ${doc.data.type}）では locator が必須です`);
+      }
+      if (!Array.isArray(doc.data.variants)) {
+        errors.push(`${doc.relPath}: 記紀記事（type: ${doc.data.type}）では variants 配列（該当なしは []）が必須です`);
+      }
+      if (typeof doc.data.edition_pages !== 'string') {
+        errors.push(`${doc.relPath}: 記紀記事（type: ${doc.data.type}）では edition_pages 文字列（未確認時は ""）が必須です`);
+      }
+    }
     if (doc.data.type === 'fiction') {
-      if (!doc.data.reading_ref || !publishedSlugs.has(String(doc.data.reading_ref).replace(/^\/+|\/+$/g, ''))) {
+      const hasValidReadingRef =
+        typeof doc.data.reading_ref === 'string' &&
+        publishedSlugs.has(doc.data.reading_ref.replace(/^\/+|\/+$/g, ''));
+      const hasValidSourceRefs =
+        Array.isArray(doc.data.source_refs) &&
+        doc.data.source_refs.length > 0 &&
+        doc.data.source_refs.every((s) => publishedSlugs.has(String(s).replace(/^\/+|\/+$/g, '')));
+      if (!hasValidReadingRef && !hasValidSourceRefs) {
         errors.push(
-          `${doc.relPath}: 小説層（type: fiction）は公開中の reading_ref を指定する必要があります`
+          `${doc.relPath}: 小説層（type: fiction）は公開中の reading_ref または source_refs（1件以上）を指定する必要があります`
         );
       }
       if (!doc.body.includes('創作')) {

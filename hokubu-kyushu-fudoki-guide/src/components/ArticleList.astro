@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { hasRegion, type RegionCode } from '../utils/archive';
 
 interface Props {
-  region?: 'chikuzen' | 'chikugo' | 'buzen' | 'bungo' | 'hizen' | 'cross-regional';
-  articleType?: 'fudoki' | 'historical' | 'worship' | 'geography' | 'site' | 'essay';
+  region?: RegionCode;
+  articleType?: 'fudoki' | 'historical' | 'worship' | 'geography' | 'site' | 'essay' | 'kojiki' | 'nihon-shoki';
 }
 
 const { region, articleType } = Astro.props;
@@ -22,8 +23,13 @@ const articles = allDocs
     if (entry.data.draft) return false;
     const t = entry.data.type;
     if (!t || t === 'index' || t === 'guide') return false;
-    if (!articleType && (t === 'reading' || t === 'fiction')) return false;
-    if (region && entry.data.region !== region) return false;
+    if (
+      !articleType &&
+      (t === 'reading' || t === 'fiction' || t === 'kojiki' || t === 'nihon-shoki')
+    ) {
+      return false;
+    }
+    if (region && !hasRegion(entry.data.region, region)) return false;
     if (articleType && t !== articleType) return false;
     return true;
   })

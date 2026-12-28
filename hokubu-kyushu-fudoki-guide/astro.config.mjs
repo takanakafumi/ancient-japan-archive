@@ -62,6 +62,21 @@ export default defineConfig({
           ],
         },
         {
+          label: '古事記（九州関係）',
+          items: [
+            { label: '古事記 案内（九州関係）', slug: 'kojiki' },
+            { label: '中巻・仲哀天皇段（神功皇后）', slug: 'kojiki/chuai-01-jingu' },
+          ],
+        },
+        {
+          label: '日本書紀（九州関係）',
+          items: [
+            { label: '日本書紀 案内（九州関係）', slug: 'nihon-shoki' },
+            { label: '巻第八・仲哀天皇紀（8年正月〜9年2月条）', slug: 'nihon-shoki/chuai-01-kyushu' },
+            { label: '巻第九・神功皇后摂政前紀（9年2月〜12月条）', slug: 'nihon-shoki/jingu-01-expedition' },
+          ],
+        },
+        {
           label: '読む用（現代語訳・小説）',
           items: [
             { label: '読む用 総合案内（五か国）', slug: 'reading' },

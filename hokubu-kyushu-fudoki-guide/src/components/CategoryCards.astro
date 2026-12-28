@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { hasRegion } from '../utils/archive';
 
 interface Props {
   mode: 'regions' | 'themes';
@@ -97,12 +98,12 @@ const themeDefs = [
 const items =
   mode === 'regions'
     ? regionDefs.map((def) => {
-        const summary = publishedSummary.filter((e) => e.data.region === def.key).length;
+        const summary = publishedSummary.filter((e) => hasRegion(e.data.region, def.key)).length;
         const reading = publishedDocs.filter(
-          (e) => e.data.type === 'reading' && e.data.region === def.key
+          (e) => e.data.type === 'reading' && hasRegion(e.data.region, def.key)
         ).length;
         const fiction = publishedDocs.filter(
-          (e) => e.data.type === 'fiction' && e.data.region === def.key
+          (e) => e.data.type === 'fiction' && hasRegion(e.data.region, def.key)
         ).length;
         const total = summary + reading + fiction;
         const breakdown =
