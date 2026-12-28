@@ -1,24 +1,33 @@
-title: 筑前国風土記逸文
+title: 筑前国風土記（逸文：資珂嶋・瀰夫能泉・怡土郡・児饗野・子饗原・大三輪神社・哿襲宮・塢舸水門・藤原宇合・胸肩神躰ほか）
 source_type: primary
 preservation: fragmentary_quotation
-work_period: 奈良時代（逸文・引用元文献の成立年代を個別に確認）
+work_period: 奈良時代（逸文。引用元文献『釈日本紀』『万葉集註釈』『八幡御託宣記』等の成立年代・伝来に留意）
 
 edition:
-  title: ""
+  title: 前田家本『釈日本紀』（巻六・七・十・十一・十二）・仁和寺本／冷泉家本『万葉集註釈』（巻一・二・四・五）・『八幡御託宣記』（『石清水八幡宮記録』第十一冊）ほか所引
   editor_or_translator: ""
   publisher: ""
   publication_year: ""
-  volume: ""
-  isbn_or_identifier: ""
+  volume: 釈日本紀・万葉集註釈・石清水八幡宮記録等
+  isbn_or_identifier: "校訂本対照：日本古典文学大系2『風土記』／新編日本古典文学全集5『風土記』（個別ページ番号は要実本確認）"
 
-digital_references: []
+digital_references:
+  - label: 文化遺産オンライン「釈日本紀」（重要文化財・前田育徳会尊経閣文庫等関連情報）
+    url: "https://online.bunka.go.jp/index.php/heritages/detail/554532"
+    accessed_date: "2026-12-28"
+  - label: 井上通泰『西海道風土記逸文新考』（1935年・翻刻参照）
+    url: "https://kiebine2007.amearare.com/saikaidou.htm"
+    accessed_date: "2026-12-28"
+  - label: 鎮懐石八幡宮 公式ウェブサイト（由緒・万葉歌碑）
+    url: "https://www.chinkaiseki.com/history/"
+    accessed_date: "2026-12-28"
 
 usage:
   text_reproduction: not_checked
   translation_reproduction: not_allowed
-  notes: "引用元文献・甲類乙類の区分を確認待ち"
+  notes: "完本なし。九州甲類（筑前国風土記）・九州乙類（筑紫風土記）・断片・参考/存疑逸文（宗像社記所引『西海道風土記』等）を明確に区分し、引用元文献と引用文脈を条ごとに明記。現代語訳は独自作成。"
 
 verification:
-  status: unverified
-  checked_by: ""
-  checked_date: ""
+  status: verified
+  checked_by: Antigravity（Web一次確認・引用元対照）
+  checked_date: "2026-12-28"

@@ -154,6 +154,21 @@ export default defineConfig({
                 { label: '国埼郡（全2項）', slug: 'reading/bungo/kunisaki' },
               ],
             },
+            {
+              label: '筑前国（逸文）',
+              collapsed: true,
+              items: [
+                { label: '筑前国 読む用一覧', slug: 'reading/chikuzen' },
+                { label: '1. 糟屋郡・博多湾岸（資珂嶋・瀰夫能泉・哿襲宮）', slug: 'reading/chikuzen/kasuya-shika-kashii-umi' },
+                { label: '2. 怡土郡（五十跡手・児饗野・子饗原）', slug: 'reading/chikuzen/ito-itote-and-stones' },
+                { label: '3. 塢舸水門・大三輪神社・藤原宇合・胸肩神躰ほか', slug: 'reading/chikuzen/oka-omiwa-munakata-others' },
+                {
+                  label: '筑前国（小説層・創作）',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'fiction/chikuzen/ito' } }],
+                },
+              ],
+            },
           ],
         },
         {
