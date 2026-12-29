@@ -4,14 +4,14 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 86,
+    "articleCount": 90,
     "fudokiReadingCount": 36,
-    "kojikiCount": 6,
-    "nihonShokiCount": 11,
-    "readingCount": 53,
+    "kojikiCount": 8,
+    "nihonShokiCount": 13,
+    "readingCount": 57,
     "fictionCount": 18,
     "themeAndSourceCount": 15,
-    "placeCount": 166,
+    "placeCount": 178,
     "sourceCount": 17,
     "verifiedSourceCount": 17
   },
@@ -1125,6 +1125,77 @@
       "source_refs": []
     },
     {
+      "slug": "kojiki/jindai-04-tenson",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-04-tenson/",
+      "title": "上巻・天孫降臨段（竺紫日向の高千穂・笠紗御前・木花之佐久夜毘売）",
+      "description": "『古事記』上巻・天孫降臨段。天津日子番能迩迩藝命が竺紫日向之高千穂之久士布流多気に降り、猿田毘古・笠紗御前・木花之佐久夜毘売（神阿多都比売）・無戸八尋殿での三子誕生（火照・火須勢理・火遠理）に至る段を、現代語訳・地図・関係図・原文対照付きで収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "上巻・天孫降臨〜木花之佐久夜毘売の出産段",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "上巻",
+        "天孫降臨",
+        "高千穂",
+        "久士布流多気",
+        "笠紗御前",
+        "木花之佐久夜毘売",
+        "石長比売",
+        "隼人阿多君"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "kojiki/jindai-05-umisachi",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-05-umisachi/",
+      "title": "上巻・海幸山幸〜鵜葺草葺不合命段（綿津見宮・豊玉毗売・日向三代）",
+      "description": "『古事記』上巻・海幸山幸（火照命・火遠理命）から鵜葺草葺不合命・玉依毗売・四子（五瀬命〜若御毛沼命）誕生までの段を、現代語訳・関係図・地図・原文対照付きで収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "上巻・海幸山幸〜鵜葺草葺不合命段（上巻末尾）",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "上巻",
+        "海幸山幸",
+        "火遠理命",
+        "火照命",
+        "綿津見宮",
+        "豊玉毗売",
+        "玉依毗売",
+        "塩盈珠",
+        "鵜葺草葺不合命"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
       "slug": "kojiki/keiko-01-yamatotakeru",
       "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/keiko-01-yamatotakeru/",
       "title": "中巻・景行天皇段（倭建命・熊曾建討伐）",
@@ -1347,6 +1418,88 @@
         "胸肩君",
         "筑紫水沼君",
         "海北道中"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/jindai-04-tenson",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-04-tenson/",
+      "title": "巻第二・神代下 第9段（天孫降臨・日向襲之高千穂峯：本文・主要一書）",
+      "description": "『日本書紀』巻第二・神代下 第9段（天孫降臨）の本文および、九州降臨に関わる主要一書（一書第1：猿田大神と槵觸之峯／一書第3：竹屋／一書第4：天忍日命・大来目・槵日二上峯／一書第6：添山峯・豊吾田津姫）をKikiVariantBoxで完全分離して収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第二・神代下 第9段（天孫降臨：本文・一書第1・第3・第4・第6抜粋）",
+      "variants": [
+        "一書第1：猿田大神の先導と筑紫日向高千穂槵觸之峯・猿女君",
+        "一書第3：竹刀で臍帯を切り竹林となった「竹屋」・狭名田・淳浪田",
+        "一書第4：大伴連遠祖天忍日命・来目部遠祖天槵津大来目が日向襲之高千穂槵日二上峯へ先導",
+        "一書第6：日向襲之高千穂添山峯・長屋之竹嶋・豊吾田津姫の歌謡"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第二",
+        "神代下",
+        "天孫降臨",
+        "高千穂峯",
+        "槵觸之峯",
+        "事勝国勝長狭",
+        "鹿葦津姫",
+        "天忍日命",
+        "隼人"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/jindai-05-umisachi",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-05-umisachi/",
+      "title": "巻第二・神代下 第10段（海幸山幸・日向吾平山上陵：本文・一書第1〜4）",
+      "description": "『日本書紀』巻第二・神代下 第10段（海幸山幸・鸕鷀草葺不合尊）の本文および4つの一書（一書第1：八尋大熊鰐／一書第2：口女魚・隼人狗人／一書第3：大亀・挙歌2首／一書第4：橘之小戸の八尋鰐・風招・俳優の所作）をKikiVariantBoxで完全分離して収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第二・神代下 第10段（海幸山幸：本文・一書第1〜4）〜巻第二末尾（吾平山上陵）",
+      "variants": [
+        "一書第1：五百箇竹林・大目麁籠・八尋大熊鰐・玉依姫による養育",
+        "一書第2：口女魚の御饌禁止・潮溢瓊・隼人の狗人奉仕",
+        "一書第3：川鴈を助ける・大亀に乗る豊玉姫・八尋大鰐・贈答挙歌2首",
+        "一書第4：橘之小戸の八尋鰐・風招（嘯）・俳優の溺れる所作・海陸不通の起源"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第二",
+        "神代下",
+        "海幸山幸",
+        "火闌降命",
+        "火火出見尊",
+        "吾田君小橋",
+        "隼人",
+        "豊玉姫",
+        "橘之小戸"
       ],
       "sources": [
         "nihon-shoki"
@@ -3377,6 +3530,91 @@
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-03-ukehi-munakata/"
     },
     {
+      "name": "高千穂候補A：霧島・高千穂峰",
+      "modern": "宮崎県高原町・鹿児島県霧島市境",
+      "lat": 31.886,
+      "lng": 130.919,
+      "radiusMeters": 4000,
+      "certainty": "有力説",
+      "note": "「襲（そ）」「槵日」の地名対応や笠沙への動線を重視する有力説。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-04-tenson",
+      "articleTitle": "上巻・天孫降臨段（竺紫日向の高千穂・笠紗御前・木花之佐久夜毘売）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-04-tenson/"
+    },
+    {
+      "name": "高千穂候補B：高千穂町",
+      "modern": "宮崎県西臼杵郡高千穂町（くしふる神社周辺）",
+      "lat": 32.712,
+      "lng": 131.307,
+      "radiusMeters": 4000,
+      "certainty": "有力説",
+      "note": "くしふる峰などの地名伝承を残す有力説。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-04-tenson",
+      "articleTitle": "上巻・天孫降臨段（竺紫日向の高千穂・笠紗御前・木花之佐久夜毘売）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-04-tenson/"
+    },
+    {
+      "name": "笠紗之御前（笠沙）",
+      "modern": "鹿児島県南さつま市笠沙町周辺",
+      "lat": 31.41,
+      "lng": 130.18,
+      "radiusMeters": 6000,
+      "certainty": "有力説",
+      "note": "薩摩半島南西部の海岸・半島部（阿多地域）に比定される。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-04-tenson",
+      "articleTitle": "上巻・天孫降臨段（竺紫日向の高千穂・笠紗御前・木花之佐久夜毘売）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-04-tenson/"
+    },
+    {
+      "name": "鵜戸（産殿伝承地）",
+      "modern": "宮崎県日南市（鵜戸神宮周辺）",
+      "lat": 31.65,
+      "lng": 131.466,
+      "radiusMeters": 3000,
+      "certainty": "候補",
+      "note": "鵜羽の産殿伝承と結びつけられる代表的な伝承地。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-05-umisachi",
+      "articleTitle": "上巻・海幸山幸〜鵜葺草葺不合命段（綿津見宮・豊玉毗売・日向三代）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-05-umisachi/"
+    },
+    {
+      "name": "阿多・隼人圏（火照命）",
+      "modern": "鹿児島県南さつま市〜霧島市周辺",
+      "lat": 31.5,
+      "lng": 130.4,
+      "radiusMeters": 12000,
+      "certainty": "候補",
+      "note": "火照命を祖とする隼人阿多君の本拠地域。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jindai-05-umisachi",
+      "articleTitle": "上巻・海幸山幸〜鵜葺草葺不合命段（綿津見宮・豊玉毗売・日向三代）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-05-umisachi/"
+    },
+    {
       "name": "周芳沙麼之浦",
       "modern": "山口県防府市三田尻周辺",
       "lat": 34.0455,
@@ -3700,6 +3938,125 @@
       "articleSlug": "nihon-shoki/jindai-03-ukehi-munakata",
       "articleTitle": "巻第一・神代上 第6段（誓約・宗像三女神：本文・一書第1〜3）",
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-03-ukehi-munakata/"
+    },
+    {
+      "name": "高千穂峯（霧島説）",
+      "modern": "宮崎県高原町・鹿児島県霧島市境",
+      "lat": 31.886,
+      "lng": 130.919,
+      "radiusMeters": 4000,
+      "certainty": "有力説",
+      "note": "襲之高千穂・槵日二上・添山などの表記と重ねられる。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-04-tenson",
+      "articleTitle": "巻第二・神代下 第9段（天孫降臨・日向襲之高千穂峯：本文・主要一書）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-04-tenson/"
+    },
+    {
+      "name": "高千穂（高千穂町説）",
+      "modern": "宮崎県西臼杵郡高千穂町",
+      "lat": 32.712,
+      "lng": 131.307,
+      "radiusMeters": 4000,
+      "certainty": "有力説",
+      "note": "一書第1「槵觸之峯」と重ねられる。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-04-tenson",
+      "articleTitle": "巻第二・神代下 第9段（天孫降臨・日向襲之高千穂峯：本文・主要一書）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-04-tenson/"
+    },
+    {
+      "name": "吾田長屋笠狭之碕",
+      "modern": "鹿児島県南さつま市笠沙町周辺",
+      "lat": 31.41,
+      "lng": 130.18,
+      "radiusMeters": 6000,
+      "certainty": "有力説",
+      "note": "阿多・長屋・竹嶋などの地名が集まる薩摩半島南西部。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-04-tenson",
+      "articleTitle": "巻第二・神代下 第9段（天孫降臨・日向襲之高千穂峯：本文・主要一書）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-04-tenson/"
+    },
+    {
+      "name": "可愛之山陵（候補）",
+      "modern": "鹿児島県薩摩川内市宮内町（新田神社周辺）",
+      "lat": 31.829,
+      "lng": 130.296,
+      "radiusMeters": 2000,
+      "certainty": "候補",
+      "note": "明治期の陵墓比定（宮内庁管理）で知られ、考古学的確定とは区別される。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-04-tenson",
+      "articleTitle": "巻第二・神代下 第9段（天孫降臨・日向襲之高千穂峯：本文・主要一書）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-04-tenson/"
+    },
+    {
+      "name": "高屋山上陵（伝承比定）",
+      "modern": "鹿児島県霧島市溝辺町麓",
+      "lat": 31.832,
+      "lng": 130.692,
+      "radiusMeters": 2500,
+      "certainty": "候補",
+      "note": "火火出見尊の陵として伝統的に比定。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-05-umisachi",
+      "articleTitle": "巻第二・神代下 第10段（海幸山幸・日向吾平山上陵：本文・一書第1〜4）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-05-umisachi/"
+    },
+    {
+      "name": "吾平山上陵（伝承比定）",
+      "modern": "鹿児島県鹿屋市吾平町上名",
+      "lat": 31.345,
+      "lng": 130.928,
+      "radiusMeters": 2500,
+      "certainty": "候補",
+      "note": "鸕鷀草葺不合尊の陵として伝統的に比定。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-05-umisachi",
+      "articleTitle": "巻第二・神代下 第10段（海幸山幸・日向吾平山上陵：本文・一書第1〜4）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-05-umisachi/"
+    },
+    {
+      "name": "橘之小戸（一書第4）",
+      "modern": "宮崎市阿波岐原／福岡市西区小戸（諸説）",
+      "lat": 31.956,
+      "lng": 131.466,
+      "radiusMeters": 3000,
+      "certainty": "候補",
+      "note": "神代上第5段一書第6と同じ地名。",
+      "region": [
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jindai-05-umisachi",
+      "articleTitle": "巻第二・神代下 第10段（海幸山幸・日向吾平山上陵：本文・一書第1〜4）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jindai-05-umisachi/"
     },
     {
       "name": "橿日宮・橿日浦",
