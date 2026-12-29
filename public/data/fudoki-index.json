@@ -4,14 +4,14 @@
   "siteUrl": "https://takanakafumi.github.io/ancient-japan-archive",
   "licenseNote": "メタデータ・地名比定一覧は外部アーカイブ連携（ResoWorld等）やGIS参照用に出力しています。史料解釈の四区分および比定確度（確定・有力説・候補・不明）を保持して利用してください。",
   "summary": {
-    "articleCount": 90,
+    "articleCount": 95,
     "fudokiReadingCount": 36,
-    "kojikiCount": 8,
-    "nihonShokiCount": 13,
-    "readingCount": 57,
+    "kojikiCount": 10,
+    "nihonShokiCount": 16,
+    "readingCount": 62,
     "fictionCount": 18,
     "themeAndSourceCount": 15,
-    "placeCount": 178,
+    "placeCount": 194,
     "sourceCount": 17,
     "verifiedSourceCount": 17
   },
@@ -1012,6 +1012,43 @@
       "source_refs": []
     },
     {
+      "slug": "kojiki/jimmu-01-kyushu",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jimmu-01-kyushu/",
+      "title": "中巻・神武東征段（日向発・豊国宇沙・筑紫岡田宮）",
+      "description": "『古事記』中巻冒頭・神武東征段のうち、高千穂宮の評議から日向出発・豊国宇沙（宇沙都比古・宇沙都比売・足一騰宮）・筑紫岡田宮（1年滞在）を経て東行する区間を、現代語訳・地図・関係図・原文対照付きで収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "buzen",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "中巻・神武天皇段（東征冒頭：高千穂宮〜宇沙〜筑紫岡田宮〜吉備高嶋宮）",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "中巻",
+        "神武東征",
+        "宇沙",
+        "宇沙都比古",
+        "宇沙都比売",
+        "岡田宮",
+        "豊前国",
+        "筑前国"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
       "slug": "kojiki/jindai-01-kuniumi",
       "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-01-kuniumi/",
       "title": "上巻・国産み段（筑紫島・四面と北西の島々）",
@@ -1264,6 +1301,43 @@
       "source_refs": []
     },
     {
+      "slug": "kojiki/ojin-01-kyushu-torai",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/ojin-01-kyushu-torai/",
+      "title": "中巻・応神天皇段（髪長比売・百済朝貢・天之日矛の渡来）",
+      "description": "『古事記』中巻・応神天皇段のうち、日向国諸県君の女・髪長比売、百済国王照古王の朝貢（阿知吉師・和邇吉師・論語千字文）、新羅王子・天之日矛の渡来伝承（五十跡手「日桙之苗裔」との比較）を、現代語訳・関係図・地図・原文対照付きで収録します。",
+      "type": "kojiki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "中巻・応神天皇段（日向髪長比売・百済朝貢と渡来人・天之日矛）",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "古事記",
+        "中巻",
+        "応神天皇",
+        "髪長比売",
+        "諸県君",
+        "百済",
+        "和邇吉師",
+        "阿知吉師",
+        "天之日矛",
+        "渡来人"
+      ],
+      "sources": [
+        "kojiki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
       "slug": "nihon-shoki/chuai-01-kyushu",
       "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/",
       "title": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
@@ -1293,6 +1367,43 @@
         "橿日宮",
         "一云",
         "試作"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/jimmu-01-kyushu",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jimmu-01-kyushu/",
+      "title": "巻第三・神武天皇即位前紀（日向出発・速吸之門・菟狭・崗水門）",
+      "description": "『日本書紀』巻第三・神武天皇即位前紀（冒頭〜甲寅年11月条）の日向吾平津媛・東征の詔・速吸之門の珍彦（椎根津彦）・筑紫国菟狭（菟狭津彦／菟狭津媛・一柱騰宮）・筑紫国崗水門を、現代語訳・地図・関係図・原文対照付きで収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "buzen",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第三・神武天皇即位前紀（冒頭〜甲寅年冬10月〜11月条）",
+      "variants": [],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第三",
+        "神武天皇",
+        "速吸之門",
+        "珍彦",
+        "菟狭",
+        "菟狭津彦",
+        "一柱騰宮",
+        "崗水門"
       ],
       "sources": [
         "nihon-shoki"
@@ -1555,6 +1666,48 @@
       "source_refs": []
     },
     {
+      "slug": "nihon-shoki/jingu-02-regency",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-02-regency/",
+      "title": "巻第九・神功皇后摂政元年〜69年条（大和帰還・対馬・百済通交抜粋）",
+      "description": "『日本書紀』巻第九・神功皇后摂政元年〜69年条のうち、穴門豊浦宮移御・大和帰還と麛坂王／忍熊王の反乱（元年）、新羅人質脱出と対馬鉏海水門（5年）、魏志・晋起居注分註（39〜43年・66年）、卓淳・百済朝貢と七枝刀（46〜52年）、『百濟記云』沙至比跪（62年）、崩御（69年）を異伝分離枠付きで収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第九・神功皇后摂政元年春2月〜3月条、5年3月条、39・40・43・66年条（分註）、46〜52年条、62年条、69年条",
+      "variants": [
+        "一云（47年4月条）：千熊長彦＝武蔵国人・額田部槻本首始祖",
+        "百済記云（47年4月条）：職麻那々加比跪",
+        "百済記云（62年条）：壬午年に新羅美女に誘われ加羅を討った沙至比跪（内包する一云：石穴で自死）"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第九",
+        "神功皇后",
+        "忍熊王",
+        "葛城襲津彦",
+        "対馬",
+        "鉏海水門",
+        "七枝刀",
+        "百済記",
+        "倭女王"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
       "slug": "nihon-shoki/keiko-01-kyushu-early",
       "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/keiko-01-kyushu-early/",
       "title": "巻第七・景行天皇12〜13年条（神夏磯媛・速津媛・土蜘蛛・熊襲梟帥）",
@@ -1742,6 +1895,49 @@
         "大伴狭手彦",
         "七織帳",
         "鐵屋"
+      ],
+      "sources": [
+        "nihon-shoki"
+      ],
+      "source_ref": null,
+      "reading_ref": null,
+      "fiction_ref": null,
+      "source_refs": []
+    },
+    {
+      "slug": "nihon-shoki/ojin-01-kyushu-takeuchi",
+      "url": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/ojin-01-kyushu-takeuchi/",
+      "title": "巻第十・応神天皇紀（筑紫蚊田誕生・武内宿禰と探湯・髪長媛・阿知使主と胸形大神）",
+      "description": "『日本書紀』巻第十・応神天皇紀のうち、筑紫蚊田での誕生、海人の宰・大浜宿禰（3年）、『百濟記云』（8年）、武内宿禰の筑紫監察と甘美内宿禰の讒言・壱岐直真根子の身代わり・探湯（9年）、日向髪長媛（11〜13年）、弓月君・阿直岐・王仁（14〜16年）、阿知使主が呉から筑紫へ帰り胸形大神に兄媛を奉る条（41年）を収録します。",
+      "type": "nihon-shoki",
+      "layer": "reading",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "source_status": "surviving_text",
+      "locator": "巻第十・応神天皇即位前（冒頭）、3年11月、8年3月、9年4月、11・13年、14〜16年、37年2月、41年2月条",
+      "variants": [
+        "一云（冒頭）：太子が越国で角鹿笥飯大神と名を交換（誉田別⇔去来紗別）",
+        "百済記云（8年3月条）：阿花王の無礼により枕彌多禮・東韓の地を奪われ王子直支を遣わした",
+        "一云（41年2月条）：大隅宮で崩御"
+      ],
+      "edition_pages": "",
+      "tags": [
+        "日本書紀",
+        "巻第十",
+        "応神天皇",
+        "武内宿禰",
+        "甘美内宿禰",
+        "壱岐直真根子",
+        "探湯",
+        "髪長媛",
+        "王仁",
+        "阿知使主",
+        "胸形大神",
+        "御使君"
       ],
       "sources": [
         "nihon-shoki"
@@ -3278,6 +3474,63 @@
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/chuai-01-jingu/"
     },
     {
+      "name": "豊国・宇沙",
+      "modern": "大分県宇佐市（宇佐神宮周辺）",
+      "lat": 33.5262,
+      "lng": 131.3746,
+      "radiusMeters": 3500,
+      "certainty": "有力説",
+      "note": "宇沙都比古・宇沙都比売の足一騰宮伝承地。",
+      "region": [
+        "buzen",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jimmu-01-kyushu",
+      "articleTitle": "中巻・神武東征段（日向発・豊国宇沙・筑紫岡田宮）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jimmu-01-kyushu/"
+    },
+    {
+      "name": "筑紫・岡田宮",
+      "modern": "福岡県北九州市八幡西区（岡田宮周辺）〜遠賀川河口",
+      "lat": 33.864,
+      "lng": 130.742,
+      "radiusMeters": 4500,
+      "certainty": "候補",
+      "note": "『日本書紀』の崗水門・『筑前国風土記』逸文の塢舸水門と結ぶ領域。",
+      "region": [
+        "buzen",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jimmu-01-kyushu",
+      "articleTitle": "中巻・神武東征段（日向発・豊国宇沙・筑紫岡田宮）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jimmu-01-kyushu/"
+    },
+    {
+      "name": "速吸門（豊予海峡説）",
+      "modern": "大分県大分市佐賀関周辺",
+      "lat": 33.25,
+      "lng": 131.93,
+      "radiusMeters": 5000,
+      "certainty": "候補",
+      "note": "『古事記』では吉備の後に置かれるため明石海峡など別説も存在する。",
+      "region": [
+        "buzen",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/jimmu-01-kyushu",
+      "articleTitle": "中巻・神武東征段（日向発・豊国宇沙・筑紫岡田宮）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jimmu-01-kyushu/"
+    },
+    {
       "name": "筑紫国（白日別）",
       "modern": "福岡県西部・南部（旧筑前・筑後国）",
       "lat": 33.45,
@@ -3615,6 +3868,78 @@
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/jindai-05-umisachi/"
     },
     {
+      "name": "日向国諸県（髪長比売）",
+      "modern": "宮崎県西都市・都城市・鹿児島県東部周辺",
+      "lat": 31.8,
+      "lng": 131.1,
+      "radiusMeters": 15000,
+      "certainty": "候補",
+      "note": "諸県君の広域拠点候補。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/ojin-01-kyushu-torai",
+      "articleTitle": "中巻・応神天皇段（髪長比売・百済朝貢・天之日矛の渡来）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/ojin-01-kyushu-torai/"
+    },
+    {
+      "name": "（参考）怡土郡・五十跡手",
+      "modern": "福岡県糸島市周辺",
+      "lat": 33.55,
+      "lng": 130.2,
+      "radiusMeters": 5000,
+      "certainty": "有力説",
+      "note": "『筑前国風土記』逸文で「日桙之苗裔」と名乗る。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/ojin-01-kyushu-torai",
+      "articleTitle": "中巻・応神天皇段（髪長比売・百済朝貢・天之日矛の渡来）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/ojin-01-kyushu-torai/"
+    },
+    {
+      "name": "難波（比売碁曾社）",
+      "modern": "大阪府大阪市（難波津周辺）",
+      "lat": 34.67,
+      "lng": 135.51,
+      "radiusMeters": 4000,
+      "certainty": "有力説",
+      "note": "阿加流比売が留まったとされる難波の伝承地。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/ojin-01-kyushu-torai",
+      "articleTitle": "中巻・応神天皇段（髪長比売・百済朝貢・天之日矛の渡来）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/ojin-01-kyushu-torai/"
+    },
+    {
+      "name": "多遅摩（出石）",
+      "modern": "兵庫県豊岡市出石町周辺",
+      "lat": 35.46,
+      "lng": 134.87,
+      "radiusMeters": 4500,
+      "certainty": "有力説",
+      "note": "天之日矛と八種の玉津宝（出石神社）の伝承地。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "kojiki/ojin-01-kyushu-torai",
+      "articleTitle": "中巻・応神天皇段（髪長比売・百済朝貢・天之日矛の渡来）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/kojiki/ojin-01-kyushu-torai/"
+    },
+    {
       "name": "周芳沙麼之浦",
       "modern": "山口県防府市三田尻周辺",
       "lat": 34.0455,
@@ -3749,6 +4074,63 @@
       "articleSlug": "nihon-shoki/chuai-01-kyushu",
       "articleTitle": "巻第八・仲哀天皇紀（8年正月〜9年2月条）",
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/chuai-01-kyushu/"
+    },
+    {
+      "name": "速吸之門（豊予海峡説）",
+      "modern": "大分県大分市佐賀関周辺",
+      "lat": 33.25,
+      "lng": 131.93,
+      "radiusMeters": 5000,
+      "certainty": "有力説",
+      "note": "日向から瀬戸内へ抜ける急潮の海峡。",
+      "region": [
+        "buzen",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jimmu-01-kyushu",
+      "articleTitle": "巻第三・神武天皇即位前紀（日向出発・速吸之門・菟狭・崗水門）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jimmu-01-kyushu/"
+    },
+    {
+      "name": "筑紫国菟狭",
+      "modern": "大分県宇佐市（宇佐神宮周辺）",
+      "lat": 33.5262,
+      "lng": 131.3746,
+      "radiusMeters": 3500,
+      "certainty": "有力説",
+      "note": "宇佐川上流の一柱騰宮伝承地。",
+      "region": [
+        "buzen",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jimmu-01-kyushu",
+      "articleTitle": "巻第三・神武天皇即位前紀（日向出発・速吸之門・菟狭・崗水門）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jimmu-01-kyushu/"
+    },
+    {
+      "name": "筑紫国崗水門",
+      "modern": "福岡県遠賀郡芦屋町（遠賀川河口）",
+      "lat": 33.8939,
+      "lng": 130.6639,
+      "radiusMeters": 3000,
+      "certainty": "確定",
+      "note": "『筑前国風土記』逸文「塢舸水門」・仲哀紀「崗浦」とつながる要港。",
+      "region": [
+        "buzen",
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jimmu-01-kyushu",
+      "articleTitle": "巻第三・神武天皇即位前紀（日向出発・速吸之門・菟狭・崗水門）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jimmu-01-kyushu/"
     },
     {
       "name": "筑紫洲",
@@ -4279,6 +4661,63 @@
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-01-expedition/"
     },
     {
+      "name": "対馬・鉏海水門",
+      "modern": "長崎県対馬市（浅茅湾・美津島方面の諸説）",
+      "lat": 34.33,
+      "lng": 129.32,
+      "radiusMeters": 9000,
+      "certainty": "候補",
+      "note": "新羅人質・微叱旱岐の逃亡地。",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-02-regency",
+      "articleTitle": "巻第九・神功皇后摂政元年〜69年条（大和帰還・対馬・百済通交抜粋）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-02-regency/"
+    },
+    {
+      "name": "穴門・豊浦宮",
+      "modern": "山口県下関市長府（忌宮神社周辺）",
+      "lat": 34,
+      "lng": 130.98,
+      "radiusMeters": 2500,
+      "certainty": "有力説",
+      "note": "新羅帰還後に仲哀天皇の柩を収めた拠点。",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-02-regency",
+      "articleTitle": "巻第九・神功皇后摂政元年〜69年条（大和帰還・対馬・百済通交抜粋）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-02-regency/"
+    },
+    {
+      "name": "（参考）武庫水門・広田",
+      "modern": "兵庫県西宮市周辺",
+      "lat": 34.73,
+      "lng": 135.34,
+      "radiusMeters": 3000,
+      "certainty": "有力説",
+      "note": "天照大神・住吉三神らの和魂鎮座の託宣地。",
+      "region": [
+        "chikuzen",
+        "hizen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/jingu-02-regency",
+      "articleTitle": "巻第九・神功皇后摂政元年〜69年条（大和帰還・対馬・百済通交抜粋）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/jingu-02-regency/"
+    },
+    {
       "name": "豊前国長峽県（京）",
       "modern": "福岡県京都郡みやこ町・行橋市周辺",
       "lat": 33.7,
@@ -4604,6 +5043,60 @@
       "articleSlug": "nihon-shoki/kinmei-01-mimana-kyushu",
       "articleTitle": "巻第十九・欽明天皇紀（任那復興・筑紫国造・筑紫火君・大伴狭手彦）",
       "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/kinmei-01-mimana-kyushu/"
+    },
+    {
+      "name": "筑紫の蚊田（宇美）",
+      "modern": "福岡県糟屋郡宇美町（宇美八幡宮周辺）",
+      "lat": 33.568,
+      "lng": 130.509,
+      "radiusMeters": 2500,
+      "certainty": "有力説",
+      "note": "応神天皇生誕伝承地。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/ojin-01-kyushu-takeuchi",
+      "articleTitle": "巻第十・応神天皇紀（筑紫蚊田誕生・武内宿禰と探湯・髪長媛・阿知使主と胸形大神）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/ojin-01-kyushu-takeuchi/"
+    },
+    {
+      "name": "胸形大神（兄媛奉納）",
+      "modern": "福岡県宗像市田島（宗像大社辺津宮周辺）",
+      "lat": 33.8312,
+      "lng": 130.5142,
+      "radiusMeters": 2000,
+      "certainty": "確定",
+      "note": "呉からの帰還船が筑紫へ着いた際、工女の兄媛を奉った先。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/ojin-01-kyushu-takeuchi",
+      "articleTitle": "巻第十・応神天皇紀（筑紫蚊田誕生・武内宿禰と探湯・髪長媛・阿知使主と胸形大神）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/ojin-01-kyushu-takeuchi/"
+    },
+    {
+      "name": "壱岐（壱岐直祖・真根子）",
+      "modern": "長崎県壱岐市",
+      "lat": 33.79,
+      "lng": 129.72,
+      "radiusMeters": 8000,
+      "certainty": "確定",
+      "note": "武内宿禰の身代わりとなった真根子の氏族基盤。",
+      "region": [
+        "chikuzen",
+        "kyushu-wide",
+        "outside-5-provinces"
+      ],
+      "county": null,
+      "articleSlug": "nihon-shoki/ojin-01-kyushu-takeuchi",
+      "articleTitle": "巻第十・応神天皇紀（筑紫蚊田誕生・武内宿禰と探湯・髪長媛・阿知使主と胸形大神）",
+      "articleUrl": "https://takanakafumi.github.io/ancient-japan-archive/nihon-shoki/ojin-01-kyushu-takeuchi/"
     },
     {
       "name": "那津官家（なのつのみやけ）",

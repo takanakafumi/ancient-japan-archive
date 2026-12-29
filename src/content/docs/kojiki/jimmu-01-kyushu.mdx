@@ -1,0 +1,157 @@
+---
+title: 中巻・神武東征段（日向発・豊国宇沙・筑紫岡田宮）
+description: 『古事記』中巻冒頭・神武東征段のうち、高千穂宮の評議から日向出発・豊国宇沙（宇沙都比古・宇沙都比売・足一騰宮）・筑紫岡田宮（1年滞在）を経て東行する区間を、現代語訳・地図・関係図・原文対照付きで収録します。
+draft: false
+type: kojiki
+layer: reading
+region:
+  - buzen
+  - chikuzen
+  - kyushu-wide
+  - outside-5-provinces
+source_status: surviving_text
+locator: 中巻・神武天皇段（東征冒頭：高千穂宮〜宇沙〜筑紫岡田宮〜吉備高嶋宮）
+variants: []
+edition_pages: ""
+period:
+  - ancient
+  - mythical
+tags:
+  - 古事記
+  - 中巻
+  - 神武東征
+  - 宇沙
+  - 宇沙都比古
+  - 宇沙都比売
+  - 岡田宮
+  - 豊前国
+  - 筑前国
+sources:
+  - kojiki
+related:
+  - nihon-shoki/jimmu-01-kyushu
+  - kojiki/jindai-05-umisachi
+  - geography/ancient-roads-and-sea-lanes
+sidebar:
+  label: 中巻・神武東征段（宇沙・岡田宮）
+  order: 6
+---
+
+import LayerSwitcher from '../../../components/LayerSwitcher.astro';
+import CharacterSymbolCards from '../../../components/CharacterSymbolCards.astro';
+import OsmLocationMap from '../../../components/OsmLocationMap.astro';
+import StructureDiagram from '../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="reading"
+  sourceSlug="kojiki"
+  readingSlug="kojiki/jimmu-01-kyushu"
+  sourceLabel="古事記 案内"
+  readingLabel="現代語訳・原文対照"
+/>
+
+<div class="kiki-meta-card" role="note" aria-label="記紀記事メタデータ">
+  <dl>
+    <dt>所在（巻・段）</dt>
+    <dd>『古事記』中巻・冒頭（神倭伊波礼毗古命の東征・九州通過〜吉備高嶋宮・速吸門）</dd>
+    <dt>異伝の有無</dt>
+    <dd>なし（『日本書紀』巻第三・神武天皇即位前紀と対照できます）</dd>
+    <dt>パブリックドメイン底本</dt>
+    <dd>Wikisource 未変換原文 <code>古事記/中卷</code>（経済雑誌社『国史大系 第7巻 古事記』等参照）</dd>
+    <dt>照合校訂本ページ</dt>
+    <dd>未記入（実本確認後に追記予定）</dd>
+    <dt>視点・地理の注記</dt>
+    <dd>『古事記』では「日向→豊国宇沙→筑紫岡田宮（1年）→阿岐多祁理宮（7年）→吉備高嶋宮（8年）→速吸門」の順になり、<strong>速吸門（はやすいのと）が吉備の後に置かれています</strong>（『日本書紀』では日向出発直後に速吸之門を通る）。</dd>
+  </dl>
+</div>
+
+<div class="reading-question">
+  <span class="reading-question__label">読み比べの視点（速吸門の順序と岡田宮の滞在年数）</span>
+  <p>『日本書紀』が日向→速吸之門→菟狭→崗水門（到着月のみ）とするのに対し、<strong>『古事記』は「宇沙→岡田宮で1年→阿岐（7年）→吉備（8年）→速吸門」</strong>と、速吸門の位置も滞在年数も大きく異なります。</p>
+</div>
+
+## 現代語訳
+
+<div class="reading-translation">
+  <p><strong>【高千穂宮の評議と豊国宇沙】</strong></p>
+  <p>神倭伊波礼毗古命（かむやまといわれびこのみこと／神武天皇）と兄・五瀬命（いつせのみこと）の二柱は、高千穂宮（たかちほのみや）にいて相談した。「どの地に坐せば、天下の政を平らかに執り行えるだろうか。やはり東へ行こう」。そこで日向から発って筑紫へ行幸された。</p>
+  <p><strong>豊国（とよのくに）の宇沙（うさ）</strong>に至ったとき、土地の人の<strong>宇沙都比古（うさつひこ）・宇沙都比売（うさつひめ）</strong>の二人が、<strong>足一騰宮（あしひとつあがりのみや）</strong>を作って大御饗（おおみあえ）を奉った。</p>
+
+  <p><strong>【筑紫の岡田宮・阿岐・吉備・速吸門】</strong></p>
+  <p>そこから移って、<strong>筑紫の岡田宮（おかだのみや）に1年間</strong>滞在された。さらにその国から上って阿岐国（安芸）の多祁理宮に7年、吉備の高嶋宮に8年滞在された。</p>
+  <p>吉備から上るとき、亀の甲に乗って釣りながら羽ばたいて来る人に<strong>速吸門（はやすいのと）</strong>で出会い、「宇豆毗古（うずびこ）」と名乗る国神を先導にして槁根津日子（さおねつひこ／倭国造らの祖）の名を賜った。そして浪速之渡を経て白肩津に至り、登美能那賀須泥毗古との戦いで五瀬命が痛矢串を受け、紀伊国男之水門で崩御した。</p>
+</div>
+
+## 登場人物・神々・勢力の解説
+
+<CharacterSymbolCards
+  items={[
+    {
+      name: '神倭伊波礼毗古命・五瀬命',
+      reading: 'かむやまといわれびこのみこと・いつせのみこと',
+      symbol: 'boat',
+      symbolLabel: '高千穂宮から東征する船師',
+      category: '東征の兄弟',
+      note: '五瀬命は浪速・白肩津の戦いで負傷し、紀伊国で没した。',
+    },
+    {
+      name: '宇沙都比古・宇沙都比売',
+      reading: 'うさつひこ・うさつひめ',
+      symbol: 'crown',
+      symbolLabel: '足一騰宮での饗応',
+      category: '豊国宇沙の在地首長',
+      note: '『日本書紀』では宇佐国造の祖とし、宇沙都比売（菟狭津媛）が中臣氏遠祖・天種子命に嫁ぐと記す。',
+    },
+    {
+      name: '槁根津日子（宇豆毗古）',
+      reading: 'さおねつひこ',
+      symbol: 'hook',
+      symbolLabel: '亀の甲と海道の先導',
+      category: '国神・倭国造祖',
+      note: '『古事記』では吉備の後の速吸門で登場する（『日本書紀』では日向出発直後）。',
+    },
+  ]}
+/>
+
+## 構造図（東征の九州・瀬戸内通過ルート）
+
+<StructureDiagram
+  kind="hierarchy"
+  title="『古事記』神武東征冒頭の行程（『日本書紀』との順序差）"
+  caption="『古事記』は北九州沿岸に長期滞在（岡田宮1年）を置き、速吸門を吉備の後に配置します。"
+  nodes={[
+    { id: 'jm-k1', label: '日向（高千穂宮）出発 → 豊国・宇沙', sub: '宇沙都比古・宇沙都比売が足一騰宮で饗応', tone: 'primary' },
+    { id: 'jm-k2', label: '筑紫・岡田宮（1年）→ 阿岐（7年）→ 吉備（8年）', sub: '北部九州・瀬戸内海の拠点に計16年滞留', tone: 'secondary' },
+    { id: 'jm-k3', label: '速吸門（吉備の後）→ 浪速・白肩津', sub: '宇豆毗古（槁根津日子）が先導（※書紀は出発直後）', tone: 'accent' },
+  ]}
+/>
+
+## 現代の土地
+
+<OsmLocationMap
+  id="map-kojiki-jimmu"
+  nameColumnLabel="記紀の地名"
+  title="神武東征（宇沙・岡田宮・速吸門）の比定候補地"
+  caption="宇沙（大分県宇佐市）と岡田宮（福岡県北九州市八幡西区岡田宮・遠賀川流域周辺）および速吸門（豊予海峡＝大分市佐賀関説など）を示します。"
+  center={[33.55, 131.2]}
+  zoom={8}
+  places={[
+    { name: '豊国・宇沙', modern: '大分県宇佐市（宇佐神宮周辺）', lat: 33.5262, lng: 131.3746, radiusMeters: 3500, certainty: '有力説', note: '宇沙都比古・宇沙都比売の足一騰宮伝承地。' },
+    { name: '筑紫・岡田宮', modern: '福岡県北九州市八幡西区（岡田宮周辺）〜遠賀川河口', lat: 33.864, lng: 130.742, radiusMeters: 4500, certainty: '候補', note: '『日本書紀』の崗水門・『筑前国風土記』逸文の塢舸水門と結ぶ領域。' },
+    { name: '速吸門（豊予海峡説）', modern: '大分県大分市佐賀関周辺', lat: 33.25, lng: 131.93, radiusMeters: 5000, certainty: '候補', note: '『古事記』では吉備の後に置かれるため明石海峡など別説も存在する。' },
+  ]}
+/>
+
+## 原文（対照）
+
+<details class="reading-original">
+  <summary>『古事記』中巻・神武東征段（高千穂宮〜速吸門・白肩津）原文を開く</summary>
+  <p><small>※底本：Wikisource 未変換原文 <code>古事記/中卷</code>（経済雑誌社『国史大系 第7巻』等参照）。割註は全角「〈…〉」に整理しています。</small></p>
+  <p>神倭伊波禮毘古命。〈自伊下五字以音。〉與其伊呂兄五瀬命〈伊呂二字以音。〉二柱。坐高千穂宮而。議云。坐何地者。平聞看天下之政。猶思東行。即自日向發。幸行筑紫。故到豐國宇沙之時。其土人。名宇沙都比古。宇沙都比賣〈此十字以音。〉二人。作足一騰宮而。獻大御饗。自其地遷移而。於筑紫之岡田宮一年坐。亦從其國上幸而。於阿岐國之多祁理宮。七年坐。〈自多下三字以音。〉亦從其國遷上幸而。於吉備之高嶋宮。八年坐。故從其國上幸之時。乘龜甲。爲釣乍。打羽擧來人。遇于速吸門。爾喚歸。問之汝者誰也。答曰僕者國神。名宇豆毘古。又問汝者知海道乎。答曰能知。又問從而仕奉乎。答曰仕奉。故爾指度槁機。引入其御船。即賜名號槁根津日子。〈此者倭國造等之祖。〉故從其國上行之時。經浪速之渡而。泊青雲之白肩津。</p>
+</details>
+
+## 出典・残存状況
+
+- <strong>【史料記述】</strong> 『古事記』中巻・神武天皇段（和銅5年／712年成立）。テキストは Wikisource 未変換原文 `古事記/中卷` より取得。
+- <strong>【照合用校訂本（未記入）】</strong> `edition_pages` は実本確認前のため空欄（`""`）のままとしています。
+- <strong>【独自考察・未確定】</strong> 速吸門の位置が『古事記』（吉備の後）と『日本書紀』（日向→菟狭の前）でなぜ食い違うのかは、航路伝承の編集差として未確定です。
