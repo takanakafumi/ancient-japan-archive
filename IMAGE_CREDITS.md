@@ -39,4 +39,8 @@
 | `public/images/reading/bungo-hayami-beppu-yufu.webp` | 読む用（現代語訳層）：豊後国速見郡 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約117KB） | 赤みを帯びた自然の湯沼と苔むした岩場から立ちのぼる湯けむり、背後に霞む双耳峰の由布岳。人物・鳥居・建築・文字なし。 |
 | `public/images/reading/bungo-ama-kunisaki-coast.webp` | 読む用（現代語訳層）：豊後国海部郡・大分郡・国埼郡 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約112KB） | 松林の岬と豊後水道へ開ける静かな入江、霞の中に連なる国東半島の稜線。人物・舟・鳥居・文字なし。 |
 | `public/images/reading/chikuzen-shika-sandbar.webp` | 読む用（現代語訳層）：筑前国糟屋郡・博多湾岸ほか | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-28 | 1200×675 / WebP（約99KB） | 博多湾を横切る松並木の長い砂州（海の中道）と遠方に浮かぶ志賀島の島影。人物・舟・近代建築・文字なし。 |
-
+| `public/images/reading/bungo-sokki-white-bird.webp` | 読む用（現代語訳層）：豊後国総記 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-29 | 1200×675 / WebP（約74KB） | 朝霧の野と草原から遠方の連山へ飛び立つ白鳥の群れ。和紙調・墨絵/淡彩版画。人物・建築・鳥居・文字なし。 |
+| `public/images/reading/bungo-hita-mikuma-steam.webp` | 読む用（現代語訳層）：豊後国日田郡 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-29 | 1200×675 / WebP（約126KB） | 苔むした岩場のある三隈川の穏やかな流れと、五馬山方面の斜面から立ちのぼる霧と湯けむり。和紙調・墨絵/淡彩版画。人物・舟・橋・鳥居・文字なし。 |
+| `public/images/reading/bungo-kuju-highland.webp` | 読む用（現代語訳層）：豊後国球珠郡・直入郡・大野郡 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-29 | 1200×675 / WebP（約87KB） | 草原と岩が点在する高原から望む久住連山と薄い噴煙。和紙調・墨絵/淡彩版画。人物・動物・道路・建築・文字なし。 |
+| `public/images/reading/chikuzen-ito-white-stones.webp` | 読む用（現代語訳層）：筑前国怡土郡 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-29 | 1200×675 / WebP（約85KB） | 玄界灘の静かな波打ち際（深江海岸方面）の砂地に並ぶ二つの丸い白い自然石と霞む島影。和紙調・墨絵/淡彩版画。人物・舟・しめ縄・鳥居・文字なし。 |
+| `public/images/reading/chikuzen-onga-estuary.webp` | 読む用（現代語訳層）：筑前国遠賀川河口・洞海湾 | AI生成イメージ挿絵（非復元図・風景） | Gemini 画像生成（Antigravity `generate_image`） | 2026-12-29 | 1200×675 / WebP（約110KB） | 葦原と低い砂州を巡り松林の岬から霞む外海へ開ける遠賀川河口と洞海湾。和紙調・墨絵/淡彩版画。人物・舟・橋・近代構造物・文字なし。 |
