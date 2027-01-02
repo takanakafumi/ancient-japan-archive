@@ -32,6 +32,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -60,9 +62,42 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-iwai-single"
+  title="『上妻の石人——磐井の墓』の舞台（岩戸山古墳・上膳県）"
+  caption="福岡県八女市吉田の岩戸山古墳と、磐井が逃れたとされる旧豊前国上毛郡を示します。"
+  center={[33.4, 130.82]}
+  zoom={9}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '磐井の墓（岩戸山古墳）', modern: '福岡県八女市吉田（国史跡・岩戸山古墳）', lat: 33.2299, lng: 130.5527, radiusMeters: 1500, certainty: '確定', note: '東北角に方形の「別区」が実在し、多数の石製品が出土した。' },
+    { name: '豊前国・上膳県（かみつみけのあがた）', modern: '福岡県豊前市・築上郡周辺（旧・上毛郡）', lat: 33.61, lng: 131.12, radiusMeters: 6000, certainty: '有力説', note: '「南山の峻嶺」を背後に抱える旧・上毛郡に比定される。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '筑紫君磐井', reading: 'つくしのきみいわい', symbol: 'stone', symbolLabel: '生前に築かせた墳丘と衙頭', category: '北部九州の大首長（主人公）', note: '本逸文では「筑紫君」と記され、豊前国上膳県の南山へ逃れ姿を消したと伝える。' },
+    { name: '解部・偸人・石猪・石馬', reading: 'ときべ・ぬすびと・いわしし・いわうま', symbol: 'armor', symbolLabel: '別区「衙頭」に並ぶ石造物の群像', category: '石製品・儀礼空間', note: '阿蘇溶結凝灰岩製の石人・石馬・石盾が岩戸山古墳から実物出土している。' },
+    { name: '官軍の兵士たち', reading: 'みいくさのもののふ', symbol: 'flame', symbolLabel: '破壊された石人の手と石馬の頭', category: '朝廷軍', note: '磐井を見失った怒りで石造物を打ち折ったと伝えられる。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -81,6 +116,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-gatou', to: 'f-old', label: '祟りと鎮魂の口承', style: 'dashed' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>阿蘇の灰が固まった灰色の石を削る鑿（のみ）の音が、上妻（かみつやめ）の丘に幾年も響いていた。</p>

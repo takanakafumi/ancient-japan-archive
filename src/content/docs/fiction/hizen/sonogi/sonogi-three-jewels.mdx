@@ -30,6 +30,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -58,9 +60,42 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-sonogi"
+  title="『具足玉——早岐の三つの玉』の舞台（佐世保市早岐〜川棚町方面）"
+  caption="早岐（速来村）と川棚川流域（川岸の村候補）を示します。落石岑の正確な地点は確定していません。"
+  center={[33.105, 129.83]}
+  zoom={11}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '速来村（はやきのむら）', modern: '長崎県佐世保市早岐周辺', lat: 33.1335, lng: 129.7993, radiusMeters: 2000, certainty: '有力説', note: '現在の佐世保市早岐（はいき）に地名が連続する。' },
+    { name: '川岸の村（かわぎしのむら）', modern: '長崎県東彼杵郡川棚町周辺（候補）', lat: 33.0726, lng: 129.8615, radiusMeters: 2500, certainty: '候補', note: '川棚川沿いとする説のほか諸説あり、位置は未確定。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '神代直', reading: 'かみしろのあたい', symbol: 'crown', symbolLabel: '宇佐から派遣された使者・三色の玉', category: '朝廷の使者', note: '速来村から落石岑・川岸の村へ在地の美玉保有者を追跡し、三色の玉を持ち帰る。' },
+    { name: '速来津姫', reading: 'はやきつひめ', symbol: 'wave', symbolLabel: '速来村の女性', category: '在地の女性', note: '使者に対し、弟・健津三間の持つ美玉のありかを告げる。' },
+    { name: '健津三間・篦簗', reading: 'たけつみま・のやな', symbol: 'mirror', symbolLabel: '木蓮子玉・白珠・川岸の村の美玉', category: '在地の美玉保有者', note: '落石岑へ逃れた末に二色の玉を差し出す健津三間と、川岸の村で美玉を差し出す篦簗。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -81,6 +116,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-noyana', to: 'f-naoshi', label: '美玉を献上' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>早岐の瀬戸で潮が鳴っていた。遠い雷のような響きが、入り江の奥の家々までかすかに床を揺らす。</p>

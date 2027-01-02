@@ -32,6 +32,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -60,9 +62,40 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-kawara"
+  title="『香春三岳——海を渡った神と銅』の舞台（福岡県香春岳）"
+  caption="福岡県田川郡香春町の香春岳三峰・香春神社（鹿春郷）周辺を示します。"
+  center={[33.668, 130.8473]}
+  zoom={13}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '鹿春郷・香春岳（香春神社周辺）', modern: '福岡県田川郡香春町香春（一ノ岳・二ノ岳・三ノ岳）', lat: 33.668, lng: 130.8473, radiusMeters: 1500, certainty: '確定', note: '近隣に「採銅所」の地名が残り、銅と石灰岩の鉱床との関わりが議論される。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '新羅国神（鹿春神）', reading: 'しらぎのくにのかみ／かはるのかみ', symbol: 'flame', symbolLabel: '清河原へ来住し、銅と石灰の山を領く神', category: '渡来神・地域信仰', note: '風土記逸文の段階では簡潔に「新羅国神＝鹿春神」として語られる。' },
+    { name: '渡来の二人（語り手・技術者）', reading: 'とらい', symbol: 'stone', symbolLabel: '白い石灰岩の三峰と銅の鉱脈', category: '創作人物', note: '新羅から海を渡った記憶と、香春岳の白い岩肌・銅を物語として支える視点人物。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -78,6 +111,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-peaks', to: 'f-village', label: '銅・黄楊・清流の恵み', style: 'dashed', bidirectional: true },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>東北の杉坂山（すぎさかやま）から降りてきた水が、白い石の瀬を鳴らして真西へ流れていた。</p>

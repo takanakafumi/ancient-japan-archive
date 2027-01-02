@@ -31,6 +31,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -59,9 +61,41 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-saga-kenjo"
+  title="『賢女——下田の土と馬形』の舞台（佐嘉川・参考範囲）"
+  caption="佐嘉川＝嘉瀬川（佐賀市）を中心に、本文「一云」に見える河川祭祀の舞台を示しています。「下田村」の正確な位置は確定していません。"
+  center={[33.24, 130.25]}
+  zoom={11}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '佐嘉川（さががわ）', modern: '佐賀県佐賀市・嘉瀬川流域', lat: 33.2102, lng: 130.2477, radiusMeters: 3000, certainty: '有力説', note: '北の山から有明海へ注ぐ流路は現在の嘉瀬川（川上川）と結び付けられる。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '大荒田', reading: 'おおあらた', symbol: 'crown', symbolLabel: '県主らの祖・占いの問い', category: '在地の首長系譜', note: '荒ぶる神を自力では鎮められず、二人の女の進言に従って祭祀を実行する。' },
+    { name: '大山田女・狭山田女', reading: 'おおやまだめ・さやまだめ', symbol: 'clay', symbolLabel: '下田村の土・人形と馬形', category: '在地の女性（主人公）', note: '本文では「土蜘蛛」と呼称されつつ、神を和める知恵を持つ「賢女」として描かれる。' },
+    { name: '川上の荒神', reading: 'あらぶるかみ', symbol: 'wave', symbolLabel: '往来の人を左右する川上の水流', category: '自然・神格的描写', note: '佐嘉川の上流にあり、行き交う人の半ばを生かし半ばを殺すと記される。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -79,6 +113,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-clay', to: 'f-arami', label: '奉納により神が応和', style: 'dashed' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>北の山から吹き下ろす風は、その年、いつもより冷たかった。</p>

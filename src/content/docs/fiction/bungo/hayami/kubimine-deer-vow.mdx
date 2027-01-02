@@ -29,6 +29,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -57,9 +59,40 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-kubimine"
+  title="『頸峰——苗を守った鹿の誓い』の舞台（由布市湯布院周辺候補）"
+  caption="柚富峰（由布岳）の西南に位置する頸峰（城ヶ岳周辺候補）の範囲を示します。"
+  center={[33.246, 131.345]}
+  zoom={12}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '頸峰（くびのみね／候補）', modern: '大分県由布市湯布院町・城ヶ岳周辺', lat: 33.246, lng: 131.345, radiusMeters: 2500, certainty: '候補', note: '由布岳（柚富峰）の西南にあたる山麓地帯が候補とされるが、宅田の位置は未確定。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '頸峰の鹿', reading: 'くびのみねのしか', symbol: 'deer', symbolLabel: '柵の間に首を差し入れた鹿', category: '動物・異類伝承', note: '命を乞い「子孫は決して苗を食べない」と田主に誓う言葉を発する鹿。' },
+    { name: '宅田の田主', reading: 'やけだのたぬし', symbol: 'tree', symbolLabel: '水田を囲う柵と弓', category: '在地農民（主人公）', note: '語る鹿に畏れを抱き、斬らずに放免したことで豊かな実りを守る。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -75,6 +108,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-deer', to: 'f-field', label: '苗を守る誓約を履行', style: 'dashed' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>柚富峰（ゆふのみね）の肩がうっすらと白みかけるころ、宅田（やけだ）の水面に低い霧が流れた。</p>

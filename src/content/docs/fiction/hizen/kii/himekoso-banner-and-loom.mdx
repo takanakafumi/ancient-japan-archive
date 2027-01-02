@@ -29,6 +29,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -57,9 +59,41 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-himekoso"
+  title="『姫社——風を飛ぶ幡と織機の夢』の舞台（鳥栖市姫方〜小郡市大崎）"
+  caption="幡が一度落ちた筑後国御原郡「姫社の杜」と、舞い戻って落ちた基肆郡の山道川流域を示します。"
+  center={[33.388, 130.548]}
+  zoom={13}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '姫社郷・山道川辺（姫古曽神社周辺）', modern: '佐賀県鳥栖市姫方町', lat: 33.3862, lng: 130.5334, radiusMeters: 900, certainty: '有力説', note: '幡が還り落ちて社を立てたと語られる有力比定域。' },
+    { name: '御原郡・姫社の杜', modern: '福岡県小郡市大崎・媛社神社（七夕神社）', lat: 33.3895, lng: 130.5632, radiusMeters: 900, certainty: '有力説', note: '筑後国御原郡側にあり、現在も媛社神社（七夕神社）として信仰が続く。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '珂是古', reading: 'かぜこ', symbol: 'scarf', symbolLabel: '風に乗せて放った幡（はた）', category: '祭祀を担う人物（宗像郡）', note: '筑前国宗像郡の住人。幡を風に放ち、夢の機織り道具から神の正体を読み取って鎮祭した。' },
+    { name: '織女神（山道川西の荒神）', reading: 'おりひめのかみ', symbol: 'loom', symbolLabel: '夢に舞い跳ねる臥機と絡垛', category: '土地の荒神・女神', note: '恐れられた荒神が、夢に織機と糸巻き台の姿で顕現して正体を示す。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -78,6 +112,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-orihime', to: 'f-arami', label: '鎮祭により和ぐ', style: 'dashed' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>宗像の海風を背に受けて育った珂是古（かぜこ）にとって、山道川の谷を吹き抜ける風は、少し湿って重かった。</p>

@@ -28,6 +28,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -56,9 +58,41 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-kotoki"
+  title="『琴木岡——樟になった御琴』の舞台（神埼市南部候補）"
+  caption="神埼郡南部の平原（神埼市神埼町〜千代田町方面）の候補範囲を示しています。実在地点は確定していません。"
+  center={[33.292, 130.365]}
+  zoom={12}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '琴木岡（比定候補）', modern: '佐賀県神埼市南部（香椎神社付近ほか諸説）', lat: 33.29, lng: 130.375, radiusMeters: 2200, certainty: '候補', note: '平野に築かれた「高二丈・周五十丈」の岡。地点は確定ではない。' },
+    { name: '宮処郷（参考）', modern: '佐賀県神埼市西南部〜佐賀市境付近', lat: 33.295, lng: 130.34, radiusMeters: 2200, certainty: '候補', note: '郡西南の行宮伝承地。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '大足彦天皇（景行天皇）', reading: 'おおたらしひこのすめらみこと', symbol: 'harp', symbolLabel: '宴のあとに地面へ立てた御琴', category: '朝廷側', note: '平原の地形を見て築丘を命じ、立てた琴が巨楠へ変じる奇跡の中心に置かれる。' },
+    { name: '群下（家臣・築造の人々）', reading: 'まちぎみたち', symbol: 'tree', symbolLabel: '平原に築いた岡と高さ五丈の樟', category: '築造を担った集団', note: '勅命を受けて周囲五十丈もの岡を築いた人々。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -75,6 +109,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-people', to: 'f-tree', label: '聖樹の記憶を継承', style: 'dashed' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>南へ広がる神埼の原野には、視界を遮るものがひとつもなかった。</p>

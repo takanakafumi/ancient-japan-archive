@@ -29,6 +29,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -57,9 +59,40 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-tano"
+  title="『田野——白鳥になった餅』の舞台（九重町田野・飯田高原候補）"
+  caption="郡西南の広大な高原地帯・田野（九重町田野・飯田高原周辺候補）を示します。"
+  center={[33.175, 131.235]}
+  zoom={11}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '田野（たの／候補）', modern: '大分県玖珠郡九重町田野（飯田高原周辺）', lat: 33.175, lng: 131.235, radiusMeters: 4500, certainty: '候補', note: '現在も「田野」の大字が残り、速見郡西南の広大な高原という地理条件と重なる。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '田野の百姓たち', reading: 'たののおおみたから', symbol: 'clay', symbolLabel: '余糧を畝に積み、餅を的にした奢り', category: '地域集団', note: '豊かさに慢心して餅を弓の的にしたことから、田地が荒れ果てる戒めの物語を担う。' },
+    { name: '白鳥と化した餅', reading: 'しらとりとかしたもちい', symbol: 'bird', symbolLabel: '南へ飛び去った穀霊の化身', category: '穀霊・霊異', note: '矢に射られた瞬間、餅が白鳥へ変じて南の空へ翔け去る象徴。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -75,6 +108,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-bird', to: 'f-field', label: '南へ飛去→田が荒廃', style: 'conflict' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>その秋も、田野（たの）の稲は穂の重みで畦（あぜ）へ倒れ込むほど実った。</p>
