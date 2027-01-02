@@ -45,7 +45,21 @@ sidebar:
   order: 5
 ---
 
+import LayerSwitcher from '../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../components/CharacterSymbolCards.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="fiction"
+  sourceSlug="nihon-shoki/keiko-01-kyushu-early"
+  readingSlug="reading/bungo/hayami/hayatsuhime-and-hotsprings"
+  fictionSlug="fiction/crossover/keiko-line-of-tsuchigumo"
+  sourceLabel="日本書紀・景行紀"
+  readingLabel="現代語訳・速見郡"
+  fictionLabel="クロスオーバー小説（創作）"
+/>
 
 <div class="fiction-banner" role="note">
   <span class="archive-badge archive-badge--fiction">創作（小説層・3書横断クロスオーバー）</span>
@@ -63,7 +77,67 @@ import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
+
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-crossover-keiko"
+  title="『「土蜘蛛」と呼ぶ声』の舞台（速見邑・長峽県・直入・大野）"
+  caption="豊前から豊後へ進む景行天皇の巡幸経路と、順った女酋・討たれた土蜘蛛の居住域です。"
+  center={[33.24, 131.32]}
+  zoom={9}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '速見邑・赤湯泉（血の池地獄）', modern: '大分県別府市', lat: 33.3274, lng: 131.4782, radiusMeters: 2500, certainty: '確定', note: '速津媛の拠点と、柱を塗る赤い泥が湧く赤湯泉。' },
+    { name: '豊前国長峽県（京）', modern: '福岡県行橋市周辺', lat: 33.7, lng: 130.96, radiusMeters: 4000, certainty: '有力説', note: '神夏磯媛が賢木と白幡で先に服属した豊前の拠点。' },
+    { name: '直入県・禰疑野', modern: '大分県竹田市直入町周辺', lat: 33.04, lng: 131.35, radiusMeters: 4000, certainty: '有力説', note: '打猿・八田・国摩侶が立てこもった地域。' },
+    { name: '大野郡・海石榴市・血田', modern: '大分県豊後大野市周辺', lat: 32.955, lng: 131.515, radiusMeters: 4000, certainty: '候補', note: '海石榴（つばき）の椎を作って討伐に向かったと伝える地。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '速津媛', reading: 'はやつひめ', symbol: 'spring', symbolLabel: '赤湯泉の赤い泥と栲の布', category: '在地の女酋（主人公）', note: '速見の村と湯の谷を焼かずに残すため、隣人への使いと大王への奏上の狭間で揺れる。' },
+    { name: '青・白（鼠磐窟）', reading: 'あお・しろ', symbol: 'cave', symbolLabel: '山の岩屋と塩・鹿肉', category: '在地の隣人（土蜘蛛）', note: '祖父の代からの交易相手。山の猟場を王権の貢納下に置くことを拒み抗戦する。' },
+    { name: '打猿・八田・国摩侶', reading: 'うちさる・やた・くにまろ', symbol: 'tree', symbolLabel: '海石榴の木と禰疑野', category: '直入の土蜘蛛', note: '直入の禰疑野を拠点に、青・白と同じく王権へ順わない姿勢をとる。' },
+    { name: '神夏磯媛・景行天皇', reading: 'かむなつそひめ／けいこうてんのう', symbol: 'crown', symbolLabel: '賢木と白幡・大王の船団', category: '服属した女酋・朝廷側', note: '豊前で先に帰順した女酋と、豊後・肥前を巡幸する大王の軍勢。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
+
+<StructureDiagram
+  kind="org"
+  title="速津媛・景行巡幸クロスオーバー——「順った者」と「土蜘蛛」の境界"
+  caption="物語を読む前の背景整理（『豊後国風土記』と『日本書紀』景行紀の構造を対比）"
+  nodes={[
+    { id: 't-keiko', role: '大王・巡幸軍', label: '景行天皇の船団', sub: '佐婆津から海部の宮浦へ着岸', group: 'court', tier: 0 },
+    { id: 't-kamu', role: '豊前の女酋', label: '神夏磯媛', sub: '賢木・白幡で服属し4賊を奏上', group: 'local', tier: 0 },
+    { id: 't-haya', role: '速見の女酋', label: '速津媛', sub: '村を守るため奏上し名を残す', group: 'local', tier: 1 },
+    { id: 't-aosh', role: '鼠磐窟（交易隣人）', label: '青・白', sub: '岩屋と猟場の自由を守り拒む', group: 'conflict', tier: 2 },
+    { id: 't-naori', role: '直入・禰疑野', label: '打猿・八田・国摩侶', sub: '王権に順わず「土蜘蛛」と記される', group: 'conflict', tier: 2 },
+  ]}
+  edges={[
+    { from: 't-keiko', to: 't-kamu', label: '先に服属', style: 'dashed' },
+    { from: 't-keiko', to: 't-haya', label: '巡幸・奏上を求める' },
+    { from: 't-haya', to: 't-aosh', label: '塩と鹿の交易／決裂', style: 'conflict', bidirectional: true },
+    { from: 't-keiko', to: 't-naori', label: '海石榴の椎で討伐', style: 'conflict' },
+    { from: 't-aosh', to: 't-naori', label: '非服属の連帯', style: 'dashed' },
+  ]}
+/>
+
+<div id="story-body" class="story-anchor"></div>
 
 ## 小説
 

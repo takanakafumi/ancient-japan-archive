@@ -36,7 +36,21 @@ sidebar:
   order: 6
 ---
 
+import LayerSwitcher from '../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../components/CharacterSymbolCards.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="fiction"
+  sourceSlug="nihon-shoki/senka-01-satehiko"
+  readingSlug="reading/hizen/matsura/kagami-watari-hirefuri"
+  fictionSlug="fiction/crossover/satehiko-unrecorded-farewell"
+  sourceLabel="日本書紀・宣化紀"
+  readingLabel="現代語訳・鏡渡と褶振峯"
+  fictionLabel="クロスオーバー小説（創作）"
+/>
 
 <div class="fiction-banner" role="note">
   <span class="archive-badge archive-badge--fiction">創作（小説層・3書横断クロスオーバー）</span>
@@ -54,7 +68,65 @@ import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
+
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-crossover-satehiko"
+  title="『記録に載らない領巾』の舞台（褶振峯・鏡渡・那津官家）"
+  caption="松浦の鏡渡・褶振峯と、宣化天皇紀が記す対外拠点・那津官家を結ぶ位置関係です。"
+  center={[33.5, 130.21]}
+  zoom={10}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '褶振峯（ひれふりのみね）', modern: '佐賀県唐津市鏡（鏡山）', lat: 33.4294, lng: 130.024, radiusMeters: 1500, certainty: '確定', note: '弟日姫子が遠ざかる船を見送って領巾を振った峯。' },
+    { name: '鏡渡（かがみのわたり）', modern: '佐賀県唐津市鏡周辺（松浦川）', lat: 33.433, lng: 129.988, radiusMeters: 1500, certainty: '有力説', note: '狭手彦の銅鏡の紐が切れて川へ沈んだと伝える渡り場。' },
+    { name: '那津官家（なのつのみやけ）', modern: '福岡県福岡市博多区那珂周辺', lat: 33.575, lng: 130.425, radiusMeters: 2500, certainty: '有力説', note: '宣化紀で筑紫・肥・豊三国の穀倉を集約した官家。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '弟日姫子', reading: 'おとひひめこ', symbol: 'scarf', symbolLabel: '白い領巾と自分で紡いだ麻糸', category: '松浦の女性（主人公）', note: '日下部君祖。正史には載らないが、沈んだ鏡を見送り、自らの麻糸で夜の訪問者の正体を探る。' },
+    { name: '大伴狭手彦', reading: 'おおとものさでひこ', symbol: 'mirror', symbolLabel: '贈った銅鏡と戦功の船', category: '朝廷の将軍', note: '任那救援・高句麗遠征へ向かう。『日本書紀』では弟日姫子への言及がなく、美女媛らを蘇我稲目へ贈る。' },
+    { name: '従女・日下部君一族', reading: 'じゅうじょ／くさかべのきみ', symbol: 'clay', symbolLabel: '木簡に載らない言葉', category: '在地親族', note: '使者の帳面に姫子の名がないことを告げ、異変の後に峯の沼へ駆けつける。' },
+    { name: '狭手彦に似た蛇神', reading: 'じゃしん', symbol: 'snake', symbolLabel: '苔と湧水の匂い・山頂の沼', category: '山頂沼の霊異', note: '五日目の夜から戸口に立ち、麻糸をたどった先で姿と歌を見せる存在。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
+
+<StructureDiagram
+  kind="org"
+  title="狭手彦・弟日姫子クロスオーバー——正史の空白と麻糸の追跡"
+  caption="物語を読む前の背景整理（『肥前国風土記』松浦郡条と『日本書紀』宣化・欽明紀を対比）"
+  nodes={[
+    { id: 's-court', role: '朝廷・正史の記録', label: '宣化・欽明朝の帳面', sub: '那津官家・磐の駐留・戦功・美女媛', group: 'court', tier: 0 },
+    { id: 's-sate', role: '渡海する大将軍', label: '大伴狭手彦', sub: '鏡を残して任那・高句麗へ出航', group: 'court', tier: 0 },
+    { id: 's-otohi', role: '日下部君祖（正史不在）', label: '弟日姫子', sub: '領巾を振り、自前の麻糸で確かめる', group: 'local', tier: 1 },
+    { id: 's-kin', role: '在地親族', label: '従女・日下部君の村', sub: '篠原の暮らしを守る', group: 'local', tier: 1 },
+    { id: 's-snake', role: '褶振峯の沼', label: '狭手彦に似た蛇神', sub: '苔と冷水の匂いをまとう存在', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 's-court', to: 's-sate', label: '渡海命令と記録' },
+    { from: 's-sate', to: 's-otohi', label: '鏡の贈与／正史では沈黙', style: 'dashed', bidirectional: true },
+    { from: 's-otohi', to: 's-kin', label: '村での対話・葬送', style: 'dashed' },
+    { from: 's-snake', to: 's-otohi', label: '夜の来訪と麻糸の追跡', style: 'conflict', bidirectional: true },
+  ]}
+/>
+
+<div id="story-body" class="story-anchor"></div>
 
 ## 小説
 

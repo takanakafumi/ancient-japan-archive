@@ -38,7 +38,21 @@ sidebar:
   order: 4
 ---
 
+import LayerSwitcher from '../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../components/CharacterSymbolCards.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="fiction"
+  sourceSlug="nihon-shoki/keitai-01-iwai"
+  readingSlug="reading/chikugo/iwai-no-haka"
+  fictionSlug="fiction/crossover/iwai-unbroken-stone"
+  sourceLabel="日本書紀・継体紀"
+  readingLabel="現代語訳・磐井の墓逸文"
+  fictionLabel="クロスオーバー小説（創作）"
+/>
 
 <div class="fiction-banner" role="note">
   <span class="archive-badge archive-badge--fiction">創作（小説層・3書横断クロスオーバー）</span>
@@ -56,7 +70,67 @@ import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
+
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-crossover-iwai"
+  title="『折られた石の腕』の舞台（岩戸山古墳・御井郡・糟屋屯倉・上膳県）"
+  caption="「御井郡で斬られた」正史と「上膳県の山へ逃れた」風土記逸文の地理的広がりです。"
+  center={[33.42, 130.72]}
+  zoom={9}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '磐井の墓（岩戸山古墳）', modern: '福岡県八女市吉田', lat: 33.2299, lng: 130.5527, radiusMeters: 1500, certainty: '確定', note: '東北角の別区「衙頭」に石人・石馬・解部が並んだ墳丘。' },
+    { name: '筑紫御井郡（決戦地）', modern: '福岡県久留米市周辺', lat: 33.32, lng: 130.55, radiusMeters: 3000, certainty: '有力説', note: '『日本書紀』が物部麁鹿火との交戦・斬殺を記す地。' },
+    { name: '糟屋屯倉', modern: '福岡県糟屋郡周辺', lat: 33.62, lng: 130.46, radiusMeters: 3000, certainty: '有力説', note: '子・葛子が死罪を贖うため朝廷へ献じた屯倉。' },
+    { name: '豊前国・上膳県', modern: '福岡県豊前市・築上郡周辺', lat: 33.61, lng: 131.12, radiusMeters: 5000, certainty: '有力説', note: '風土記逸文が磐井の敗走先・最期の山とする地域。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '筑紫君磐井', reading: 'つくしのきみいわい', symbol: 'stone', symbolLabel: '阿蘇の石人・石盾と解部', category: '在地大豪族（主人公）', note: '「俺の首は渡すな」と葛子へ言い残し、上膳県の険しい山道へ一人消える。' },
+    { name: '葛子', reading: 'くずこ', symbol: 'armor', symbolLabel: '刀の柄と糟屋の倉', category: '筑紫君一族', note: '父の言葉を受け止め、糟屋屯倉を差し出して民と自身を生き残らせる役を背負う。' },
+    { name: '麁鹿火配下の隊長', reading: 'たいちょう', symbol: 'bracer', symbolLabel: '斧鉞の印と打ち折られた石腕', category: '創作人物（朝廷軍）', note: '大将軍の面目と勝利の証を求め、磐井の不在に怒り石像の腕を折らせる。' },
+    { name: '物部麁鹿火・近江毛野', reading: 'もののべのあらかい／おうみのけな', symbol: 'crown', symbolLabel: '斧鉞と都の使節', category: '朝廷側', note: '討伐を命じられた大将軍と、かつて磐井と肩を並べた大和の使者。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
+
+<StructureDiagram
+  kind="org"
+  title="筑紫君磐井クロスオーバー——二つの結末と石の法廷"
+  caption="物語を読む前の背景整理（『筑後国風土記』逸文と『日本書紀』『古事記』の対立・差異を配置）"
+  nodes={[
+    { id: 'w-court', role: '大和朝廷', label: '継体天皇・物部麁鹿火', sub: '斧鉞を授け討伐軍を派遣', group: 'court', tier: 0 },
+    { id: 'w-capt', role: '前線指揮（創作設定）', label: '麁鹿火配下の隊長', sub: '勝利の証を求めて石像を破壊', group: 'court', tier: 0 },
+    { id: 'w-iwai', role: '筑紫国造', label: '筑紫君磐井', sub: '衙頭に石の裁きを残し山へ消える', group: 'conflict', tier: 1 },
+    { id: 'w-kuzuko', role: '磐井の子', label: '葛子', sub: '糟屋屯倉を献じて一族を守る', group: 'local', tier: 1 },
+    { id: 'w-stone', role: '上妻の記憶', label: '衙頭（石人・石馬・解部）', sub: '土地の秩序と折られた腕', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'w-court', to: 'w-capt', label: '討伐命令・斧鉞' },
+    { from: 'w-capt', to: 'w-iwai', label: '御井での交戦・追跡', style: 'conflict' },
+    { from: 'w-iwai', to: 'w-kuzuko', label: '父子の別れ（創作）', style: 'dashed', bidirectional: true },
+    { from: 'w-kuzuko', to: 'w-court', label: '糟屋屯倉の献上', style: 'dashed' },
+    { from: 'w-capt', to: 'w-stone', label: '石人の手を打ち折る', style: 'conflict' },
+  ]}
+/>
+
+<div id="story-body" class="story-anchor"></div>
 
 ## 小説
 

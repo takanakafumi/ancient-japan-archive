@@ -43,7 +43,21 @@ sidebar:
   order: 1
 ---
 
+import LayerSwitcher from '../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../components/CharacterSymbolCards.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="fiction"
+  sourceSlug="essays/kiki-fudoki-comparison"
+  readingSlug="reading/hizen/matsura/tamashima-ogawa"
+  fictionSlug="fiction/crossover/jingu-fish-remembers"
+  sourceLabel="3書対照ガイド"
+  readingLabel="現代語訳・玉島小河"
+  fictionLabel="クロスオーバー小説（創作）"
+/>
 
 <div class="fiction-banner" role="note">
   <span class="archive-badge archive-badge--fiction">創作（小説層・3書横断クロスオーバー）</span>
@@ -61,7 +75,67 @@ import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
+
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-crossover-jingu"
+  title="『魚は約束を覚えている』の舞台（玉島小河・児饗野・橿日宮・宇美）"
+  caption="肥前・筑前にまたがる鮎占いと鎮懐石、出産伝承の主な舞台です。"
+  center={[33.54, 130.29]}
+  zoom={10}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '玉島小河（肥前国松浦郡）', modern: '佐賀県唐津市浜玉町', lat: 33.4415, lng: 130.0636, radiusMeters: 1500, certainty: '有力説', note: '針を曲げ裳の糸で鮎を占った川の伝承地。' },
+    { name: '児饗野・鎮懐石（筑前国怡土郡）', modern: '福岡県糸島市深江周辺', lat: 33.5099, lng: 130.1344, radiusMeters: 1500, certainty: '有力説', note: '白石二顆を腰に挟んで出産を遅らせた伝承地。' },
+    { name: '橿日宮（香椎宮）', modern: '福岡県福岡市東区香椎', lat: 33.6497, lng: 130.4526, radiusMeters: 1500, certainty: '確定', note: '記紀における仲哀天皇崩御・神託の拠点。' },
+    { name: '宇美（御子生地）', modern: '福岡県糟屋郡宇美町', lat: 33.5675, lng: 130.5111, radiusMeters: 1500, certainty: '有力説', note: '応神天皇（誉田の皇子）誕生の伝承地。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '気長足姫尊（神功皇后）', reading: 'おきながたらしひめのみこと', symbol: 'fish', symbolLabel: '曲がった針と裳の糸', category: '朝廷側（主人公）', note: '懐妊のまま西への渡海を迫られ、「子を生まずに渡ること」と川の約束を背負う。' },
+    { name: '巫女', reading: 'みこ', symbol: 'mist', symbolLabel: '神託の声', category: '創作人物（対立軸）', note: '国の神託を下した側として、皇后の命と自身の言葉の重みに向き合う。' },
+    { name: '松浦の女', reading: 'まつらのおんな', symbol: 'stone', symbolLabel: '冷たい白石と結び目', category: '創作人物（在地）', note: '軍の旗より川辺の知恵に従い、皇后の腰へ白い石を当て「帰ったら返せ」と告げる。' },
+    { name: '誉田の皇子（応神天皇）', reading: 'ほんだのみこ', symbol: 'crown', symbolLabel: '胎内の子・産声', category: '皇統', note: '母の帰還まで待つことを強いられた子。後の応神天皇へ連なる。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
+
+<StructureDiagram
+  kind="org"
+  title="神功皇后クロスオーバー——国家の神託と川の知恵の関係図"
+  caption="物語を読む前の背景整理（風土記・記紀の要素と本作の創作人物を区別して配置）"
+  nodes={[
+    { id: 'c-jingu', role: '朝廷・遠征主', label: '気長足姫尊（神功皇后）', sub: '鮎の占いと白石を結び渡海', group: 'court', tier: 0 },
+    { id: 'c-miko', role: '神託役（創作設定）', label: '巫女', sub: '「お産みになってはなりません」と進言', group: 'spirit', tier: 0 },
+    { id: 'c-local', role: '在地の知恵（創作設定）', label: '松浦の川辺の女', sub: '鎮懐石を当て返却を求める', group: 'local', tier: 1 },
+    { id: 'c-river', role: '自然・約束の対象', label: '玉島小河の鮎と白石', sub: '年魚＝期限の命、石＝冷たい依代', group: 'spirit', tier: 2 },
+    { id: 'c-prince', role: '次世代の王統', label: '誉田の皇子（応神天皇）', sub: '帰還後の夜に誕生', group: 'court', tier: 2 },
+  ]}
+  edges={[
+    { from: 'c-miko', to: 'c-jingu', label: '神託と出産延期', style: 'conflict', bidirectional: true },
+    { from: 'c-jingu', to: 'c-local', label: '怡土の野で石を借りる', style: 'dashed' },
+    { from: 'c-local', to: 'c-river', label: '川の知恵・返却の掟', style: 'dashed' },
+    { from: 'c-jingu', to: 'c-river', label: '針と糸の占い／石の返却' },
+    { from: 'c-jingu', to: 'c-prince', label: '帰還後に出産', style: 'dashed' },
+  ]}
+/>
+
+<div id="story-body" class="story-anchor"></div>
 
 ## 小説
 
