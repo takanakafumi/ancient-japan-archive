@@ -30,6 +30,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -58,9 +60,45 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-chika"
+  title="『値嘉嶋——木の皮の鮑』の舞台（平戸市志々伎〜五島列島）"
+  caption="平戸市南部（志々伎）から五島列島（小値賀島〜福江島・三井楽町）を範囲で表示しています。"
+  center={[32.98, 128.98]}
+  zoom={9}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '志式島行宮（ししきじま）', modern: '長崎県平戸市南部・志々伎山周辺', lat: 33.195, lng: 129.365, radiusMeters: 3500, certainty: '有力説', note: '式内社志々伎神社周辺。ここから西の海を望んだと語られる。' },
+    { name: '小近（をちか）', modern: '長崎県北松浦郡小値賀町・小値賀島〜上五島周辺', lat: 33.1975, lng: 129.0529, radiusMeters: 7500, certainty: '有力説', note: '「小値賀」の地名が今に残る。' },
+    { name: '大近（おほちか）', modern: '長崎県五島市・福江島一帯', lat: 32.7, lng: 128.78, radiusMeters: 16000, certainty: '有力説', note: '五島列島最大の島である福江島を「大値嘉」に比定する説が有力。' },
+    { name: '美彌良久之埼・川原浦・相子田停', modern: '長崎県五島市三井楽町・柏崎周辺', lat: 32.7807, lng: 128.664, radiusMeters: 4200, certainty: '有力説', note: '遣唐使の最終寄港地として知られる三井楽方面。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '大耳・垂耳', reading: 'おほみみ・たりみみ', symbol: 'abalone', symbolLabel: '木の皮で作った5種の鮑の見本', category: '島の首長（土蜘蛛）', note: '小近島・大近島の首長。処刑を前に「御贄の貢納」を申し出て赦される。' },
+    { name: '阿曇連百足', reading: 'あづみのむらじももたり', symbol: 'boat', symbolLabel: '西海の島々へ渡る使船', category: '朝廷の使者（海人系）', note: '西海の煙を見定め、島々を巡って大耳らを連れ戻す陪従。' },
+    { name: '景行天皇', reading: 'おほたらしひこ', symbol: 'crown', symbolLabel: '志式島の行宮・赦免の勅', category: '朝廷側', note: '鮑の見本を受けて赦し、「遠けれど猶近きが如し」と島名を与える。' },
+    { name: '値嘉島の白水郎', reading: 'ちかのしまのあま', symbol: 'wave', symbolLabel: '牛馬・停（港）・騎射・異なる言葉', category: '離島の海人集団', note: '本土の農耕民とは異なる海上・牧畜の生活像が記録されている。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -78,6 +116,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-chiefs', to: 'f-ama', label: '島の海産物貢納を統率' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>志式島（ししきじま）の行宮から見ると、西の海は白く霞んでいた。</p>

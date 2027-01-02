@@ -29,6 +29,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -57,9 +59,42 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-otohihimeko"
+  title="『褶振峯——領巾と麻糸』の舞台（唐津市鏡周辺）"
+  caption="松浦川下流・鏡周辺と鏡山（標高284m）を有力説の範囲として表示しています。"
+  center={[33.43, 130.015]}
+  zoom={12}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '褶振峯（ひれふりのみね）', modern: '佐賀県唐津市鏡・鏡山（標高284m）', lat: 33.4294, lng: 130.024, radiusMeters: 1200, certainty: '有力説', note: '別名「領巾振山」とも呼ばれる。山頂付近の景観が伝承と結び付けられている。' },
+    { name: '鏡渡（かがみのわたり）', modern: '佐賀県唐津市・松浦川下流〜鏡周辺', lat: 33.433, lng: 129.988, radiusMeters: 1600, certainty: '候補', note: '「栗川」が現在のどの川筋にあたるか、古代の河道変化を含め諸説ある。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '弟日姫子', reading: 'おとひひめこ', symbol: 'scarf', symbolLabel: '領巾（褶）と鏡・麻糸', category: '松浦の女性（主人公）', note: '日下部君らの祖とされる篠原村の女性。風土記本文の名は「弟日姫子」である。' },
+    { name: '大伴狭手彦連', reading: 'おほとものさでひこのむらじ', symbol: 'boat', symbolLabel: '海へ出る船と鏡', category: '中央の将軍', note: '宣化朝に任那・百済方面へ派遣された人物。鏡を贈り、別れの際に船出する。' },
+    { name: '蛇の姿をした存在', reading: 'へみ・ひと', symbol: 'snake', symbolLabel: '山頂の沼と麻糸', category: '異類・神格的描写', note: '五日後の夜に狭手彦そっくりの姿で現れ、沼辺では「身は人・頭は蛇」となる。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -79,6 +114,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-snake', to: 'f-otohi', label: '麻糸の追跡・異変', style: 'conflict', bidirectional: true },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>栗川の瀬は、その朝、冷たく澄んでいた。</p>

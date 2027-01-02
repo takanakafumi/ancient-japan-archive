@@ -30,6 +30,8 @@ sidebar:
 
 import LayerSwitcher from '../../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../../components/CharacterSymbolCards.astro';
 import StructureDiagram from '../../../../../components/StructureDiagram.astro';
 
 <LayerSwitcher
@@ -58,9 +60,41 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
 
-## 登場人物・勢力の関係図（背景整理）
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-fiction-itote-single"
+  title="『引嶋の賢木——五十跡手の出迎え』の舞台（怡土郡・穴門引嶋）"
+  caption="五十跡手の本拠である怡土郡（糸島平野）と、奉迎の舞台となった関門海峡・彦島（穴門引嶋）を示します。"
+  center={[33.74, 130.55]}
+  zoom={9}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '怡土郡中心部（糸島平野）', modern: '福岡県糸島市前原・三雲・高祖周辺', lat: 33.5573, lng: 130.1955, radiusMeters: 4000, certainty: '確定', note: '伊都国から古代の怡土城へ連なる交通・外交の要衝。' },
+    { name: '穴門引嶋（あなとのひけしま）', modern: '山口県下関市彦島（関門海峡西口）', lat: 33.93, lng: 130.905, radiusMeters: 3000, certainty: '確定', note: '五十跡手が本拠から海を渡って出迎えた海峡の島。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '五十跡手（怡土県主の祖）', reading: 'いとて', symbol: 'tree', symbolLabel: '玉・鏡・剣を掛けた五百枝の賢木', category: '在地首長（主人公）', note: '風土記逸文だけが「高麗国意呂山より天降った日桙の苗裔」という始祖伝承を伝える。' },
+    { name: '足仲彦天皇（仲哀天皇）', reading: 'たらしなかつひこのすめらみこと', symbol: 'boat', symbolLabel: '穴門引嶋で迎えられた西征の船団', category: '朝廷側', note: '五十跡手の忠誠を「恪乎（いそしかも）」と讃え、郡名（恪勤国→怡土）の由来と結ぶ。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
 
 <StructureDiagram
   kind="org"
@@ -76,6 +110,10 @@ import StructureDiagram from '../../../../../components/StructureDiagram.astro';
     { from: 'f-hiboko', to: 'f-itote', label: '日桙の苗裔（系譜）', style: 'dashed' },
   ]}
 />
+
+<div id="story-body" class="story-anchor"></div>
+
+## 小説
 
 <article class="fiction-prose">
   <p>早鞆の瀬戸を抜けてきた潮が、引嶋（ひけしま）の岩礁に白く砕けていた。</p>
