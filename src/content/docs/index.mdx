@@ -1,81 +1,140 @@
 ---
 title: 北部九州 古代風土記案内
-description: 風土記を入口として、北部九州五か国の古代の土地・人々・神々・祭祀を史料根拠とともに紹介するデジタル地域史アーカイブ
+description: 北部九州五か国の古代史を、物語と地図・人物関係図から楽しみ、風土記・古事記・日本書紀の原文と現代語訳を読み比べられるデジタルアーカイブ
 template: splash
 type: index
 hero:
   title: 北部九州 古代風土記案内
-  tagline: 風土記本文・逸文を入口として、筑前・筑後・豊前・豊後・肥前の古代地域社会を「原文層・現代語訳層・小説層」の三層で読み解くデジタル地域史アーカイブです。
+  tagline: 北部九州五か国の古代史を、まず物語と地図・人物関係図から楽しむデジタルアーカイブ。物語で全体像をつかんだあと、風土記・古事記・日本書紀の原文と現代語訳へすぐ降りて読み比べられます。
   actions:
-    - text: 読む用（現代語訳・小説）へ
-      link: ./reading/
+    - text: 小説から読む（全18編）
+      link: ./fiction/
       icon: open-book
-    - text: 風土記と史料の読み方
-      link: ./introduction/how-to-read-fudoki/
+    - text: 地図・五か国から探す
+      link: '#story-map'
       icon: right-arrow
       variant: secondary
-    - text: 史料・参考文献台帳
-      link: ./sources/
+    - text: 史料データベース
+      link: '#archive-db'
       variant: minimal
 ---
 
+import StoryGallery from '../../components/StoryGallery.astro';
+import OsmLocationMap from '../../components/OsmLocationMap.astro';
+import UnifiedRegionCards from '../../components/UnifiedRegionCards.astro';
+import ThreeBooksEntryCards from '../../components/ThreeBooksEntryCards.astro';
 import CategoryCards from '../../components/CategoryCards.astro';
 import ArchiveStatusSummary from '../../components/ArchiveStatusSummary.astro';
-import ReadingEntryCards from '../../components/ReadingEntryCards.astro';
-import ThreeBooksEntryCards from '../../components/ThreeBooksEntryCards.astro';
-import ArchiveFigure from '../../components/ArchiveFigure.astro';
+import { STORIES } from '../../data/stories';
 
-<ArchiveFigure
-  src="/images/top/northern-kyushu-landscape.webp"
-  alt="霞む山稜と静かな川・入江を描いた北部九州の風景"
-  caption="山稜と河川・入江が連なる北部九州の風土をイメージした挿絵（特定の時代・場所を復元したものではありません）。"
-  width={1200}
-  height={675}
-  aiGenerated={true}
-  credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
-  loading="eager"
+<ol class="reading-steps not-content" aria-label="このサイトの読み方 3ステップ">
+  <li class="reading-step">
+    <span class="reading-step__num" aria-hidden="true">1</span>
+    <div>
+      <strong>物語か地域を選ぶ</strong>
+      <p>下の挿絵ギャラリーや九州マップから、気になる舞台をひとつ選びます。</p>
+    </div>
+  </li>
+  <li class="reading-step">
+    <span class="reading-step__num" aria-hidden="true">2</span>
+    <div>
+      <strong>地図・人物・関係図をつかむ</strong>
+      <p>小説ページの冒頭に並ぶ舞台地図・登場人物・勢力図で大枠を見てから本文へ。</p>
+    </div>
+  </li>
+  <li class="reading-step">
+    <span class="reading-step__num" aria-hidden="true">3</span>
+    <div>
+      <strong>史料を読み比べる</strong>
+      <p>読了後の解説・三層切替から、風土記・古事記・日本書紀の現代語訳と原文へ戻れます。</p>
+    </div>
+  </li>
+</ol>
+
+## まずは物語から読む（挿絵ギャラリー）
+
+『風土記』『古事記』『日本書紀』を素材にした<strong>創作小説（全18編）</strong>です。初期表示では3書を横断するおすすめ7編を並べています。ボタンで地域ごとに切り替えられます。
+
+<StoryGallery defaultFilter="crossover" showLibraryLink={true} elevateFirst={true} />
+
+<div id="story-map" class="story-anchor"></div>
+
+## 舞台の地図と五か国から探す
+
+気になる場所の円をクリックすると、その土地を舞台にした小説へそのまま進めます。下の五か国カードからも「小説・現代語訳・原文」それぞれの入口へ進めます。
+
+<OsmLocationMap
+  id="top-story-map"
+  title="北部九州の物語舞台マップ"
+  caption="円をクリックすると、ポップアップから物語ページへ移動できます。"
+  center={[33.42, 130.48]}
+  zoom={8}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  tableSummaryLabel="舞台・比定地の一覧表を開く（全18地点）"
+  places={STORIES.map((s) => ({
+    name: s.stageName,
+    modern: s.modernArea,
+    lat: s.lat,
+    lng: s.lng,
+    radiusMeters: s.radiusMeters,
+    certainty: s.certainty,
+    note: `${s.title}（${s.badge}）`,
+    href: `/ancient-japan-archive/${s.slug}/`,
+    linkLabel: `『${s.title}』を読む →`,
+  }))}
 />
 
-## 現在の公開状況
+<UnifiedRegionCards />
 
-ビルド時点で公開されている記事数（<strong>原文層・要約記事</strong>／<strong>現代語訳層・読む用</strong>／<strong>小説層・創作</strong>）と確認済み出典数です。未着手の国・カテゴリは「準備中」と表示し、空ページへ誤って遷移しないようにしています。
+<div id="archive-db" class="story-anchor"></div>
 
-<ArchiveStatusSummary />
+## じっくり調べる・史料データベース
 
-## 三つの古典（風土記・古事記・日本書紀）から読む
-
-北部九州の古代史を、地域の視点（『風土記』）と朝廷の視点（『古事記』『日本書紀』）の3書並列の基盤層として整理しています。いずれか一方を「正しい話」とせず、異同と異伝を保ったまま読み比べられます。
+物語で背景を知ったあと、地域の視点（『風土記』）と朝廷の視点（『古事記』『日本書紀』）を並立させて比較できます。いずれか一方を「正しい話」とせず、異同と異伝を保ったまま収録しています。
 
 <ThreeBooksEntryCards />
 
-## 読む用（現代語訳層）・小説層から読む
-
-風土記の原文に忠実な<strong>現代語訳層</strong>（初出読み仮名・象徴による人物解説・現代地図・構造図・原文対照つき）と、話として立つ条だけを重ねた<strong>小説層（創作）</strong>の入口です。完本のある肥前国・豊後国から順に、五か国全域へ展開しています（[読む用 総合案内を見る](./reading/)）。
-
-<ReadingEntryCards />
-
-## 五か国から探す（原文層・アーカイブ概要）
-
-対象地域は筑前・筑後・豊前・豊後・肥前の五か国です。国によって風土記の残存状況が異なるため、現存本文と逸文を区別して扱います。
-
-<CategoryCards mode="regions" />
-
-## 史料の残存状況について
-
-| 国 | 残存状況 | 本サイトでの基本方針 |
-| --- | --- | --- |
-| 肥前・豊後 | 風土記本文が現存 | 奈良時代の原本そのままではなく、省略・脱落・伝本差があり得るため底本・校訂本を明記します。 |
-| 筑前・筑後・豊前 | 完本なし・逸文が伝存 | 引用元文献・引用箇所を必ず確認し、甲類・乙類等の分類は採用する研究・校訂本に従います。 |
-
-## テーマから探す
+### 人物関係図・遺跡マップ・テーマから探す
 
 <CategoryCards mode="themes" />
 
-## はじめにお読みください
+<details class="archive-collapsible">
+  <summary>公開件数一覧・史料の残存状況・編集方針を見る</summary>
+  <div class="archive-collapsible__body">
+    <p>ビルド時点で公開されている記事数（<strong>原文層・テーマ解説</strong>／<strong>現代語訳層・読む用</strong>／<strong>小説層・創作</strong>）と確認済み出典数です。</p>
+    <ArchiveStatusSummary />
 
-- [読む用（現代語訳・小説）総合案内](./reading/)：三層構成の読み方と五か国の展開状況
-- [北部九州五か国 登場人物・氏族・組織の関係図](./people/character-and-organization-map/)：王権・中央氏族・県主・女酋・土蜘蛛・海人・渡来勢力の相関図
-- [記紀と北部九州風土記の対照ガイド](./essays/kiki-fudoki-comparison/)：『古事記』『日本書紀』と五か国風土記の異同比較
-- [風土記と史料の読み方](./introduction/how-to-read-fudoki/)：4つの情報区分（史料記述・研究知見・後世伝承・独自考察・未確定）の見方
-- [編集方針・史料取扱規程](./introduction/editorial-policy/)：史料批判の原則、著作権方針、AI利用規程
-- [史料・参考文献台帳](./sources/)：調査中・確認済みの出典一覧
+    <p><strong>史料の残存状況について</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">国</th>
+          <th scope="col">残存状況</th>
+          <th scope="col">本サイトでの基本方針</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">肥前・豊後</th>
+          <td>風土記本文が現存</td>
+          <td>奈良時代の原本そのままではなく、省略・脱落・伝本差があり得るため底本・校訂本を明記します。</td>
+        </tr>
+        <tr>
+          <th scope="row">筑前・筑後・豊前</th>
+          <td>完本なし・逸文が伝存</td>
+          <td>引用元文献・引用箇所を必ず確認し、甲類・乙類等の分類は採用する研究・校訂本に従います。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><a href="./reading/">読む用（現代語訳・小説）総合案内</a>：三層構成の読み方と五か国の展開状況</li>
+      <li><a href="./people/character-and-organization-map/">北部九州五か国 登場人物・氏族・組織の関係図</a>：王権・中央氏族・県主・女酋・土蜘蛛・海人・渡来勢力の相関図</li>
+      <li><a href="./essays/kiki-fudoki-comparison/">記紀と北部九州風土記の対照ガイド</a>：『古事記』『日本書紀』と五か国風土記の異同比較</li>
+      <li><a href="./introduction/how-to-read-fudoki/">風土記と史料の読み方</a>：4つの情報区分（史料記述・研究知見・後世伝承・独自考察・未確定）の見方</li>
+      <li><a href="./introduction/editorial-policy/">編集方針・史料取扱規程</a>：史料批判の原則、著作権方針、AI利用規程</li>
+      <li><a href="./sources/">史料・参考文献台帳</a>：調査中・確認済みの出典一覧</li>
+    </ul>
+  </div>
+</details>

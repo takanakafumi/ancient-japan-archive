@@ -1,0 +1,159 @@
+---
+import { STORIES, STORY_FILTERS, type StoryFilterKey } from '../data/stories';
+
+interface Props {
+  defaultFilter?: StoryFilterKey | 'all';
+  showLibraryLink?: boolean;
+  elevateFirst?: boolean;
+}
+
+const {
+  defaultFilter = 'all',
+  showLibraryLink = false,
+  elevateFirst = false,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const filterCounts = {
+  crossover: STORIES.filter((s) => s.filterKey === 'crossover').length,
+  hizen: STORIES.filter((s) => s.filterKey === 'hizen').length,
+  bungo: STORIES.filter((s) => s.filterKey === 'bungo').length,
+  itsubun: STORIES.filter((s) => s.filterKey === 'itsubun').length,
+  all: STORIES.length,
+} as const;
+
+const initialVisibleCount =
+  defaultFilter === 'all' ? STORIES.length : filterCounts[defaultFilter];
+
+let elevatedAssigned = false;
+---
+
+<div
+  class="story-gallery not-content"
+  data-story-gallery
+  data-default-filter={defaultFilter}
+>
+  <div class="story-filter" role="group" aria-label="物語の絞り込み">
+    {STORY_FILTERS.map((f) => (
+      <button
+        type="button"
+        class="story-filter__btn"
+        data-filter-btn={f.key}
+        aria-pressed={f.key === defaultFilter ? 'true' : 'false'}
+      >
+        <span>{f.label}</span>
+        <span class="story-filter__count">({filterCounts[f.key]})</span>
+      </button>
+    ))}
+  </div>
+
+  <p class="story-gallery__status" data-gallery-status aria-live="polite">
+    {initialVisibleCount}編を表示中（全{STORIES.length}編）
+  </p>
+
+  <div class="story-grid">
+    {STORIES.map((story) => {
+      const isHidden = defaultFilter !== 'all' && story.filterKey !== defaultFilter;
+      const shouldElevate = elevateFirst && !isHidden && !elevatedAssigned;
+      if (shouldElevate) elevatedAssigned = true;
+      return (
+        <article
+          class="story-card"
+          data-filter-group={story.filterKey}
+          hidden={isHidden}
+        >
+          <img
+            src={`${base}${story.cover}`}
+            alt={story.coverAlt}
+            width="1200"
+            height="675"
+            loading={shouldElevate ? 'eager' : 'lazy'}
+            fetchpriority={shouldElevate ? 'high' : undefined}
+            decoding={shouldElevate ? 'sync' : 'async'}
+          />
+          <header class="story-card__header">
+            <div class="story-card__meta">
+              <span class="archive-badge archive-badge--fiction">{story.badge}</span>
+              <span class="story-card__area">{story.stageName}</span>
+            </div>
+            <h3 class="story-card__title">
+              <a class="story-card__link" href={`${base}/${story.slug}/`}>
+                {story.title}
+              </a>
+            </h3>
+          </header>
+          <p class="story-card__hook">{story.hook}</p>
+          <footer class="story-card__footer">
+            <span class="story-card__cta" aria-hidden="true">地図・人物ガイド付きで読む →</span>
+          </footer>
+        </article>
+      );
+    })}
+  </div>
+
+  {showLibraryLink && (
+    <p class="story-gallery__more">
+      <a href={`${base}/fiction/`}>小説ライブラリ（全18編・舞台マップつき）を一覧で見る →</a>
+    </p>
+  )}
+</div>
+
+<script>
+  const VALID_FILTERS = new Set(['crossover', 'hizen', 'bungo', 'itsubun', 'all']);
+
+  function initStoryGalleries() {
+    const galleries = document.querySelectorAll<HTMLElement>('[data-story-gallery]');
+    const urlFilter = new URLSearchParams(window.location.search).get('filter');
+
+    galleries.forEach((gallery) => {
+      if (gallery.dataset.initialized === 'true') return;
+      gallery.dataset.initialized = 'true';
+
+      const buttons = Array.from(
+        gallery.querySelectorAll<HTMLButtonElement>('[data-filter-btn]')
+      );
+      const cards = Array.from(
+        gallery.querySelectorAll<HTMLElement>('[data-filter-group]')
+      );
+      const status = gallery.querySelector<HTMLElement>('[data-gallery-status]');
+      const total = cards.length;
+
+      const applyFilter = (key: string) => {
+        const activeKey = VALID_FILTERS.has(key) ? key : 'all';
+        let visibleCount = 0;
+
+        buttons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.filterBtn === activeKey ? 'true' : 'false');
+        });
+
+        cards.forEach((card) => {
+          const match = activeKey === 'all' || card.dataset.filterGroup === activeKey;
+          card.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+
+        if (status) {
+          status.textContent = `${visibleCount}編を表示中（全${total}編）`;
+        }
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.filterBtn ?? 'all';
+          applyFilter(key);
+        });
+      });
+
+      if (urlFilter && VALID_FILTERS.has(urlFilter)) {
+        applyFilter(urlFilter);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStoryGalleries);
+  } else {
+    initStoryGalleries();
+  }
+</script>
