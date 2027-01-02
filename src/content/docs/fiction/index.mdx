@@ -1,0 +1,55 @@
+---
+title: 小説ライブラリ（全18編・創作）
+description: 北部九州五か国の風土記・古事記・日本書紀を素材にした創作小説全18編を、挿絵と舞台マップから探せる総合入口です。各小説ページに「舞台の地図・登場人物・関係図」を備えています。
+type: index
+layer: fiction
+sidebar:
+  label: 小説ライブラリ（全18編）
+  order: 0
+---
+
+import StoryGallery from '../../../components/StoryGallery.astro';
+import OsmLocationMap from '../../../components/OsmLocationMap.astro';
+import { STORIES } from '../../../data/stories';
+
+<div class="fiction-banner" role="note">
+  <span class="archive-badge archive-badge--fiction">創作（小説層・全18編）</span>
+  <p style="margin:0.45rem 0 0;">
+    ここには、北部九州五か国の『風土記』と『古事記』『日本書紀』を素材にした<strong>創作小説（全18編）</strong>をまとめています。各小説ページの冒頭に<strong>舞台の地図・主な登場人物・人物と勢力の関係図</strong>を縦に並べて配置しており、大枠をつかんでから物語を読み始められます。
+  </p>
+</div>
+
+<StoryGallery defaultFilter="all" elevateFirst={true} />
+
+<div id="library-map" class="story-anchor"></div>
+
+## 舞台の地図から物語を探す
+
+地図上の円（舞台）をクリックすると、ポップアップから各小説ページへ直接移動できます。複数作品が同じ土地を舞台にする場合があるため、代表的な18地点（比定確度つき）を収録しています。
+
+<OsmLocationMap
+  id="fiction-library-map"
+  title="北部九州・創作小説 全18編の舞台マップ"
+  caption="円をクリックすると、その土地を舞台にした小説ページへのリンクが表示されます。"
+  center={[33.42, 130.48]}
+  zoom={8}
+  nameColumnLabel="小説の舞台"
+  collapsibleTable={true}
+  tableSummaryLabel="全18編の舞台・比定地一覧表を開く"
+  places={STORIES.map((s) => ({
+    name: s.stageName,
+    modern: s.modernArea,
+    lat: s.lat,
+    lng: s.lng,
+    radiusMeters: s.radiusMeters,
+    certainty: s.certainty,
+    note: `${s.title}（${s.badge}）`,
+    href: `/ancient-japan-archive/${s.slug}/`,
+    linkLabel: `『${s.title}』を読む →`,
+  }))}
+/>
+
+## 2種類の小説の違い
+
+- <strong>クロスオーバー小説（7編）</strong>：『風土記』『古事記』『日本書紀』の3書を横断し、「国家の物語」と「土地の話」の食い違いや空白から描いた短編です（[クロスオーバー小説の解説一覧を見る](/ancient-japan-archive/fiction/crossover/)）。
+- <strong>五か国の風土記小説（11編）</strong>：肥前・豊後・筑前・筑後・豊前の各風土記の条（または逸文）単体を素材に、情景・心理・会話の間を補った短編です。各ページの三層切替から元の現代語訳・原文対照へ戻れます（[読む用 総合案内へ](/ancient-japan-archive/reading/)）。

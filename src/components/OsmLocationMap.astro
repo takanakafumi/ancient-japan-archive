@@ -9,6 +9,8 @@ export interface MapPlace {
   radiusMeters: number;
   certainty: '確定' | '有力説' | '候補' | '不明';
   note: string;
+  href?: string;
+  linkLabel?: string;
 }
 
 interface Props {
@@ -19,6 +21,8 @@ interface Props {
   zoom: number;
   places: MapPlace[];
   nameColumnLabel?: string;
+  collapsibleTable?: boolean;
+  tableSummaryLabel?: string;
 }
 
 const {
@@ -29,8 +33,11 @@ const {
   zoom,
   places,
   nameColumnLabel = '風土記の地名',
+  collapsibleTable = false,
+  tableSummaryLabel,
 } = Astro.props;
 const payload = JSON.stringify({ id, center, zoom, places });
+const summaryText = tableSummaryLabel ?? `比定地の一覧表を開く（全${places.length}地点）`;
 ---
 
 <figure class="osm-map-figure not-content">
@@ -51,41 +58,86 @@ const payload = JSON.stringify({ id, center, zoom, places });
   </figcaption>
 </figure>
 
-<div class="archive-table-wrap osm-table-wrap" tabindex="0" role="region" aria-label={`${title}の比定地一覧`}>
-  <table class="archive-status-table osm-table">
-    <thead>
-      <tr>
-        <th scope="col">{nameColumnLabel}</th>
-        <th scope="col">現代の比定地</th>
-        <th scope="col">確度</th>
-        <th scope="col">補足</th>
-      </tr>
-    </thead>
-    <tbody>
-      {places.map((p) => (
+{collapsibleTable ? (
+  <details class="osm-table-details not-content">
+    <summary>{summaryText}</summary>
+    <div class="archive-table-wrap osm-table-wrap" tabindex="0" role="region" aria-label={`${title}の比定地一覧`}>
+      <table class="archive-status-table osm-table">
+        <thead>
+          <tr>
+            <th scope="col">{nameColumnLabel}</th>
+            <th scope="col">現代の比定地</th>
+            <th scope="col">確度</th>
+            <th scope="col">補足</th>
+          </tr>
+        </thead>
+        <tbody>
+          {places.map((p) => (
+            <tr>
+              <th scope="row">
+                {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+              </th>
+              <td>{p.modern}</td>
+              <td>
+                <span
+                  class:list={[
+                    'archive-badge',
+                    p.certainty === '確定'
+                      ? 'archive-badge--published'
+                      : p.certainty === '有力説'
+                        ? 'archive-badge--ai'
+                        : 'archive-badge--unverified',
+                  ]}
+                >
+                  {p.certainty}
+                </span>
+              </td>
+              <td>{p.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+) : (
+  <div class="archive-table-wrap osm-table-wrap" tabindex="0" role="region" aria-label={`${title}の比定地一覧`}>
+    <table class="archive-status-table osm-table">
+      <thead>
         <tr>
-          <th scope="row">{p.name}</th>
-          <td>{p.modern}</td>
-          <td>
-            <span
-              class:list={[
-                'archive-badge',
-                p.certainty === '確定'
-                  ? 'archive-badge--published'
-                  : p.certainty === '有力説'
-                    ? 'archive-badge--ai'
-                    : 'archive-badge--unverified',
-              ]}
-            >
-              {p.certainty}
-            </span>
-          </td>
-          <td>{p.note}</td>
+          <th scope="col">{nameColumnLabel}</th>
+          <th scope="col">現代の比定地</th>
+          <th scope="col">確度</th>
+          <th scope="col">補足</th>
         </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
+      </thead>
+      <tbody>
+        {places.map((p) => (
+          <tr>
+            <th scope="row">
+              {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+            </th>
+            <td>{p.modern}</td>
+            <td>
+              <span
+                class:list={[
+                  'archive-badge',
+                  p.certainty === '確定'
+                    ? 'archive-badge--published'
+                    : p.certainty === '有力説'
+                      ? 'archive-badge--ai'
+                      : 'archive-badge--unverified',
+                ]}
+              >
+                {p.certainty}
+              </span>
+            </td>
+            <td>{p.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
 
 <script>
   const CERTAINTY_COLOR = {
@@ -116,6 +168,8 @@ const payload = JSON.stringify({ id, center, zoom, places });
           radiusMeters: number;
           certainty: keyof typeof CERTAINTY_COLOR;
           note: string;
+          href?: string;
+          linkLabel?: string;
         }>;
       };
 
@@ -141,15 +195,44 @@ const payload = JSON.stringify({ id, center, zoom, places });
           fillOpacity: 0.22,
         }).addTo(map);
 
-        const popupHtml = `
-          <div style="font-size:13px;line-height:1.5;max-width:220px;">
-            <strong>${place.name}</strong><br />
-            <span>現代比定：${place.modern}</span><br />
-            <span>確度：<b>${place.certainty}</b>${isRange ? '（比定は諸説・範囲表示）' : ''}</span><br />
-            <small>${place.note}</small>
-          </div>
-        `;
-        circle.bindPopup(popupHtml);
+        const popupEl = document.createElement('div');
+        popupEl.style.fontSize = '13px';
+        popupEl.style.lineHeight = '1.5';
+        popupEl.style.maxWidth = '230px';
+
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = place.name;
+        popupEl.appendChild(titleEl);
+        popupEl.appendChild(document.createElement('br'));
+
+        const modernEl = document.createElement('span');
+        modernEl.textContent = `現代比定：${place.modern}`;
+        popupEl.appendChild(modernEl);
+        popupEl.appendChild(document.createElement('br'));
+
+        const certEl = document.createElement('span');
+        certEl.append('確度：');
+        const certBold = document.createElement('b');
+        certBold.textContent = place.certainty;
+        certEl.appendChild(certBold);
+        if (isRange) certEl.append('（比定は諸説・範囲表示）');
+        popupEl.appendChild(certEl);
+        popupEl.appendChild(document.createElement('br'));
+
+        const noteEl = document.createElement('small');
+        noteEl.textContent = place.note;
+        popupEl.appendChild(noteEl);
+
+        if (place.href) {
+          popupEl.appendChild(document.createElement('br'));
+          const linkEl = document.createElement('a');
+          linkEl.className = 'osm-popup-link';
+          linkEl.href = place.href;
+          linkEl.textContent = place.linkLabel ?? 'この物語・記事を読む →';
+          popupEl.appendChild(linkEl);
+        }
+
+        circle.bindPopup(popupEl);
         circle.bindTooltip(`${place.name}（${place.certainty}）`, {
           direction: 'top',
         });

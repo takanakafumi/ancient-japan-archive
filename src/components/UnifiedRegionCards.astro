@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import { hasRegion } from '../utils/archive';
+import { STORIES } from '../data/stories';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const SUMMARY_TYPES = new Set([
+  'fudoki',
+  'historical',
+  'worship',
+  'geography',
+  'site',
+  'essay',
+]);
+
+const allDocs = await getCollection('docs');
+const publishedDocs = allDocs.filter((entry) => entry.data.draft !== true);
+
+const regionDefs = [
+  {
+    key: 'hizen',
+    title: '肥前国',
+    status: '本文現存',
+    modern: '佐賀県・長崎県',
+    desc: '総記と全11郡の完本が現存。領巾振り・値嘉嶋・賢女・姫社など6編の小説と全条現代語訳を収録。',
+    fictionFilter: 'hizen',
+  },
+  {
+    key: 'bungo',
+    title: '豊後国',
+    status: '本文現存',
+    modern: '大分県',
+    desc: '総記と全8郡が現存。速津媛と赤湯泉、鹿の誓い、白鳥になった餅など2編の小説と全条現代語訳を収録。',
+    fictionFilter: 'bungo',
+  },
+  {
+    key: 'chikuzen',
+    title: '筑前国',
+    status: '逸文伝存',
+    modern: '福岡県西部（博多・糸島・宗像）',
+    desc: '五十跡手の出迎え・鎮懐石・塢舸水門・宗像の玉など、引用元を確認した逸文と小説を収録。',
+    fictionFilter: 'itsubun',
+  },
+  {
+    key: 'chikugo',
+    title: '筑後国',
+    status: '逸文伝存',
+    modern: '福岡県南部（久留米・八女）',
+    desc: '筑紫の国名由来や筑紫君磐井の墓（岩戸山古墳）など、引用元を確認した逸文と小説を収録。',
+    fictionFilter: 'itsubun',
+  },
+  {
+    key: 'buzen',
+    title: '豊前国',
+    status: '逸文伝存',
+    modern: '福岡県東部・大分県北部',
+    desc: '田河郡鹿春郷（香春岳）・鏡山など、渡来の神と銅にまつわる逸文と小説を収録。',
+    fictionFilter: 'itsubun',
+  },
+] as const;
+
+const cards = regionDefs.map((def) => {
+  const summaryCount = publishedDocs.filter(
+    (e) =>
+      hasRegion(e.data.region, def.key) &&
+      e.data.type !== undefined &&
+      SUMMARY_TYPES.has(e.data.type)
+  ).length;
+  const readingCount = publishedDocs.filter(
+    (e) => e.data.type === 'reading' && hasRegion(e.data.region, def.key)
+  ).length;
+  const regionStories = STORIES.filter((s) => s.group === def.key);
+  const fictionHref =
+    regionStories.length === 1
+      ? `${base}/${regionStories[0].slug}/`
+      : `${base}/fiction/?filter=${def.fictionFilter}`;
+  const hasFudokiHub = publishedDocs.some((e) => e.id === `fudoki/${def.key}`);
+  const summaryHref = hasFudokiHub
+    ? `${base}/fudoki/${def.key}/`
+    : `${base}/reading/${def.key}/`;
+  return {
+    ...def,
+    summaryCount,
+    readingCount,
+    fictionCount: regionStories.length,
+    fictionHref,
+    readingHref: `${base}/reading/${def.key}/`,
+    summaryHref,
+  };
+});
+---
+
+<div class="region-hub-grid not-content">
+  {cards.map((card) => (
+    <article class="region-hub-card">
+      <header class="region-hub-card__header">
+        <div class="region-hub-card__title-row">
+          <h3 class="region-hub-card__title">{card.title}</h3>
+          <span
+            class:list={[
+              'archive-badge',
+              card.status === '本文現存'
+                ? 'archive-badge--published'
+                : 'archive-badge--ai',
+            ]}
+          >
+            {card.status}
+          </span>
+        </div>
+        <p class="region-hub-card__modern">{card.modern}</p>
+      </header>
+      <p class="region-hub-card__desc">{card.desc}</p>
+      <footer class="region-hub-card__actions">
+        <a class="region-hub-btn region-hub-btn--fiction" href={card.fictionHref}>
+          小説を読む（{card.fictionCount}編）<span class="visually-hidden">：{card.title}</span>
+        </a>
+        <a class="region-hub-btn" href={card.readingHref}>
+          現代語訳（{card.readingCount}件）<span class="visually-hidden">：{card.title}</span>
+        </a>
+        <a class="region-hub-btn" href={card.summaryHref}>
+          原文・概要（{card.summaryCount}件）<span class="visually-hidden">：{card.title}</span>
+        </a>
+      </footer>
+    </article>
+  ))}
+</div>

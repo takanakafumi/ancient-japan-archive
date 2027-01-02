@@ -1274,3 +1274,447 @@ a.layer-tab:focus-visible {
     margin-bottom: 0.45rem;
   }
 }
+
+/* ============================================================
+ * UX刷新: 物語ファースト（ギャラリー・3ステップ・五か国統合・折りたたみ）
+ * ============================================================ */
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.story-anchor {
+  scroll-margin-top: 5rem;
+}
+
+.story-jump-inline {
+  display: inline-block;
+  margin-inline-start: 0.45rem;
+  font-weight: 700;
+  color: var(--sl-color-accent-high);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 3ステップ読み方ストリップ */
+.reading-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.9rem;
+}
+
+.reading-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface);
+}
+
+.reading-step__num {
+  flex: 0 0 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  border: 1px solid var(--sl-color-accent);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.reading-step strong {
+  display: block;
+  color: var(--sl-color-white);
+  font-size: 0.98rem;
+  margin-bottom: 0.2rem;
+}
+
+.reading-step p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--sl-color-gray-1);
+}
+
+/* 物語挿絵ギャラリー & フィルター */
+.story-gallery {
+  margin-block: 1rem 2rem;
+}
+
+.story-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.story-filter__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 40px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface);
+  color: var(--sl-color-gray-1);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.story-filter__btn:hover {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-white);
+}
+
+.story-filter__btn:focus-visible {
+  outline: 3px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.story-filter__btn[aria-pressed='true'] {
+  background: var(--sl-color-accent-low);
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-accent-high);
+  box-shadow: inset 0 0 0 1px var(--sl-color-accent);
+}
+
+.story-filter__count {
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.story-gallery__status {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-2);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1.1rem;
+}
+
+.story-card {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.6rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.story-card[hidden] {
+  display: none;
+}
+
+.story-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--archive-border-muted);
+  background: var(--archive-surface-muted);
+}
+
+.story-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem 0.35rem;
+}
+
+.story-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+}
+
+.story-card__area {
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-2);
+}
+
+.story-card__title {
+  margin: 0 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.38;
+  color: var(--sl-color-white);
+}
+
+.story-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.story-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.story-card__link:focus-visible {
+  outline: none;
+}
+
+.story-card:has(a.story-card__link:hover) {
+  border-color: var(--sl-color-accent);
+  background: color-mix(in srgb, var(--archive-surface) 92%, var(--sl-color-accent) 8%);
+}
+
+.story-card:has(a.story-card__link:focus-visible) {
+  outline: 3px solid var(--sl-color-accent);
+  outline-offset: 2px;
+  border-color: var(--sl-color-accent);
+}
+
+.story-card__hook {
+  margin: 0 !important;
+  padding: 0.1rem 1rem 0.8rem;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--sl-color-gray-1);
+  flex: 1;
+}
+
+.story-card__footer {
+  padding: 0.55rem 1rem 0.85rem;
+  border-top: 1px dashed var(--archive-border-muted);
+}
+
+.story-card__cta {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--sl-color-accent-high);
+}
+
+.story-gallery__more {
+  margin: 1rem 0 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-align: end;
+}
+
+.story-gallery__more a {
+  color: var(--sl-color-accent-high);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 五か国統合カード */
+.region-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.2rem 1.8rem;
+}
+
+.region-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface);
+}
+
+.region-hub-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.region-hub-card__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.6rem;
+}
+
+.region-hub-card__title {
+  margin: 0 !important;
+  font-size: 1.1rem !important;
+  color: var(--sl-color-white);
+}
+
+.region-hub-card__modern {
+  margin: 0 !important;
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-2);
+}
+
+.region-hub-card__desc {
+  margin: 0 !important;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--sl-color-gray-1);
+  flex: 1;
+}
+
+.region-hub-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--archive-border-muted);
+}
+
+.region-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.38rem;
+  border: 1px solid var(--archive-border);
+  background: var(--archive-surface-muted);
+  color: var(--sl-color-gray-1);
+  font-size: 0.81rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.region-hub-btn:hover,
+.region-hub-btn:focus-visible {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-white);
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.region-hub-btn--fiction {
+  background: #432b34;
+  border-color: #9e6b7e;
+  color: #f8dce5;
+}
+
+:root[data-theme='light'] .region-hub-btn--fiction {
+  background: #f5e2e8;
+  border-color: #8c4d62;
+  color: #5c1f33;
+}
+
+/* 折りたたみ（地図の比定地一覧・史料DBサマリー） */
+.osm-table-details,
+.archive-collapsible {
+  margin-block: 0.55rem 1.4rem;
+  border: 1px solid var(--archive-border);
+  border-radius: 0.5rem;
+  background: var(--archive-surface);
+  overflow: hidden;
+}
+
+.osm-table-details > summary,
+.archive-collapsible > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--sl-color-accent-high);
+  cursor: pointer;
+}
+
+.osm-table-details > summary::-webkit-details-marker,
+.archive-collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.osm-table-details > summary::before,
+.archive-collapsible > summary::before {
+  content: '';
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  flex-shrink: 0;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.osm-table-details[open] > summary::before,
+.archive-collapsible[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .osm-table-details > summary::before,
+  .archive-collapsible > summary::before {
+    transition: transform 0.2s ease;
+  }
+}
+
+.osm-table-details > summary:hover,
+.archive-collapsible > summary:hover {
+  background: var(--archive-surface-muted);
+}
+
+.osm-table-details > summary:focus-visible,
+.archive-collapsible > summary:focus-visible {
+  outline: 3px solid var(--sl-color-accent);
+  outline-offset: -3px;
+}
+
+.osm-table-details .osm-table-wrap {
+  margin: 0;
+  padding: 0 0.8rem 0.8rem;
+}
+
+.archive-collapsible__body {
+  padding: 0.25rem 1rem 1rem;
+}
+
+/* Leaflet ポップアップ内リンク */
+.osm-popup-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 700;
+  color: #1c4e80 !important;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (forced-colors: active) {
+  .reading-step,
+  .story-card,
+  .story-filter__btn,
+  .region-hub-card,
+  .region-hub-btn,
+  .osm-table-details,
+  .archive-collapsible {
+    border: 1px solid CanvasText;
+  }
+
+  .story-filter__btn[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}
