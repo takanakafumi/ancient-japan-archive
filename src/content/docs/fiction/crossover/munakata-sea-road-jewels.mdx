@@ -38,7 +38,21 @@ sidebar:
   order: 7
 ---
 
+import LayerSwitcher from '../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../components/CharacterSymbolCards.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="fiction"
+  sourceSlug="nihon-shoki/jindai-03-ukehi-munakata"
+  readingSlug="kojiki/jindai-03-ukehi-munakata"
+  fictionSlug="fiction/crossover/munakata-sea-road-jewels"
+  sourceLabel="日本書紀・神代上第6段"
+  readingLabel="古事記・誓約段"
+  fictionLabel="クロスオーバー小説（創作）"
+/>
 
 <div class="fiction-banner" role="note">
   <span class="archive-badge archive-badge--fiction">創作（小説層・3書横断クロスオーバー）</span>
@@ -56,7 +70,66 @@ import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
+
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-crossover-munakata"
+  title="『海北道中の玉』の舞台（沖ノ島・大島・田島・宇佐・水沼圏）"
+  caption="玄界灘の三宮に加え、一書第3に見える宇佐嶋と水沼君の拠点圏を合わせて示します。"
+  center={[33.78, 130.65]}
+  zoom={8}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '沖津宮（沖ノ島）', modern: '福岡県宗像市沖ノ島', lat: 34.2447, lng: 130.1045, radiusMeters: 2000, certainty: '確定', note: '玄界灘の孤島。多くの玉類・鏡が出土する海の祭祀島。' },
+    { name: '中津宮（大島）', modern: '福岡県宗像市大島', lat: 33.8961, lng: 130.4227, radiusMeters: 2000, certainty: '確定', note: '九州本土と沖ノ島の中継に位置する島。' },
+    { name: '辺津宮（田島）', modern: '福岡県宗像市田島', lat: 33.8312, lng: 130.5142, radiusMeters: 1800, certainty: '確定', note: '物語の対話が交わされる田島の浜辺。' },
+    { name: '宇佐嶋（一書第3）', modern: '大分県宇佐市周辺', lat: 33.5262, lng: 131.3746, radiusMeters: 3000, certainty: '有力説', note: '『日本書紀』一書第3で三女神が最初に降りたと伝える地。' },
+    { name: '筑紫水沼君の拠点圏', modern: '福岡県久留米市三潴周辺', lat: 33.24, lng: 130.45, radiusMeters: 4500, certainty: '有力説', note: '有明海側と外海を結んで三女神を祀ったとされる一族の圏域。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '胸肩の祝', reading: 'むなかたのはふり', symbol: 'hook', symbolLabel: '碧の勾玉と潮の目', category: '創作人物（海の祭祀者）', note: '「ここに沈んでいるのは剣ではなく玉だ」と語り、海の帰還の祈りを継ぐ。' },
+    { name: '都の使い', reading: 'みやこのつかい', symbol: 'clay', symbolLabel: '四通りの伝承を記した巻物', category: '創作人物（朝廷側）', note: '剣の出生譚を定めつつも、書庫に残る勾玉・宇佐嶋・水沼の記録を控えに持つ。' },
+    { name: '水沼の老舵取り', reading: 'みのまのろうかじとり', symbol: 'boat', symbolLabel: '塩を積んだ舟と古い唄', category: '創作人物（水沼系海民）', note: '有明海側から塩を運び、道主貴の唄と外海を仰ぐ祈りの記憶を証言する。' },
+    { name: '宗像三女神', reading: 'むなかたさんじょしん', symbol: 'wave', symbolLabel: '海北道中・三つの宮', category: '神・信仰', note: '『古事記』と『日本書紀』一書で、剣／玉の出自と三宮の配置が入れ替わる。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
+
+<StructureDiagram
+  kind="org"
+  title="宗像三女神クロスオーバー——剣と玉、胸肩と水沼の分岐"
+  caption="物語を読む前の背景整理（確実逸文「胸肩神躰為玉」と記紀の複数異伝を対比）"
+  nodes={[
+    { id: 'm-court', role: '巻物と書庫', label: '都の使い（記紀の諸説）', sub: '剣誕生・玉誕生・宇佐降臨の4説を携帯', group: 'court', tier: 0 },
+    { id: 'm-munakata', role: '玄界灘の祭祀者', label: '胸肩の祝（創作設定）', sub: '風土記の「玉」の記憶を受け継ぐ', group: 'local', tier: 1 },
+    { id: 'm-minoma', role: '有明海の舟乗り', label: '水沼の老舵取り（創作設定）', sub: '一書第3の水沼君・道主貴の唄を証言', group: 'migrant', tier: 1 },
+    { id: 'm-goddess', role: '海北道中の守り神', label: '宗像三女神（三つの宮）', sub: '沖ノ島・大島・田島を貫く海の道', group: 'spirit', tier: 2 },
+  ]}
+  edges={[
+    { from: 'm-court', to: 'm-munakata', label: '「剣」と「玉」の問答', style: 'dashed', bidirectional: true },
+    { from: 'm-court', to: 'm-minoma', label: '一書第3の照合', style: 'dashed' },
+    { from: 'm-munakata', to: 'm-goddess', label: '勾玉を岩蔭へ納める' },
+    { from: 'm-minoma', to: 'm-goddess', label: '川から外海へ仰ぐ祈り', style: 'dashed' },
+  ]}
+/>
+
+<div id="story-body" class="story-anchor"></div>
 
 ## 小説
 

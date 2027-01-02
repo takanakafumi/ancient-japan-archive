@@ -150,7 +150,9 @@ for (const file of walkFiles(docsDir, ['.md', '.mdx']).sort()) {
     source_refs: Array.isArray(data.source_refs) ? data.source_refs : [],
   };
   articles.push(article);
-  places.push(...extractPlacesFromMdx(body, article));
+  if (article.type !== 'fiction') {
+    places.push(...extractPlacesFromMdx(body, article));
+  }
 }
 
 const fudokiReadingCount = articles.filter((a) => a.type === 'reading').length;

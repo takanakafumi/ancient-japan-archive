@@ -38,7 +38,21 @@ sidebar:
   order: 3
 ---
 
+import LayerSwitcher from '../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../components/CharacterSymbolCards.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="fiction"
+  sourceSlug="nihon-shoki/chuai-01-kyushu"
+  readingSlug="reading/chikuzen/oka-omiwa-munakata-others"
+  fictionSlug="fiction/crossover/kumawani-water-gate"
+  sourceLabel="日本書紀・仲哀紀"
+  readingLabel="現代語訳・塢舸水門逸文"
+  fictionLabel="クロスオーバー小説（創作）"
+/>
 
 <div class="fiction-banner" role="note">
   <span class="archive-badge archive-badge--fiction">創作（小説層・3書横断クロスオーバー）</span>
@@ -56,7 +70,66 @@ import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
+
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-crossover-kumawani"
+  title="『潮の引いた入江で』の舞台（沙麼之浦・塢舸水門・岫門）"
+  caption="大船が入れる大江口（塢舸水門）と、小船のみ通れる奥の水路（岫門・洞海湾）の地形差が物語の軸です。"
+  center={[33.95, 131.05]}
+  zoom={9}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '周芳沙麼之浦', modern: '山口県防府市佐波川河口周辺', lat: 34.0455, lng: 131.5789, radiusMeters: 3000, certainty: '有力説', note: '熊鰐が五百枝賢木を掲げて天皇の船団を出迎えた浦。' },
+    { name: '塢舸水門（おかのみなと）', modern: '福岡県遠賀郡芦屋町・遠賀川河口', lat: 33.8939, lng: 130.6639, radiusMeters: 2000, certainty: '有力説', note: '風土記逸文が大船停泊可と記す大江口。天皇の船が一時停滞した。' },
+    { name: '岫門（くき）・洞海', modern: '福岡県北九州市若松区・洞海湾', lat: 33.8881, lng: 130.7889, radiusMeters: 2500, certainty: '有力説', note: '風土記逸文が小船のみ可と記す内海。皇后の船が干潮で動けなくなった舞台。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '熊鰐', reading: 'くまわに', symbol: 'boat', symbolLabel: '五百枝賢木と干潟の杭', category: '在地首長（主人公）', note: '岡県主の祖。大王の船を通しつつ、岡の浦の祭祀と魚塩地を守ろうとする。' },
+    { name: '伊賀彦', reading: 'いがひこ', symbol: 'mist', symbolLabel: '倭国の祈り・祭壇', category: '朝廷側（舵取り・祝）', note: '倭国菟田の人。大倉主・菟夫羅媛を鎮める祝役を熊鰐から引き継ぐ。' },
+    { name: '大倉主・菟夫羅媛', reading: 'おおくらぬし・つぶらひめ', symbol: 'wave', symbolLabel: '水門の波とうねり', category: '土地の神々', note: '岡の浦の男女二神。岡の民が支子や鮑を供えてきた土地の守護神。' },
+    { name: '仲哀天皇・神功皇后の従者', reading: 'じゅうしゃ', symbol: 'crown', symbolLabel: '九尋の船と詰問の声', category: '朝廷側', note: '潮の引き底で船が止まった原因を問い、即座の対応を迫る。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
+
+<StructureDiagram
+  kind="org"
+  title="熊鰐クロスオーバー——水門の祭祀交代と洞海の干満"
+  caption="物語を読む前の背景整理（『日本書紀』の魚沼・鳥池逸話と風土記逸文の地形記録を接続）"
+  nodes={[
+    { id: 'k-court', role: '大王・皇后船団', label: '仲哀天皇・神功皇后', sub: '航路停滞の責を問う', group: 'court', tier: 0 },
+    { id: 'k-iga', role: '菟田からの祝', label: '伊賀彦', sub: '土地の神を祭る新祝', group: 'court', tier: 0 },
+    { id: 'k-kuma', role: '岡県主祖', label: '熊鰐（岡の海民）', sub: '魚沼・鳥池で満潮まで繋ぐ', group: 'local', tier: 1 },
+    { id: 'k-gods', role: '岡浦の男女神', label: '大倉主・菟夫羅媛', sub: '水門を司る土地の神', group: 'spirit', tier: 2 },
+    { id: 'k-kuki', role: '浅い内海（風土記逸文）', label: '岫門（洞海湾）の干潟', sub: '小船のみ通れる地形差', group: 'migrant', tier: 2 },
+  ]}
+  edges={[
+    { from: 'k-court', to: 'k-iga', label: '祭祀権を委ねる' },
+    { from: 'k-court', to: 'k-kuma', label: '魚塩地献上・詰問', style: 'conflict', bidirectional: true },
+    { from: 'k-iga', to: 'k-gods', label: '都の作法で祭る', style: 'dashed' },
+    { from: 'k-kuma', to: 'k-gods', label: '従来の供物（支子・鮑）', style: 'dashed' },
+    { from: 'k-kuma', to: 'k-kuki', label: '干潟に魚沼・鳥池を築く' },
+  ]}
+/>
+
+<div id="story-body" class="story-anchor"></div>
 
 ## 小説
 

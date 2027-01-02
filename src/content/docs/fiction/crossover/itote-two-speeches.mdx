@@ -37,7 +37,21 @@ sidebar:
   order: 2
 ---
 
+import LayerSwitcher from '../../../../components/LayerSwitcher.astro';
 import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
+import OsmLocationMap from '../../../../components/OsmLocationMap.astro';
+import CharacterSymbolCards from '../../../../components/CharacterSymbolCards.astro';
+import StructureDiagram from '../../../../components/StructureDiagram.astro';
+
+<LayerSwitcher
+  active="fiction"
+  sourceSlug="nihon-shoki/chuai-01-kyushu"
+  readingSlug="reading/chikuzen/ito-itote-and-stones"
+  fictionSlug="fiction/crossover/itote-two-speeches"
+  sourceLabel="日本書紀・仲哀紀"
+  readingLabel="現代語訳・怡土郡逸文"
+  fictionLabel="クロスオーバー小説（創作）"
+/>
 
 <div class="fiction-banner" role="note">
   <span class="archive-badge archive-badge--fiction">創作（小説層・3書横断クロスオーバー）</span>
@@ -55,7 +69,65 @@ import ArchiveFigure from '../../../../components/ArchiveFigure.astro';
   aiGenerated={true}
   variant="fiction"
   credit="Antigravity 画像生成（IMAGE_CREDITS.md 参照）"
+  loading="eager"
+  fetchpriority="high"
 />
+
+## 読む前のガイド（地図・登場人物・関係図）
+
+物語の舞台・主な登場人物・勢力の関係を先に確認できます。<a class="story-jump-inline" href="#story-body">ガイドを飛ばして物語本文へ進む ↓</a>
+
+### 舞台の地図
+
+<OsmLocationMap
+  id="map-crossover-itote"
+  title="『書き換えられた名乗り』の舞台（穴門引嶋・怡土郡・橿日宮）"
+  caption="海峡での出迎えと、五十跡手の本拠地である怡土郡、王権の拠点・橿日宮の位置関係です。"
+  center={[33.72, 130.52]}
+  zoom={9}
+  nameColumnLabel="物語の舞台"
+  collapsibleTable={true}
+  places={[
+    { name: '穴門引嶋（あなとのひけしま）', modern: '山口県下関市彦島周辺', lat: 33.9328, lng: 130.9309, radiusMeters: 2000, certainty: '有力説', note: '五百枝賢木を掲げて天皇の船を出迎えた海峡の島。' },
+    { name: '怡土郡（糸島平野）', modern: '福岡県糸島市周辺', lat: 33.5573, lng: 130.1955, radiusMeters: 3500, certainty: '有力説', note: '五十跡手の本拠。「伊蘇国」が訛って怡土郡になったと伝える。' },
+    { name: '橿日宮（香椎宮）', modern: '福岡県福岡市東区香椎', lat: 33.6497, lng: 130.4526, radiusMeters: 1500, certainty: '確定', note: '穴門から筑紫へ進んだ仲哀天皇の行宮。' },
+  ]}
+/>
+
+### 主な登場人物
+
+<CharacterSymbolCards
+  mode="fiction"
+  items={[
+    { name: '五十跡手', reading: 'いとて', symbol: 'mirror', symbolLabel: '白銅鏡と五百枝賢木', category: '在地首長（主人公）', note: '伊都県主の祖。港を守るために出迎えつつ、渡来の出自を消されることに葛藤する。' },
+    { name: '先触れの男', reading: 'さきぶれ', symbol: 'boat', symbolLabel: '朱塗りの御座船', category: '創作人物（朝廷側）', note: '「高麗の祖の名は口にするな」と釘を刺し、祝詞だけの名乗りを求める。' },
+    { name: '都の史部', reading: 'ふひとべ', symbol: 'clay', symbolLabel: '木簡と削り小刀', category: '創作人物（記録役）', note: '美しい船路の記録だけを残すため、削り屑として土地の出自を切り落とす。' },
+    { name: '仲哀天皇（足仲彦天皇）', reading: 'たらしなかつひこのすめらみこと', symbol: 'crown', symbolLabel: '御座船からの問い', category: '朝廷側', note: '海峡を進む大王。『日本書紀』では「伊蘇志」と賞し、『古事記』ではこの場面自体がない。' },
+  ]}
+/>
+
+### 人物・勢力の関係図
+
+<StructureDiagram
+  kind="org"
+  title="五十跡手クロスオーバー——「名乗り」の書き換えと三書の分岐"
+  caption="物語を読む前の背景整理（風土記逸文の出自伝承と日本書紀の祝詞、古事記の沈黙を対比）"
+  nodes={[
+    { id: 'i-chuai', role: '大王（穴門→筑紫）', label: '仲哀天皇', sub: '「そなたは誰か」と問う', group: 'court', tier: 0 },
+    { id: 'i-scribe', role: '記録管理（創作設定）', label: '先触れ・史部', sub: '木簡へ祝詞のみを記す', group: 'court', tier: 0 },
+    { id: 'i-itote', role: '伊都県主祖', label: '五十跡手', sub: '玉・鏡・剣を賢木に掛け参迎', group: 'local', tier: 1 },
+    { id: 'i-hoko', role: '渡来系の祖（風土記側）', label: '天日桙（高麗意呂山）', sub: '風土記逸文のみが伝える出自', group: 'migrant', tier: 2 },
+    { id: 'i-harbor', role: '守る対象', label: '怡土の港と船乗り', sub: '鏡を航路合図に使う海の民', group: 'local', tier: 2 },
+  ]}
+  edges={[
+    { from: 'i-chuai', to: 'i-scribe', label: '記録を残す', style: 'dashed' },
+    { from: 'i-scribe', to: 'i-itote', label: '出自の制止・書き換え', style: 'conflict', bidirectional: true },
+    { from: 'i-hoko', to: 'i-itote', label: '祖の記憶（風土記）', style: 'dashed' },
+    { from: 'i-itote', to: 'i-harbor', label: '港と航路を守る' },
+  ]}
+/>
+
+<div id="story-body" class="story-anchor"></div>
 
 ## 小説
 

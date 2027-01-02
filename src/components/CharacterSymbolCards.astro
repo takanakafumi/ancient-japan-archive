@@ -32,9 +32,11 @@ export interface CharacterItem {
 
 interface Props {
   items: CharacterItem[];
+  mode?: 'reading' | 'fiction';
 }
 
-const { items } = Astro.props;
+const { items, mode = 'reading' } = Astro.props;
+const isFiction = mode === 'fiction';
 
 const iconPaths: Record<CharacterItem['symbol'], string> = {
   hook: '<path d="M12 3v11a4 4 0 0 1-8 0" /><circle cx="12" cy="3" r="1.5" /><path d="M4 14l2.5-2" />',
@@ -62,9 +64,16 @@ const iconPaths: Record<CharacterItem['symbol'], string> = {
 };
 ---
 
-<section class="symbol-cards" aria-label="登場人物・集団の解説（象徴表示）">
+<section
+  class="symbol-cards"
+  aria-label={isFiction ? '主な登場人物・勢力の解説' : '登場人物・集団の解説（象徴表示）'}
+>
   <p class="symbol-cards__intro">
-    現代語訳層では顔・装束を断定描写せず、史料に見える<strong>象徴（物・環境）</strong>で人物や集団を示します。
+    {isFiction ? (
+      <>物語を読む前に、主な登場人物・勢力の立場と役割を整理しています（創作上の人物像・演出を含みます）。</>
+    ) : (
+      <>現代語訳層では顔・装束を断定描写せず、史料に見える<strong>象徴（物・環境）</strong>で人物や集団を示します。</>
+    )}
   </p>
   <div class="symbol-cards__grid">
     {items.map((item) => (
